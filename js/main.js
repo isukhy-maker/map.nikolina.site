@@ -855,6 +855,11 @@ function applyContract(nextContract) {
     state.selectedPlacementId = null
   }
 
+  // точку удалили другим действием — форма не должна остаться с несуществующей записью
+  if (editorApi && editorApi.current && !(contract.placements || []).some((item) => item.id === editorApi.current.id)) {
+    editorApi.clear()
+  }
+
   applyPlan(state.planId, { keepView: true })
 }
 

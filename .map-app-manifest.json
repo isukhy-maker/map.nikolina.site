@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-05T19:11:22.991Z",
+  "publishedAt": "2026-12-05T19:16:37.213Z",
   "files": {
     ".nojekyll": "811c9dc5-0",
     "app.css": "3eae7251-49bc",
@@ -13,7 +13,7 @@
     "js/data.js": "946b57d0-1007",
     "js/editor.js": "b3c68bd8-2ad1",
     "js/layers.js": "1b09c13-2b62",
-    "js/main.js": "71996512-7628",
+    "js/main.js": "313cd223-7714",
     "js/map.js": "4019087f-b39",
     "js/panels.js": "f54324ee-2140",
     "js/placements.js": "fecaf1a7-13e6",
