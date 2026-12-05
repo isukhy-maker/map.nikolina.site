@@ -9,7 +9,7 @@ import {
   escapeHtml,
   formatPeriod,
   houseTitle,
-  planBounds,
+  layerViewBounds,
   polygonCentroid,
   toLatLng,
 } from './contract.js'
@@ -40,6 +40,10 @@ function plotTooltip(plot) {
 }
 
 export function createLayers(map, contract, handlers) {
+  // Геометрия участков и маркеров живёт в системе координат прежней карты
+  // (1123 × 793). На других слоях она скрывается: там показываются размещения.
+  let baseVisible = true
+
   const groups = {
     land: window.L.layerGroup(),
     links: window.L.layerGroup(),
@@ -246,11 +250,11 @@ export function createLayers(map, contract, handlers) {
 
   function apply(state) {
     applyGeoJson(state)
-    toggle(groups.land, state.layers.land)
-    toggle(groups.labels, state.layers.land)
-    toggle(groups.links, state.layers.land)
-    toggle(groups.events, state.layers.events)
-    toggle(groups.houses, state.layers.houses)
+    toggle(groups.land, baseVisible && state.layers.land)
+    toggle(groups.labels, baseVisible && state.layers.land)
+    toggle(groups.links, baseVisible && state.layers.land)
+    toggle(groups.events, baseVisible && state.layers.events)
+    toggle(groups.houses, baseVisible && state.layers.houses)
 
     // участки: выбранный и связанные с выбранной семьёй
     plotLayers.forEach((polygon, plotId) => {
@@ -287,8 +291,18 @@ export function createLayers(map, contract, handlers) {
 
   /* ---------------- навигация ---------------- */
 
+  /** Показывать ли геометрию прежней карты (участки, маркеры, события). */
+  function setBaseVisible(visible) {
+    baseVisible = !!visible
+    if (!baseVisible) {
+      for (const group of [groups.land, groups.labels, groups.links, groups.events, groups.houses]) {
+        if (map.hasLayer(group)) map.removeLayer(group)
+      }
+    }
+  }
+
   function focusHouse(house) {
-    if (!house) return
+    if (!house || !baseVisible) return
     if (house.point) {
       // выше 1 подложка 1123 px растягивается и мылится — держим масштаб 1:1
       const zoom = Math.min(Math.max(map.getZoom(), 0.75), 1)
@@ -300,17 +314,19 @@ export function createLayers(map, contract, handlers) {
   }
 
   function focusPlot(plot) {
-    if (!plot || !plot.geometry || plot.geometry.length < 3) return
+    if (!plot || !baseVisible || !plot.geometry || plot.geometry.length < 3) return
     const bounds = window.L.latLngBounds(plot.geometry.map(toLatLng))
     map.fitBounds(bounds, { padding: [50, 50], maxZoom: 1 })
   }
 
-  function resetView() {
-    map.fitBounds(planBounds())
+  function resetView(plan) {
+    if (!plan) return
+    map.fitBounds(layerViewBounds(plan))
   }
 
   return {
     apply,
+    setBaseVisible,
     focusHouse,
     focusPlot,
     resetView,

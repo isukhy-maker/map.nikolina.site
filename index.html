@@ -16,7 +16,7 @@
           <h1>Карта поселка</h1>
         </div>
         <div class="ng-topbar-actions">
-          <span class="ng-badge">условная карта</span>
+          <span class="ng-badge">условная схема</span>
           <button type="button" class="ng-btn" id="toggle-sidebar" aria-expanded="true">Панель</button>
         </div>
       </header>
@@ -25,8 +25,46 @@
         <aside class="ng-sidebar" id="sidebar">
           <section class="ng-panel">
             <h2>Поиск</h2>
-            <input id="search" type="search" placeholder="Номер или название дачи" autocomplete="off" />
+            <input id="search" type="search" placeholder="Номер точки, название дачи" autocomplete="off" />
             <div id="search-results" class="ng-results" hidden></div>
+          </section>
+
+          <section class="ng-panel ng-editor" id="editor" hidden>
+            <h2>Редактор привязок</h2>
+            <p class="ng-hint" id="editor-hint"></p>
+            <div class="ng-editor-actions">
+              <button type="button" class="ng-btn" id="editor-import">Импортировать 55 точек</button>
+              <button type="button" class="ng-btn" id="editor-add">Добавить точку</button>
+              <button type="button" class="ng-btn" id="editor-refresh">Обновить данные</button>
+            </div>
+            <div class="ng-editor-status" id="editor-status" hidden></div>
+
+            <div class="ng-editor-list-block">
+              <h3>Свободные точки (<span id="editor-free-count">0</span>)</h3>
+              <div class="ng-editor-list" id="editor-free"></div>
+            </div>
+
+            <div class="ng-editor-list-block">
+              <h3>Не размечено (<span id="editor-unplaced-count">0</span>)</h3>
+              <div class="ng-editor-list" id="editor-unplaced"></div>
+            </div>
+
+            <form class="ng-editor-form" id="editor-form" hidden>
+              <h3 id="editor-form-title">Точка</h3>
+              <p class="ng-hint" id="editor-original" hidden></p>
+              <label>Номер в кружке<input id="editor-label" type="text" autocomplete="off" /></label>
+              <label>Название<input id="editor-title" type="text" autocomplete="off" /></label>
+              <label>Описание<textarea id="editor-description" rows="3"></textarea></label>
+              <label>Объект музея<select id="editor-target"></select></label>
+              <label class="ng-check"><input id="editor-published" type="checkbox" /> Опубликовать точку</label>
+              <div class="ng-editor-form-actions">
+                <button type="submit" class="ng-btn ng-btn-primary" id="editor-save">Сохранить</button>
+                <button type="button" class="ng-btn" id="editor-move">Перенести точку</button>
+                <button type="button" class="ng-btn" id="editor-unlink">Снять привязку</button>
+                <button type="button" class="ng-btn is-danger" id="editor-delete">Удалить точку</button>
+                <button type="button" class="ng-btn" id="editor-cancel">Отмена</button>
+              </div>
+            </form>
           </section>
 
           <section class="ng-panel">

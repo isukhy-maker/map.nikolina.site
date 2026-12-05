@@ -1,9 +1,9 @@
 /**
- * Панели управления: слои, периоды, фильтр семьи, легенда, результаты поиска.
+ * Панели управления: слои, подложки, периоды, фильтр семьи, легенда, поиск.
  * Панели строятся обычным DOM — без фреймворков, чтобы модуль оставался статическим.
  */
 
-import { escapeHtml, houseShort } from './contract.js'
+import { escapeHtml } from './contract.js'
 
 const LAYER_DEFS = [
   { id: 'houses', label: 'Дома' },
@@ -101,26 +101,43 @@ export function renderLegend(container) {
     { color: '#7a6a2f', text: 'Дом с событием' },
     { color: '#115142', ring: true, text: 'Связанная семья' },
     { line: true, text: 'Разделение участка' },
+    { color: '#115142', point: true, text: 'Точка схемы с объектом' },
+    { color: '#b9b2a1', point: true, text: 'Свободная точка (заготовка)' },
   ]
 
   container.innerHTML = items
     .map((item) => {
-      const swatch = item.line
-        ? '<span class="ng-swatch is-line"></span>'
-        : '<span class="ng-swatch" style="background:' +
+      let swatch = ''
+      if (item.line) swatch = '<span class="ng-swatch is-line"></span>'
+      else if (item.point) swatch = '<span class="ng-swatch is-point" style="border-color:' + item.color + '"></span>'
+      else {
+        swatch =
+          '<span class="ng-swatch" style="background:' +
           item.color +
           (item.ring ? ';box-shadow:0 0 0 2px #d9912a' : '') +
           '"></span>'
+      }
       return '<li>' + swatch + '<span>' + escapeHtml(item.text) + '</span></li>'
     })
     .join('')
 }
 
-export function renderBasemaps(container, plans, activeId, onSelect) {
+/**
+ * Переключатель подложек.
+ *
+ * Посетитель видит только готовые слои (`active`). Редактор — ещё и проверочный
+ * слой (`test`). Архивные оригиналы и слои в подготовке показываются отдельными
+ * списками: первые — ссылками для сверки, вторые — только редактору.
+ */
+export function renderBasemaps(container, plans, activeId, onSelect, options) {
   container.innerHTML = ''
+  const settings = options || {}
 
-  const usable = (plans || []).filter((plan) => plan.status === 'active')
+  const usable = (plans || []).filter(
+    (plan) => plan.status === 'active' || (settings.editor && plan.status === 'test'),
+  )
   const archived = (plans || []).filter((plan) => plan.status === 'archive')
+  const preparation = (plans || []).filter((plan) => plan.status === 'preparation')
 
   for (const plan of usable) {
     const button = document.createElement('button')
@@ -132,13 +149,40 @@ export function renderBasemaps(container, plans, activeId, onSelect) {
     button.appendChild(title)
 
     const meta = document.createElement('span')
-    meta.textContent = [plan.year, plan.format ? String(plan.format).toUpperCase() : '']
+    meta.textContent = [
+      plan.year,
+      plan.format ? String(plan.format).toUpperCase() : '',
+      plan.status === 'test' ? 'проверочный' : '',
+    ]
       .filter(Boolean)
       .join(' · ')
     if (meta.textContent) button.appendChild(meta)
 
     button.addEventListener('click', () => onSelect(plan.id))
     container.appendChild(button)
+  }
+
+  if (settings.editor && preparation.length) {
+    const block = document.createElement('div')
+    block.className = 'ng-basemap-archive'
+
+    const heading = document.createElement('h3')
+    heading.textContent = 'Готовятся к подключению'
+    block.appendChild(heading)
+
+    const hint = document.createElement('p')
+    hint.className = 'ng-hint'
+    hint.textContent = 'Слои заведены в реестре; подложка станет доступна после калибровки.'
+    block.appendChild(hint)
+
+    for (const plan of preparation) {
+      const row = document.createElement('div')
+      row.className = 'ng-basemap-original'
+      row.textContent = plan.title + (plan.year ? ' · ' + plan.year : '')
+      block.appendChild(row)
+    }
+
+    container.appendChild(block)
   }
 
   if (!archived.length) return
@@ -169,10 +213,14 @@ export function renderBasemaps(container, plans, activeId, onSelect) {
   container.appendChild(block)
 }
 
-export function renderSearchResults(container, houses, onPick) {
+/**
+ * Результаты поиска.
+ * `items` — массив `{ id, number, title, onMap, onPick }` (точки схемы и дачи).
+ */
+export function renderSearchResults(container, items) {
   container.innerHTML = ''
 
-  if (!houses.length) {
+  if (!items.length) {
     const empty = document.createElement('p')
     empty.className = 'ng-empty'
     empty.textContent = 'Ничего не найдено.'
@@ -181,18 +229,18 @@ export function renderSearchResults(container, houses, onPick) {
     return
   }
 
-  for (const house of houses) {
+  for (const item of items) {
     const button = document.createElement('button')
     button.type = 'button'
     button.className = 'ng-result'
     button.innerHTML =
       '<strong>' +
-      escapeHtml(houseShort(house)) +
+      escapeHtml(item.number || '') +
       '</strong><span>' +
-      escapeHtml(house.title || '') +
+      escapeHtml(item.title || '') +
       '</span>' +
-      (house.point ? '' : '<em>не на карте</em>')
-    button.addEventListener('click', () => onPick(house))
+      (item.onMap ? '' : '<em>не на карте</em>')
+    button.addEventListener('click', () => item.onPick())
     container.appendChild(button)
   }
 

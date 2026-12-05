@@ -2,9 +2,13 @@
  * Координаты и мелкие хелперы карты.
  *
  * Контракт (см. `shared/mapContract.ts` на сайте музея) использует точки `[x, y]`
- * в пикселях подложки 1123 × 793, начало координат — левый верхний угол.
+ * в единицах координатной системы СЛОЯ, начало координат — левый верхний угол.
  * Leaflet в режиме `CRS.Simple` ждёт `[lat, lng]`, причём `lat` растёт ВВЕРХ,
- * поэтому точка контракта переводится как `[MAP_HEIGHT - y, x]`.
+ * поэтому точка контракта переводится как `[−y, x]` (один адаптер на все слои).
+ *
+ * У каждого слоя своя рамка: `bounds` задаёт положение и размеры изображения
+ * в единицах его системы координат. Поэтому слои с разными размерами
+ * (1452 × 559, 1123 × 793, 800 × 400, сканы) не конфликтуют между собой.
  */
 
 export const MAP_WIDTH = 1123
@@ -13,28 +17,98 @@ export const MAP_CONTRACT_FORMAT = 'nikolina-map'
 export const MAP_CONTRACT_VERSION = 1
 
 /**
- * Полезная часть подложки: схема поселка занимает не весь лист 1123 × 793 —
- * сверху и снизу остаются поля. Стартовый вид и «сброс» показывают только схему
- * (как `viewBox="0 200 1123 440"` в SVG-версии карты на сайте).
+ * Полезная часть прежней карты: схема поселка занимает не весь лист 1123 × 793 —
+ * сверху и снизу остаются поля. Стартовый вид показывает только схему.
  */
-export const PLAN_VIEW = { x: 0, y: 200, width: MAP_WIDTH, height: 440 }
+export const BASE_VIEW = { x: 0, y: 200, width: MAP_WIDTH, height: 440 }
 
-/** Границы полезной части в формате Leaflet `[[lat, lng], [lat, lng]]`. */
-export function planBounds() {
+/** Рамка слоя (с запасными значениями). */
+export function layerBounds(layer) {
+  const box = (layer && layer.bounds) || null
+  if (box && Number(box.width) > 0 && Number(box.height) > 0) {
+    return {
+      x: Number(box.x) || 0,
+      y: Number(box.y) || 0,
+      width: Number(box.width),
+      height: Number(box.height),
+    }
+  }
+  const space = (layer && layer.coordinateSpace) || {}
+  return {
+    x: 0,
+    y: 0,
+    width: Number(space.width) || MAP_WIDTH,
+    height: Number(space.height) || MAP_HEIGHT,
+  }
+}
+
+/** Координатная система слоя (с запасными значениями). */
+export function layerSpace(layer) {
+  const space = (layer && layer.coordinateSpace) || {}
+  const box = layerBounds(layer)
+  return {
+    id: space.id || (layer && layer.spaceId) || 'simple-1123x793',
+    width: box.width,
+    height: box.height,
+  }
+}
+
+/** Границы подложки в формате Leaflet `[[lat, lng], [lat, lng]]`. */
+export function layerBoundsLatLng(layer) {
+  const box = layerBounds(layer)
   return [
-    [MAP_HEIGHT - (PLAN_VIEW.y + PLAN_VIEW.height), PLAN_VIEW.x],
-    [MAP_HEIGHT - PLAN_VIEW.y, PLAN_VIEW.x + PLAN_VIEW.width],
+    [-(box.y + box.height), box.x],
+    [-box.y, box.x + box.width],
+  ]
+}
+
+/** Стартовый вид слоя в формате Leaflet (у прежней карты — только схема). */
+export function layerViewBounds(layer) {
+  const box = layerBounds(layer)
+  const view = (layer && layer.view) || null
+  if (!view) return layerBoundsLatLng(layer)
+  return [
+    [-(view.y + view.height), view.x],
+    [-view.y, view.x + view.width],
   ]
 }
 
 /** `[x, y]` контракта → `[lat, lng]` Leaflet. */
 export function toLatLng(point) {
-  return [MAP_HEIGHT - point[1], point[0]]
+  return [-point[1], point[0]]
 }
 
 /** `[lat, lng]` Leaflet → `[x, y]` контракта. */
 export function toPoint(latlng) {
-  return [latlng.lng, MAP_HEIGHT - latlng.lat]
+  return [latlng.lng, -latlng.lat]
+}
+
+/** Точка в единицах слоя → `[lat, lng]` (адаптер по слою). */
+export function toLatLngIn(point, layer) {
+  const box = layerBounds(layer)
+  return [-(box.y + point[1]), box.x + point[0]]
+}
+
+/** `[lat, lng]` → точка в единицах слоя. */
+export function toPointIn(latlng, layer) {
+  const box = layerBounds(layer)
+  return [latlng.lng - box.x, -latlng.lat - box.y]
+}
+
+/** Точка внутри рамки слоя (с допуском). */
+export function isPointInLayer(point, layer) {
+  if (!point || !Number.isFinite(point[0]) || !Number.isFinite(point[1])) return false
+  const box = layerBounds(layer)
+  return point[0] >= 0 && point[1] >= 0 && point[0] <= box.width && point[1] <= box.height
+}
+
+/** Ограничить точку рамкой слоя. */
+export function clampToLayer(point, layer) {
+  const box = layerBounds(layer)
+  return [
+    Math.min(Math.max(Number(point[0]) || 0, 0), box.width),
+    Math.min(Math.max(Number(point[1]) || 0, 0), box.height),
+  ]
 }
 
 /** Экранирование текста для вставки в HTML. */
@@ -67,9 +141,7 @@ export function formatPeriod(startYear, endYear) {
 
 /** Геометрический центр контура (по площади); для вырожденного — среднее точек. */
 export function polygonCentroid(points) {
-  const valid = (points || []).filter(
-    (point) => point && Number.isFinite(point[0]) && Number.isFinite(point[1]),
-  )
+  const valid = (points || []).filter((point) => point && Number.isFinite(point[0]) && Number.isFinite(point[1]))
   if (valid.length === 0) return null
 
   const average = () => {
@@ -102,11 +174,9 @@ export function polygonCentroid(points) {
   return [cx / divisor, cy / divisor]
 }
 
-/** Габариты контура в пикселях подложки. */
+/** Габариты контура в единицах слоя. */
 export function polygonBBox(points) {
-  const valid = (points || []).filter(
-    (point) => point && Number.isFinite(point[0]) && Number.isFinite(point[1]),
-  )
+  const valid = (points || []).filter((point) => point && Number.isFinite(point[0]) && Number.isFinite(point[1]))
   if (valid.length === 0) return null
   let minX = Infinity
   let minY = Infinity

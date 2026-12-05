@@ -35,7 +35,7 @@ export function postToParent(message) {
   }
 }
 
-function originAllowed(origin) {
+export function originAllowed(origin) {
   if (!origin) return false
   if (origin === window.location.origin) return true
   return PARENT_ORIGINS.indexOf(origin) !== -1

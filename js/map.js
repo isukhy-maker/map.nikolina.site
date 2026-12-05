@@ -1,29 +1,24 @@
 /**
  * Инициализация Leaflet в режиме `CRS.Simple`.
  *
- * Подложка — условная схема поселка 1123 × 793 (растр PNG или вектор SVG).
- * Само изображение берётся из каталога `data/plans.json` (см. `plans.js`),
- * поэтому замена подложки не требует правки кода. Границы карты задаются как
- * `[[0, 0], [793, 1123]]`; точка контракта `[x, y]` переводится в `[793 - y, x]`.
+ * Подложка берётся из каталога `data/plans.js` (см. `plans.js`), поэтому замена
+ * изображения не требует правки кода. У каждого слоя своя рамка: границы карты
+ * и стартовый вид считаются по `bounds`/`view` слоя, а точка контракта `[x, y]`
+ * переводится в `[−y, x]` (см. `contract.js`).
  */
 
-import { MAP_HEIGHT, MAP_WIDTH, planBounds } from './contract.js'
-import { planBoundsLatLng, planImageUrl } from './plans.js'
+import { layerBoundsLatLng, layerViewBounds } from './contract.js'
+import { planImageUrl } from './plans.js'
 
-export function createMap(container, contract) {
+export function createMap(container) {
   if (!window.L) {
     throw new Error('библиотека Leaflet не загрузилась (vendor/leaflet.js)')
   }
 
-  const bounds = [
-    [0, 0],
-    [MAP_HEIGHT, MAP_WIDTH],
-  ]
-
   const map = window.L.map(container, {
     crs: window.L.CRS.Simple,
-    minZoom: -1.5,
-    maxZoom: 1.5,
+    minZoom: -2,
+    maxZoom: 2,
     zoomSnap: 0.25,
     zoomDelta: 0.5,
     wheelPxPerZoomLevel: 90,
@@ -33,10 +28,7 @@ export function createMap(container, contract) {
     maxBoundsViscosity: 0.8,
   })
 
-  map.fitBounds(planBounds())
-  map.setMaxBounds(window.L.latLngBounds(bounds).pad(0.2))
-
-  // слева сверху: справа сверху открывается карточка дачи и перекрыла бы кнопки
+  // слева сверху: справа сверху открывается карточка и перекрыла бы кнопки
   window.L.control.zoom({ position: 'topleft' }).addTo(map)
 
   // Внутри страницы /map колесо должно прокручивать страницу, а не зумить карту:
@@ -54,7 +46,7 @@ export function createMap(container, contract) {
   }
   window.addEventListener('resize', () => map.invalidateSize())
 
-  return { map, bounds, basemap: null, basemapPlan: null }
+  return { map, basemap: null, basemapPlan: null }
 }
 
 /**
@@ -74,13 +66,21 @@ export function setBasemap(mapApi, plan) {
   const url = planImageUrl(plan)
   if (!url) return null
 
-  const overlay = window.L.imageOverlay(url, planBoundsLatLng(plan), {
+  const overlay = window.L.imageOverlay(url, layerBoundsLatLng(plan), {
     className: 'ng-plan-image' + (plan.format === 'svg' ? ' is-vector' : ''),
     interactive: false,
+    opacity: plan.opacity != null ? Number(plan.opacity) : 1,
     alt: plan.title || 'Условная схема поселка',
   })
 
   overlay.addTo(mapApi.map)
   mapApi.basemap = overlay
   return overlay
+}
+
+/** Показать слой целиком (или его `view`) и ограничить прокрутку его рамкой. */
+export function fitPlan(mapApi, plan) {
+  if (!mapApi || !plan) return
+  mapApi.map.fitBounds(layerViewBounds(plan))
+  mapApi.map.setMaxBounds(window.L.latLngBounds(layerBoundsLatLng(plan)).pad(0.2))
 }

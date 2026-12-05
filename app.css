@@ -759,6 +759,267 @@ body {
   margin-left: auto;
 }
 
+/* ---------------- точки схемы ---------------- */
+
+.ng-point {
+  background: transparent;
+  border: 0;
+}
+
+.ng-point-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #b9b2a1;
+  border: 2.5px solid #fff;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+  transition: background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+  cursor: pointer;
+}
+
+.ng-point-dot.is-linked {
+  background: var(--ng-pine);
+}
+
+.ng-point-dot.is-free {
+  background: #b9b2a1;
+  border-style: dashed;
+}
+
+.ng-point-dot.is-draft {
+  box-shadow: 0 0 0 2px rgba(217, 145, 42, 0.85);
+}
+
+.ng-point-dot.is-related {
+  box-shadow: 0 0 0 3px var(--ng-history);
+}
+
+.ng-point-dot.is-selected {
+  background: var(--ng-architecture);
+  box-shadow: 0 0 0 4px rgba(217, 145, 42, 0.9);
+  transform: scale(1.12);
+}
+
+.ng-point-dot.is-dim {
+  opacity: 0.35;
+}
+
+.is-editor .ng-point-dot {
+  cursor: grab;
+}
+
+.is-editor .ng-point-dot:active {
+  cursor: grabbing;
+}
+
+/* ---------------- редактор привязок ---------------- */
+
+.ng-editor {
+  border-color: var(--ng-history);
+}
+
+.ng-editor h2 {
+  color: var(--ng-history);
+}
+
+.ng-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.ng-editor-actions .ng-btn {
+  padding: 0.3rem 0.55rem;
+  font-size: 0.74rem;
+}
+
+.ng-editor-status {
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+}
+
+.ng-editor-status.is-ok {
+  border-color: var(--ng-pine);
+  color: var(--ng-pine);
+}
+
+.ng-editor-status.is-error {
+  border-color: var(--ng-trunks);
+  color: var(--ng-trunks);
+}
+
+.ng-editor-status.is-info {
+  border-color: var(--ng-architecture);
+  color: var(--ng-architecture);
+}
+
+.ng-editor-list-block {
+  margin-top: 0.7rem;
+}
+
+.ng-editor-list-block h3 {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--graphite-soft);
+}
+
+.ng-editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.ng-editor-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--ivory);
+  border-radius: 0.45rem;
+  padding: 0.3rem 0.45rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  color: var(--graphite);
+  cursor: pointer;
+}
+
+.ng-editor-item:hover {
+  border-color: var(--ng-pine);
+}
+
+.ng-editor-item span {
+  font-size: 0.7rem;
+  color: var(--graphite-soft);
+}
+
+.ng-editor-form {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ng-editor-form h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+}
+
+.ng-editor-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.72rem;
+  color: var(--graphite-soft);
+}
+
+.ng-editor-form input[type='text'],
+.ng-editor-form textarea,
+.ng-editor-form select {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.82rem;
+  color: var(--graphite);
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  padding: 0.35rem 0.5rem;
+  outline: none;
+}
+
+.ng-editor-form input[type='text']:focus,
+.ng-editor-form textarea:focus,
+.ng-editor-form select:focus {
+  border-color: var(--ng-pine);
+}
+
+.ng-editor-form label.ng-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--graphite);
+}
+
+.ng-editor-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.ng-editor-form-actions .ng-btn {
+  padding: 0.3rem 0.55rem;
+  font-size: 0.74rem;
+}
+
+.ng-btn.is-danger {
+  border-color: var(--ng-trunks);
+  color: var(--ng-trunks);
+}
+
+.ng-btn.is-danger:hover {
+  background: var(--ng-trunks);
+  color: #fff;
+}
+
+.ng-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ng-badge.is-draft {
+  display: inline-block;
+  border-color: var(--ng-history);
+  color: var(--ng-history);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.ng-card-text {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--graphite-soft);
+}
+
+a.ng-card-title {
+  display: block;
+  color: var(--ng-pine);
+  text-decoration: none;
+}
+
+a.ng-card-title:hover {
+  text-decoration: underline;
+}
+
+.ng-swatch.is-point {
+  background: transparent;
+  border: 2px solid var(--ng-pine);
+}
+
 /* ---------------- мобильный режим ---------------- */
 
 @media (max-width: 860px) {

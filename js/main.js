@@ -1,15 +1,23 @@
 /**
  * Точка входа автономного модуля карты.
  *
- * Собирает состояние (слои, период, семья, поиск, выбранный объект), связывает
- * карту, панели и карточки. Данные приходят из `data.js` (postMessage / fetch / snapshot).
+ * Собирает состояние (слой, период, семья, поиск, выбранная точка), связывает
+ * карту, панели, карточки и редактор привязок. Данные приходят из `data.js`
+ * (postMessage / fetch / snapshot).
+ *
+ * Запись выполняет родительская страница Chatium: модуль отправляет сообщения
+ * `placement-save` / `placement-delete` / `import-points`, а получает
+ * `placement-saved` и `refresh` (новый контракт).
  */
 
-import { resolveData, postToParent, isEmbedded } from './data.js'
-import { createMap, setBasemap } from './map.js'
+import { resolveData, postToParent, isEmbedded, originAllowed, validateContract } from './data.js'
+import { MESSAGE_NAMESPACE } from './config.js'
+import { createMap, setBasemap, fitPlan } from './map.js'
 import { createLayers } from './layers.js'
-import { findPlan, loadPlansCatalog } from './plans.js'
-import { renderHouseCard, renderPlotCard } from './card.js'
+import { createPlacements, placementLabel, placementTitle } from './placements.js'
+import { createEditor } from './editor.js'
+import { checkPlan, findPlan, loadPlansCatalog } from './plans.js'
+import { renderHouseCard, renderPlotCard, renderPointCard, renderUnplacedCard } from './card.js'
 import {
   renderBasemaps,
   renderFamilies,
@@ -19,6 +27,16 @@ import {
   renderSearchResults,
   updateLayersHint,
 } from './panels.js'
+import { clampToLayer, toPointIn } from './contract.js'
+
+/** Координатное пространство прежней карты (участки и маркеры живут в нём). */
+const BASE_SPACE_ID = 'simple-1123x793'
+
+/** Идентификатор слоя современной схемы. */
+const MODERN_LAYER_ID = 'modern-scheme'
+
+/** Сколько ждать ответа родительской страницы на запись. */
+const SAVE_TIMEOUT_MS = 20000
 
 const state = {
   layers: { houses: true, land: true, events: true, families: false, historical: false, lost: false },
@@ -29,13 +47,22 @@ const state = {
   query: '',
   selectedHouseId: null,
   selectedPlotId: null,
+  selectedPlacementId: null,
   relatedHouseIds: new Set(),
+  relatedPlacementIds: new Set(),
+  editor: false,
+  canPublish: false,
+  pending: null,
 }
 
 let contract = null
 let layersApi = null
 let mapApi = null
+let placementsApi = null
+let editorApi = null
 let catalog = null
+
+const pendingRequests = new Map()
 
 const elements = {
   status: document.getElementById('status'),
@@ -53,9 +80,64 @@ const elements = {
   toggleSidebar: document.getElementById('toggle-sidebar'),
 }
 
+const editorElements = {
+  root: document.getElementById('editor'),
+  hint: document.getElementById('editor-hint'),
+  importBtn: document.getElementById('editor-import'),
+  addBtn: document.getElementById('editor-add'),
+  refreshBtn: document.getElementById('editor-refresh'),
+  status: document.getElementById('editor-status'),
+  freeCount: document.getElementById('editor-free-count'),
+  freeList: document.getElementById('editor-free'),
+  unplacedCount: document.getElementById('editor-unplaced-count'),
+  unplacedList: document.getElementById('editor-unplaced'),
+  form: document.getElementById('editor-form'),
+  formTitle: document.getElementById('editor-form-title'),
+  original: document.getElementById('editor-original'),
+  label: document.getElementById('editor-label'),
+  title: document.getElementById('editor-title'),
+  description: document.getElementById('editor-description'),
+  target: document.getElementById('editor-target'),
+  published: document.getElementById('editor-published'),
+  saveBtn: document.getElementById('editor-save'),
+  moveBtn: document.getElementById('editor-move'),
+  unlinkBtn: document.getElementById('editor-unlink'),
+  deleteBtn: document.getElementById('editor-delete'),
+  cancelBtn: document.getElementById('editor-cancel'),
+}
+
 /* ------------------------------------------------------------------ */
 /* Производные наборы                                                  */
 /* ------------------------------------------------------------------ */
+
+function currentPlan() {
+  return findPlan(catalog, state.planId) || (catalog && catalog.plans ? catalog.plans[0] : null)
+}
+
+function isBasePlan() {
+  const plan = currentPlan()
+  return !!plan && (plan.spaceId || (plan.coordinateSpace && plan.coordinateSpace.id)) === BASE_SPACE_ID
+}
+
+function placementsOfPlan() {
+  if (!contract) return []
+  return (contract.placements || []).filter((placement) => placement.layerId === state.planId)
+}
+
+function placementsById() {
+  const map = new Map()
+  for (const placement of contract.placements || []) map.set(placement.id, placement)
+  return map
+}
+
+function findPlacementForTarget(type, id) {
+  if (!contract) return null
+  return (
+    (contract.placements || []).find(
+      (placement) => placement.layerId === state.planId && placement.targetType === type && placement.targetId === id,
+    ) || null
+  )
+}
 
 function derive() {
   const period = (contract.periods || []).find((item) => item.id === state.periodId) || { kind: 'all', year: null }
@@ -85,7 +167,6 @@ function derive() {
 
     if (periodYear != null && house.builtYearNum != null && house.builtYearNum > periodYear) continue
 
-    // семья не скрывает остальные дачи, а подсвечивает свои (см. highlightHouseIds)
     visibleHouseIds.add(house.id)
   }
 
@@ -95,15 +176,29 @@ function derive() {
     }
   }
 
+  // какие точки можно показывать этому зрителю
+  const visiblePlacementIds = new Set()
+  for (const placement of placementsOfPlan()) {
+    if (state.editor) {
+      visiblePlacementIds.add(placement.id)
+      continue
+    }
+    if (placement.publicationStatus === 'published' && placement.target) visiblePlacementIds.add(placement.id)
+  }
+
   return {
     visibleHouseIds,
     familyHouseIds,
     familyLinkedHouseIds,
-    // что подсвечивать: выбранная семья, а без выбора — все дачи со связями с семьями
     highlightHouseIds: state.familyId ? familyHouseIds : familyLinkedHouseIds,
     eventHouseIds,
     familyPlotIds,
     dimNonFamily: state.layers.families || !!state.familyId,
+    visiblePlacementIds,
+    relatedPlacementIds: state.relatedPlacementIds,
+    selectedPlacementId: state.selectedPlacementId,
+    placementsById: placementsById(),
+    dimNonLinked: false,
   }
 }
 
@@ -112,16 +207,54 @@ function derive() {
 /* ------------------------------------------------------------------ */
 
 function render() {
-  if (!contract || !layersApi) return
-  layersApi.apply(Object.assign({}, state, derive()))
+  if (!contract) return
+  const derived = derive()
+  if (layersApi) layersApi.apply(Object.assign({}, state, derived))
+  if (placementsApi) placementsApi.apply(derived)
   renderCard()
 }
 
 function renderCard() {
+  if (!contract) return
+
+  if (state.selectedPlacementId) {
+    const placement = (contract.placements || []).find((item) => item.id === state.selectedPlacementId)
+    if (placement) {
+      const plan = currentPlan()
+      renderPointCard(elements.card, placement, {
+        layerTitle: (plan && plan.title) || 'Точка на схеме',
+        editor: state.editor,
+        onClose() {
+          state.selectedPlacementId = null
+          if (editorApi) editorApi.clear()
+          render()
+        },
+        onEdit(nextPlacement) {
+          if (editorApi) editorApi.select(nextPlacement)
+        },
+      })
+      elements.card.hidden = false
+      return
+    }
+  }
+
   if (state.selectedHouseId) {
     const house = contract.houses.find((item) => item.id === state.selectedHouseId)
     if (house) {
-      renderHouseCard(elements.card, house, cardContext)
+      const unplaced = state.planId === MODERN_LAYER_ID && !findPlacementForTarget('house', house.id)
+      if (unplaced) {
+        renderUnplacedCard(elements.card, house, {
+          onClose() {
+            state.selectedHouseId = null
+            render()
+          },
+          onShowOnBase(nextHouse) {
+            showOnBase(nextHouse)
+          },
+        })
+      } else {
+        renderHouseCard(elements.card, house, cardContext)
+      }
       elements.card.hidden = false
       return
     }
@@ -165,14 +298,36 @@ const cardContext = {
 /* Выбор объектов                                                      */
 /* ------------------------------------------------------------------ */
 
+function selectPlacement(placement, focus) {
+  if (!placement) return
+  state.selectedPlacementId = placement.id
+  state.selectedHouseId = null
+  state.selectedPlotId = null
+
+  if (focus !== false && placementsApi) placementsApi.focus(placement)
+  if (state.editor && editorApi) editorApi.select(placement)
+
+  render()
+  postToParent({ type: 'point-selected', pointId: placement.id, layerId: placement.layerId })
+}
+
 function selectHouse(houseId, focus) {
   const house = contract.houses.find((item) => item.id === houseId)
   if (!house) return
 
+  if (state.planId === MODERN_LAYER_ID) {
+    const placement = findPlacementForTarget('house', houseId)
+    if (placement) {
+      selectPlacement(placement, focus)
+      return
+    }
+  }
+
   state.selectedHouseId = houseId
+  state.selectedPlacementId = null
   state.selectedPlotId = null
 
-  if (focus !== false) layersApi.focusHouse(house)
+  if (focus !== false && layersApi && isBasePlan()) layersApi.focusHouse(house)
 
   render()
   postToParent({ type: 'house-selected', houseId })
@@ -180,18 +335,30 @@ function selectHouse(houseId, focus) {
 
 function selectPlot(plot) {
   if (!plot) return
+
+  if (state.planId === MODERN_LAYER_ID) {
+    const placement = findPlacementForTarget('plot', plot.id)
+    if (placement) {
+      selectPlacement(placement)
+      return
+    }
+  }
+
   state.selectedPlotId = plot.id
   state.selectedHouseId = null
+  state.selectedPlacementId = null
   render()
 }
 
-/* ------------------------------------------------------------------ */
-/* Панели                                                              */
-/* ------------------------------------------------------------------ */
-
-function currentPlan() {
-  return findPlan(catalog, state.planId) || (catalog && catalog.plans ? catalog.plans[0] : null)
+/** Переключиться на прежнюю карту и показать объект. */
+async function showOnBase(house) {
+  await applyPlan('base')
+  if (house) selectHouse(house.id)
 }
+
+/* ------------------------------------------------------------------ */
+/* Слои и подложки                                                     */
+/* ------------------------------------------------------------------ */
 
 function geoChecks() {
   const plan = currentPlan()
@@ -206,18 +373,58 @@ function geoChecks() {
   }))
 }
 
-async function applyPlan(planId) {
-  const plan = findPlan(catalog, planId) || (catalog && catalog.plans ? catalog.plans[0] : null)
+async function applyPlan(planId, options) {
+  const settings = options || {}
+  let plan = findPlan(catalog, planId) || findPlan(catalog, catalog && catalog.defaultPlanId)
   if (!plan) return
+
+  // посетителю показываем только готовые слои; редактору — и проверочные
+  if (!state.editor && plan.status !== 'active') {
+    plan = findPlan(catalog, catalog.defaultPlanId) || plan
+  }
+
+  const check = checkPlan(plan)
+  if (!check.ok && plan.status !== 'test') {
+    const fallback = findPlan(catalog, catalog.defaultPlanId)
+    if (fallback && fallback.id !== plan.id && checkPlan(fallback).ok) {
+      plan = fallback
+    } else {
+      elements.status.hidden = false
+      elements.status.className = 'ng-status is-error'
+      elements.status.textContent = 'Подложка «' + plan.title + '» недоступна: ' + check.problems.join('; ')
+      return
+    }
+  }
 
   state.planId = plan.id
   setBasemap(mapApi, plan)
+  if (!settings.keepView) fitPlan(mapApi, plan)
 
   state.geoJson = {}
   for (const layer of plan.layers || []) state.geoJson[layer.id] = layer.default === true
   if (layersApi) await layersApi.loadGeoJsonLayers(plan.layers || [])
 
+  const baseVisible = (plan.spaceId || (plan.coordinateSpace && plan.coordinateSpace.id)) === BASE_SPACE_ID
+  if (layersApi) layersApi.setBaseVisible(baseVisible)
+
+  if (placementsApi) {
+    placementsApi.render(placementsOfPlan(), plan, { editor: state.editor })
+    placementsApi.setVisible(true)
+  }
+
+  if (editorApi) {
+    editorApi.setContext({
+      layer: plan,
+      houses: contract.houses,
+      plots: contract.plots,
+      canPublish: state.canPublish,
+    })
+  }
+
+  renderPanels()
   render()
+  renderEditorLists()
+  postToParent({ type: 'layer-changed', layerId: plan.id })
 }
 
 function renderPanels() {
@@ -232,9 +439,15 @@ function renderPanels() {
   )
   updateLayersHint(elements.layersHint, state.layers)
 
-  renderBasemaps(elements.basemaps, (catalog && catalog.plans) || [], state.planId, (planId) => {
-    applyPlan(planId).then(() => renderPanels())
-  })
+  renderBasemaps(
+    elements.basemaps,
+    (catalog && catalog.plans) || [],
+    state.planId,
+    (planId) => {
+      applyPlan(planId).then(() => renderPanels())
+    },
+    { editor: state.editor },
+  )
 
   renderPeriods(elements.periods, contract.periods || [], state.periodId, (periodId) => {
     state.periodId = periodId
@@ -255,8 +468,213 @@ function renderPanels() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Редактор привязок                                                   */
+/* ------------------------------------------------------------------ */
+
+function payloadFromPlacement(placement) {
+  return {
+    id: placement.id,
+    layerId: placement.layerId,
+    coordinateSpaceId: placement.coordinateSpaceId,
+    x: placement.point[0],
+    y: placement.point[1],
+    sourcePointId: placement.sourcePointId || '',
+    originalLabel: placement.originalLabel || '',
+    label: placement.label || '',
+    title: placement.title || '',
+    description: placement.description || '',
+    targetType: placement.targetType || '',
+    targetId: placement.targetId || '',
+    publicationStatus: placement.publicationStatus || 'draft',
+    revision: Number(placement.revision) || 0,
+  }
+}
+
+function request(type, payload) {
+  const requestId = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
+  pendingRequests.set(requestId, { type, at: Date.now() })
+  postToParent(Object.assign({ type, requestId }, payload))
+  window.setTimeout(() => {
+    if (!pendingRequests.has(requestId)) return
+    pendingRequests.delete(requestId)
+    if (editorApi) {
+      editorApi.setBusy(false)
+      editorApi.setStatus('Родительская страница не ответила. Проверьте, что вы вошли как редактор.', 'error')
+    }
+  }, SAVE_TIMEOUT_MS)
+  return requestId
+}
+
+function savePlacement(payload) {
+  if (!state.editor) return
+  if (editorApi) {
+    editorApi.setBusy(true)
+    editorApi.setStatus('Сохраняем точку…', 'info')
+  }
+  request('placement-save', { payload })
+}
+
+function deletePlacement(id) {
+  if (!state.editor) return
+  if (editorApi) {
+    editorApi.setBusy(true)
+    editorApi.setStatus('Удаляем точку…', 'info')
+  }
+  request('placement-delete', { id })
+}
+
+function importPoints() {
+  if (!state.editor) return
+  if (editorApi) {
+    editorApi.setBusy(true)
+    editorApi.setStatus('Импортируем исходные точки схемы…', 'info')
+  }
+  request('import-points', { layerId: MODERN_LAYER_ID })
+}
+
+function computeUnplaced() {
+  const linkedHouses = new Set()
+  const linkedPlots = new Set()
+  for (const placement of contract.placements || []) {
+    if (placement.layerId !== MODERN_LAYER_ID) continue
+    if (placement.targetType === 'house' && placement.targetId) linkedHouses.add(placement.targetId)
+    if (placement.targetType === 'plot' && placement.targetId) linkedPlots.add(placement.targetId)
+  }
+
+  const items = []
+  for (const house of contract.houses) {
+    if (linkedHouses.has(house.id)) continue
+    const number = String(house.number || '').trim()
+    const title = String(house.title || '').trim()
+    items.push({
+      type: 'house',
+      id: house.id,
+      title: (number ? 'Дача №' + number : 'Дача без номера') + (title ? ' — ' + title : ''),
+      hint: house.point ? 'есть метка на прежней карте' : 'метки нет и на прежней карте',
+    })
+  }
+  for (const plot of contract.plots) {
+    if (linkedPlots.has(plot.id)) continue
+    const number = String(plot.number || '').trim()
+    const title = String(plot.title || '').trim()
+    items.push({
+      type: 'plot',
+      id: plot.id,
+      title: (number ? 'Участок №' + number : 'Участок') + (title ? ' — ' + title : ''),
+      hint: 'участок каталога',
+    })
+  }
+  return items
+}
+
+function renderEditorLists() {
+  if (!state.editor || !editorApi) return
+  const free = placementsOfPlan().filter((placement) => !placement.target)
+  editorApi.renderLists(computeUnplaced(), free)
+}
+
+function setEditor(enabled, canPublish) {
+  state.editor = !!enabled
+  state.canPublish = !!canPublish
+  document.documentElement.classList.toggle('is-editor', state.editor)
+
+  if (editorApi) {
+    editorApi.setEnabled(state.editor)
+    editorApi.setContext({
+      layer: currentPlan(),
+      houses: contract ? contract.houses : [],
+      plots: contract ? contract.plots : [],
+      canPublish: state.canPublish,
+    })
+  }
+
+  if (placementsApi && contract) {
+    placementsApi.render(placementsOfPlan(), currentPlan(), { editor: state.editor })
+  }
+
+  renderPanels()
+  renderEditorLists()
+  render()
+}
+
+function setupEditor() {
+  editorApi = createEditor(editorElements, {
+    onImport() {
+      importPoints()
+    },
+    onRefresh() {
+      postToParent({ type: 'refresh-request' })
+    },
+    onAddPoint() {
+      state.pending = { mode: 'add' }
+    },
+    onMoveStart(placement) {
+      state.pending = { mode: 'move', placement }
+    },
+    onCancel() {
+      state.pending = null
+    },
+    onSave(payload) {
+      savePlacement(payload)
+    },
+    onDelete(id) {
+      deletePlacement(id)
+    },
+    onPickPlacement(id) {
+      const placement = (contract.placements || []).find((item) => item.id === id)
+      if (!placement) return
+      if (placement.layerId !== state.planId) {
+        applyPlan(placement.layerId).then(() => selectPlacement(placement))
+        return
+      }
+      selectPlacement(placement)
+    },
+    onPickUnplaced(key) {
+      const parts = String(key || '').split(':')
+      if (parts.length !== 2) return
+      if (parts[0] === 'house') selectHouse(parts[1])
+      if (parts[0] === 'plot') selectPlot(contract.plots.find((plot) => plot.id === parts[1]))
+    },
+  })
+}
+
+/* ------------------------------------------------------------------ */
 /* Поиск                                                               */
 /* ------------------------------------------------------------------ */
+
+function searchMatches(query) {
+  const matches = []
+
+  for (const placement of placementsOfPlan()) {
+    const label = String(placement.label || '').toLowerCase()
+    const original = String(placement.originalLabel || '').toLowerCase()
+    const title = String(placement.title || '').toLowerCase()
+    const target = placement.target || {}
+    const targetTitle = String(target.title || '').toLowerCase()
+    const targetNumber = String(target.number || '').toLowerCase()
+    if (
+      label.indexOf(query) !== -1 ||
+      original.indexOf(query) !== -1 ||
+      title.indexOf(query) !== -1 ||
+      targetTitle.indexOf(query) !== -1 ||
+      targetNumber.indexOf(query) !== -1
+    ) {
+      matches.push({ kind: 'placement', placement })
+    }
+  }
+
+  for (const house of contract.houses) {
+    const number = String(house.number || '').toLowerCase()
+    const title = String(house.title || '').toLowerCase()
+    if (number.indexOf(query) !== -1 || title.indexOf(query) !== -1) {
+      if (!matches.some((item) => item.kind === 'placement' && item.placement.targetId === house.id)) {
+        matches.push({ kind: 'house', house })
+      }
+    }
+  }
+
+  return matches.slice(0, 10)
+}
 
 function setupSearch() {
   elements.search.addEventListener('input', () => {
@@ -270,22 +688,41 @@ function setupSearch() {
       return
     }
 
-    const matches = contract.houses
-      .filter((house) => {
-        const number = String(house.number || '').toLowerCase()
-        const title = String(house.title || '').toLowerCase()
-        return number.indexOf(query) !== -1 || title.indexOf(query) !== -1
-      })
-      .slice(0, 8)
-
-    renderSearchResults(elements.results, matches, (house) => {
-      elements.search.value = ''
-      state.query = ''
-      elements.results.hidden = true
-      elements.results.innerHTML = ''
-      selectHouse(house.id)
+    const matches = searchMatches(query)
+    const items = matches.map((match) => {
+      if (match.kind === 'placement') {
+        const placement = match.placement
+        return {
+          id: placement.id,
+          number: placementLabel(placement),
+          title: placementTitle(placement),
+          onMap: true,
+          onPick: () => {
+            elements.search.value = ''
+            state.query = ''
+            elements.results.hidden = true
+            elements.results.innerHTML = ''
+            selectPlacement(placement)
+          },
+        }
+      }
+      const house = match.house
+      return {
+        id: house.id,
+        number: house.number ? '№' + house.number : 'Дача',
+        title: house.title || '',
+        onMap: !!house.point,
+        onPick: () => {
+          elements.search.value = ''
+          state.query = ''
+          elements.results.hidden = true
+          elements.results.innerHTML = ''
+          selectHouse(house.id)
+        },
+      }
     })
 
+    renderSearchResults(elements.results, items)
     render()
   })
 
@@ -308,7 +745,9 @@ function readUrlOptions() {
   return {
     houseId: params.get('house') || '',
     related: params.get('related') === '1',
-    planId: params.get('plan') || '',
+    planId: params.get('plan') || params.get('layer') || '',
+    pointId: params.get('point') || '',
+    editor: params.get('editor') === '1',
     apiUrl: params.get('api') || '',
   }
 }
@@ -320,6 +759,79 @@ function setupSidebarToggle() {
     elements.toggleSidebar.setAttribute('aria-expanded', hidden ? 'false' : 'true')
     window.setTimeout(() => window.dispatchEvent(new Event('resize')), 60)
   })
+}
+
+function setupMapClick() {
+  mapApi.map.on('click', (event) => {
+    if (!state.editor) return
+    const plan = currentPlan()
+    if (!plan) return
+    const point = clampToLayer(toPointIn(event.latlng, plan), plan)
+
+    if (state.pending && state.pending.mode === 'move' && state.pending.placement) {
+      const placement = state.pending.placement
+      state.pending = null
+      const payload = payloadFromPlacement(placement)
+      payload.x = point[0]
+      payload.y = point[1]
+      savePlacement(payload)
+      return
+    }
+
+    if (state.pending && state.pending.mode === 'add') {
+      state.pending = null
+      if (editorApi) editorApi.startAdd(point)
+    }
+  })
+}
+
+function setupParentMessages() {
+  window.addEventListener('message', (event) => {
+    if (!originAllowed(event.origin)) return
+    const data = event.data
+    if (!data || data.namespace !== MESSAGE_NAMESPACE) return
+
+    if (data.type === 'refresh' && data.contract) {
+      applyContract(data.contract)
+      return
+    }
+
+    if (data.type === 'editor-state') {
+      setEditor(!!data.editor, !!data.canPublish)
+      return
+    }
+
+    if (data.type === 'placement-saved') {
+      if (data.requestId) pendingRequests.delete(data.requestId)
+      if (editorApi) {
+        editorApi.setBusy(false)
+        if (data.ok) {
+          editorApi.setStatus(data.message || 'Сохранено.', 'ok')
+        } else {
+          editorApi.setStatus('Не сохранено: ' + (data.error || 'неизвестная ошибка'), 'error')
+        }
+      }
+      if (data.ok && data.placementId) {
+        const placement = (contract.placements || []).find((item) => item.id === data.placementId)
+        if (placement) selectPlacement(placement, false)
+      }
+    }
+  })
+}
+
+function applyContract(nextContract) {
+  try {
+    contract = validateContract(nextContract)
+  } catch (error) {
+    if (window.console) console.warn('Новый контракт не принят:', error)
+    return
+  }
+
+  if (state.selectedPlacementId && !(contract.placements || []).some((item) => item.id === state.selectedPlacementId)) {
+    state.selectedPlacementId = null
+  }
+
+  applyPlan(state.planId, { keepView: true })
 }
 
 async function boot() {
@@ -335,20 +847,38 @@ async function boot() {
     const options = resolved.options || {}
     const houseId = options.houseId || urlOptions.houseId
     const related = options.related != null ? !!options.related : urlOptions.related
+    const pointId = options.pointId || urlOptions.pointId
+    const editorEnabled = options.editor != null ? !!options.editor : urlOptions.editor
+    const canPublish = !!options.canPublish
 
-    mapApi = createMap(document.getElementById('map'), contract)
+    mapApi = createMap(document.getElementById('map'))
     layersApi = createLayers(mapApi.map, contract, {
       onPlotClick: selectPlot,
       onHouseClick: (house) => selectHouse(house.id),
     })
+    placementsApi = createPlacements(mapApi.map, {
+      onPointClick: (placement) => selectPlacement(placement),
+      onPointMoved: (placement, point) => {
+        if (!state.editor) return
+        const payload = payloadFromPlacement(placement)
+        payload.x = point[0]
+        payload.y = point[1]
+        savePlacement(payload)
+      },
+    })
 
-    // подложка берётся из каталога `data/plans.json`, а не из кода модуля
+    setupEditor()
+    setupParentMessages()
+
+    // подложка берётся из каталога `data/plans.js`, а не из кода модуля
     catalog = await loadPlansCatalog(contract)
-    await applyPlan(urlOptions.planId || catalog.defaultPlanId)
 
-    renderPanels()
+    setEditor(editorEnabled, canPublish)
+    await applyPlan(options.layerId || urlOptions.planId || catalog.defaultPlanId)
+
     setupSearch()
     setupSidebarToggle()
+    setupMapClick()
 
     // на телефоне внутри страницы панель по умолчанию свёрнута — иначе она
     // съедает половину высоты iframe и карта почти не видна
@@ -362,18 +892,29 @@ async function boot() {
       const house = contract.houses.find((item) => item.id === houseId)
       for (const relatedId of (house && house.relatedHouseIds) || []) {
         state.relatedHouseIds.add(relatedId)
+        const placement = findPlacementForTarget('house', relatedId)
+        if (placement) state.relatedPlacementIds.add(placement.id)
       }
     }
 
     elements.status.hidden = true
     render()
 
-    if (houseId) selectHouse(houseId)
+    if (pointId) {
+      const placement = (contract.placements || []).find((item) => item.id === pointId)
+      if (placement) {
+        if (placement.layerId !== state.planId) await applyPlan(placement.layerId)
+        selectPlacement(placement)
+      }
+    } else if (houseId) {
+      selectHouse(houseId)
+    }
 
     postToParent({
       type: 'ready-state',
       counts: contract.counts || null,
       source: resolved.source,
+      layerId: state.planId,
     })
   } catch (error) {
     elements.status.hidden = false

@@ -1,10 +1,13 @@
 /**
- * Карточки поверх карты: выбранная дача и выбранный участок.
+ * Карточки поверх карты: точка схемы, выбранная дача, выбранный участок
+ * и сообщение «на современной схеме пока не отмечено».
+ *
  * Ссылки на страницы музея — абсолютные (`pageUrl` из контракта) и открываются
  * в родительском окне (`target="_top"`), чтобы не открывать сайт внутри iframe.
  */
 
 import { escapeHtml, formatPeriod, houseShort, houseTitle } from './contract.js'
+import { placementLabel, placementTitle } from './placements.js'
 
 const FAMILY_TYPE_LABELS = {
   owned: 'Семья владела',
@@ -117,6 +120,121 @@ export function renderHouseCard(container, house, ctx) {
   if (focusButton) {
     focusButton.addEventListener('click', () => ctx.onFocusPlot(house.plotId))
   }
+}
+
+/**
+ * Карточка точки размещения.
+ * `ctx` — { layerTitle, editor, onClose, onEdit, onFocusTarget }.
+ */
+export function renderPointCard(container, placement, ctx) {
+  const target = placement.target || null
+  const label = placementLabel(placement)
+  const original = String(placement.originalLabel || '').trim()
+  const working = String(placement.label || '').trim()
+
+  const originalRow =
+    original && original !== working
+      ? '<div class="ng-card-row"><span>Исходный номер на схеме:</span><b>' + escapeHtml(original) + '</b></div>'
+      : ''
+
+  const draftBadge =
+    placement.publicationStatus === 'published'
+      ? ''
+      : '<div class="ng-card-row"><span class="ng-badge is-draft">черновик — виден только редакторам</span></div>'
+
+  const photo =
+    target && target.photoUrl
+      ? '<img class="ng-card-photo" src="' + escapeHtml(target.photoUrl) + '" alt="' + escapeHtml(target.title || '') + '" loading="lazy" />'
+      : ''
+
+  const targetBlock = target
+    ? '<div class="ng-card-section"><h4>Объект музея</h4>' +
+      (target.pageUrl
+        ? '<a class="ng-card-title" href="' + escapeHtml(target.pageUrl) + '" target="_top" rel="noopener">' + escapeHtml(target.title || 'Объект') + '</a>'
+        : '<div class="ng-card-title">' + escapeHtml(target.title || 'Объект') + '</div>') +
+      (target.number ? row('Номер дачи', target.number) : '') +
+      (target.builtYear ? row('Построена', target.builtYear) : '') +
+      (target.architect ? row('Архитектор', target.architect) : '') +
+      '</div>'
+    : '<div class="ng-card-section"><h4>Объект музея</h4><p class="ng-empty">Привязка к объекту музея не задана — это заготовка точки.</p></div>'
+
+  const openTarget =
+    target && target.pageUrl
+      ? '<a class="ng-btn ng-btn-primary" href="' + escapeHtml(target.pageUrl) + '" target="_top" rel="noopener">Открыть страницу объекта →</a>'
+      : ''
+
+  const editButton = ctx.editor
+    ? '<button type="button" class="ng-btn" data-action="edit">Редактировать точку</button>'
+    : ''
+
+  container.innerHTML =
+    '<div class="ng-card-head">' +
+    '<div><span class="ng-eyebrow">' +
+    escapeHtml(ctx.layerTitle || 'Точка на схеме') +
+    '</span><h3>Точка ' +
+    escapeHtml(label) +
+    '</h3></div>' +
+    '<button type="button" class="ng-card-close" data-action="close" aria-label="Закрыть">✕</button>' +
+    '</div>' +
+    '<div class="ng-card-body">' +
+    photo +
+    (placement.title ? '<div class="ng-card-title">' + escapeHtml(placement.title) + '</div>' : '') +
+    originalRow +
+    draftBadge +
+    targetBlock +
+    (placement.description
+      ? '<div class="ng-card-section"><h4>Описание точки</h4><p class="ng-card-text">' + escapeHtml(placement.description) + '</p></div>'
+      : '') +
+    '</div>' +
+    '<div class="ng-card-foot">' +
+    openTarget +
+    editButton +
+    '<button type="button" class="ng-btn" data-action="close">Закрыть</button>' +
+    '</div>'
+
+  container.querySelectorAll('[data-action="close"]').forEach((button) => {
+    button.addEventListener('click', () => ctx.onClose())
+  })
+
+  const edit = container.querySelector('[data-action="edit"]')
+  if (edit) edit.addEventListener('click', () => ctx.onEdit(placement))
+}
+
+/**
+ * Сообщение для ссылки `/map?house=<id>`, когда объект не размещён на современной
+ * схеме. Если у объекта есть метка на прежней карте — предлагаем переключиться.
+ */
+export function renderUnplacedCard(container, house, ctx) {
+  const onBase = !!house.point
+
+  container.innerHTML =
+    '<div class="ng-card-head">' +
+    '<div><span class="ng-eyebrow">Дача</span><h3>' +
+    escapeHtml(house.number ? 'Дача №' + house.number : 'Дача без номера') +
+    '</h3></div>' +
+    '<button type="button" class="ng-card-close" data-action="close" aria-label="Закрыть">✕</button>' +
+    '</div>' +
+    '<div class="ng-card-body">' +
+    (house.title ? '<div class="ng-card-title">' + escapeHtml(house.title) + '</div>' : '') +
+    '<div class="ng-card-row"><span>На современной схеме пока не отмечено.</span></div>' +
+    (onBase
+      ? '<p class="ng-card-text">Объект отмечен на прежней карте — можно посмотреть его там.</p>'
+      : '<p class="ng-card-text">У объекта пока нет метки и на прежней карте.</p>') +
+    '</div>' +
+    '<div class="ng-card-foot">' +
+    (onBase ? '<button type="button" class="ng-btn ng-btn-primary" data-action="base">Показать на прежней карте</button>' : '') +
+    (house.pageUrl
+      ? '<a class="ng-btn" href="' + escapeHtml(house.pageUrl) + '" target="_top" rel="noopener">Открыть историю дачи →</a>'
+      : '') +
+    '<button type="button" class="ng-btn" data-action="close">Закрыть</button>' +
+    '</div>'
+
+  container.querySelectorAll('[data-action="close"]').forEach((button) => {
+    button.addEventListener('click', () => ctx.onClose())
+  })
+
+  const baseButton = container.querySelector('[data-action="base"]')
+  if (baseButton) baseButton.addEventListener('click', () => ctx.onShowOnBase(house))
 }
 
 export function renderPlotCard(container, plot, ctx) {

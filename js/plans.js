@@ -1,17 +1,16 @@
 /**
  * Каталог картографических подложек.
  *
- * Подложки хранятся отдельно от интерактивной геометрии — в файле
- * `map-app/data/plans.json`. Чтобы заменить изображение, достаточно поправить
- * этот файл (и увеличить `version`), код модуля менять не нужно.
+ * Источник правды — `shared/mapLayers.ts` в воркспейсе музея; файл
+ * `data/plans.js` генерируется из него при публикации модуля. Здесь только
+ * чтение каталога и проверки совместимости слоя.
  *
- * Координатное пространство одно и то же для всех подложек: пиксели схемы
- * 1123 × 793, начало координат — левый верхний угол. Подложка, у которой
- * заявлена другая система координат, другие размеры, другие границы или
- * незакрытая калибровка, НЕ применяется автоматически (см. `checkPlan`).
+ * У КАЖДОГО слоя своя координатная рамка (`spaceId`, `width`, `height`, `bounds`),
+ * поэтому слои с разными размерами не конфликтуют. Слой применяется, только если
+ * его рамка внутренне согласована и калибровка подтверждена (`checkPlan`).
  */
 
-import { MAP_HEIGHT, MAP_WIDTH } from './contract.js'
+import { layerBounds, layerBoundsLatLng, layerViewBounds } from './contract.js'
 
 /** Корень модуля (`map-app/`) — относительно него задаются пути в конфиге. */
 export const APP_BASE = new URL('../', import.meta.url)
@@ -19,7 +18,7 @@ export const APP_BASE = new URL('../', import.meta.url)
 /** Конфигурационный файл каталога подложек. */
 export const PLANS_URL = new URL('./data/plans.js', APP_BASE).href
 
-/** Идентификатор координатного пространства схемы. */
+/** Идентификатор координатного пространства прежней карты. */
 export const SPACE_CRS = 'simple'
 export const SPACE_ID = 'simple-1123x793'
 
@@ -34,60 +33,39 @@ export function planImageUrl(plan) {
 
 /** Границы подложки в формате Leaflet `[[lat, lng], [lat, lng]]`. */
 export function planBoundsLatLng(plan) {
-  const box = (plan && plan.bounds) || null
-  if (!box) {
-    return [
-      [0, 0],
-      [MAP_HEIGHT, MAP_WIDTH],
-    ]
-  }
-  const x = Number(box.x) || 0
-  const y = Number(box.y) || 0
-  const width = Number(box.width) || MAP_WIDTH
-  const height = Number(box.height) || MAP_HEIGHT
-  return [
-    [MAP_HEIGHT - (y + height), x],
-    [MAP_HEIGHT - y, x + width],
-  ]
+  return layerBoundsLatLng(plan)
+}
+
+/** Стартовый вид слоя в формате Leaflet. */
+export function planViewBounds(plan) {
+  return layerViewBounds(plan)
 }
 
 /**
- * Проверка совместимости подложки с координатным пространством схемы.
- * Возвращает список проблем: если он не пуст, подложку ставить нельзя.
+ * Проверка согласованности слоя. Возвращает список проблем: если он не пуст,
+ * подложку ставить нельзя.
  */
-export function checkPlan(plan, space) {
+export function checkPlan(plan) {
   const problems = []
   if (!plan) return { ok: false, problems: ['подложка не найдена в каталоге'] }
 
   if (!plan.image) problems.push('не задан адрес изображения (image)')
-  if (plan.status === 'archive') {
-    problems.push('это архивный оригинал — он не привязан к координатной сетке схемы')
-  }
-
-  const crs = plan.crs || SPACE_CRS
-  if (crs !== (space.crs || SPACE_CRS)) {
-    problems.push('другая система координат: «' + crs + '», нужна «' + (space.crs || SPACE_CRS) + '»')
-  }
-
-  const width = Number(space.width) || MAP_WIDTH
-  const height = Number(space.height) || MAP_HEIGHT
-  if (plan.width != null && Number(plan.width) !== width) {
-    problems.push('ширина ' + plan.width + ' px не совпадает с ' + width + ' px')
-  }
-  if (plan.height != null && Number(plan.height) !== height) {
-    problems.push('высота ' + plan.height + ' px не совпадает с ' + height + ' px')
-  }
+  if (plan.status === 'archive') problems.push('это архивный оригинал — он не привязан к координатной сетке')
+  if (plan.status === 'preparation') problems.push('подложка ещё готовится к калибровке')
 
   const box = plan.bounds
   if (!box) {
     problems.push('не заданы границы подложки (bounds)')
-  } else if (
-    Number(box.x) !== 0 ||
-    Number(box.y) !== 0 ||
-    Number(box.width) !== width ||
-    Number(box.height) !== height
-  ) {
-    problems.push('границы подложки не совпадают с координатным пространством схемы')
+  } else {
+    if (!(Number(box.width) > 0) || !(Number(box.height) > 0)) {
+      problems.push('у границ подложки нулевой размер')
+    }
+    if (plan.width != null && Number(plan.width) !== Number(box.width)) {
+      problems.push('ширина ' + plan.width + ' не совпадает с границами ' + box.width)
+    }
+    if (plan.height != null && Number(plan.height) !== Number(box.height)) {
+      problems.push('высота ' + plan.height + ' не совпадает с границами ' + box.height)
+    }
   }
 
   const calibration = plan.calibration || {}
@@ -99,8 +77,8 @@ export function checkPlan(plan, space) {
 }
 
 /** Можно ли поставить подложку на карту. */
-export function isPlanUsable(plan, space) {
-  return plan && plan.status === 'active' && checkPlan(plan, space).ok
+export function isPlanUsable(plan) {
+  return !!plan && plan.status === 'active' && checkPlan(plan).ok
 }
 
 /** Найти подложку по идентификатору. */
@@ -115,47 +93,71 @@ export function pairOf(catalog, plan) {
   return catalog.plans.find((item) => item.pairId === plan.pairId && item.id !== plan.id) || null
 }
 
-/** Координатное пространство каталога (с запасными значениями). */
-export function catalogSpace(catalog) {
-  const space = (catalog && catalog.space) || {}
+/** Координатное пространство слоя (с запасными значениями). */
+export function catalogSpace(catalog, plan) {
+  const spaces = (catalog && catalog.spaces) || {}
+  const spaceId = (plan && (plan.spaceId || (plan.coordinateSpace && plan.coordinateSpace.id))) || SPACE_ID
+  const space = spaces[spaceId] || (plan && plan.coordinateSpace) || {}
+  const box = layerBounds(plan)
   return {
-    id: space.id || SPACE_ID,
+    id: space.id || spaceId,
     crs: space.crs || SPACE_CRS,
     unit: space.unit || 'px',
     origin: space.origin || 'top-left',
-    width: Number(space.width) || MAP_WIDTH,
-    height: Number(space.height) || MAP_HEIGHT,
+    width: Number(space.width) || box.width,
+    height: Number(space.height) || box.height,
   }
 }
 
-/** Каталог из контракта — запасной вариант, если `plans.json` недоступен. */
+/** Каталог из контракта — запасной вариант, если `data/plans.js` недоступен. */
 function catalogFromContract(contract) {
-  const plans = (contract && Array.isArray(contract.plans) ? contract.plans : []).map((plan) => ({
-    id: plan.id,
-    title: plan.title || plan.id,
-    kind: 'reconstructed',
-    year: '',
-    pairId: '',
-    image: plan.imageUrl || '',
-    format: '',
-    width: plan.width || MAP_WIDTH,
-    height: plan.height || MAP_HEIGHT,
-    bounds: { x: 0, y: 0, width: MAP_WIDTH, height: MAP_HEIGHT },
-    crs: SPACE_CRS,
-    version: '',
-    status: 'active',
-    attribution: plan.attribution || '',
-    sourceDocument: null,
-    calibration: { required: false, confirmed: true, note: '' },
-    layers: [],
+  const layers = (contract && Array.isArray(contract.layers) ? contract.layers : []).map((layer) => ({
+    id: layer.id,
+    title: layer.title || layer.id,
+    kind: layer.kind || 'reconstructed',
+    year: layer.year || '',
+    pairId: layer.pairId || '',
+    image: layer.image && layer.image.url ? layer.image.url : '',
+    format: (layer.image && layer.image.format) || '',
+    width: layer.coordinateSpace ? layer.coordinateSpace.width : 0,
+    height: layer.coordinateSpace ? layer.coordinateSpace.height : 0,
+    bounds: layer.bounds || null,
+    view: layer.view || null,
+    crs: (layer.coordinateSpace && layer.coordinateSpace.crs) || SPACE_CRS,
+    spaceId: (layer.coordinateSpace && layer.coordinateSpace.id) || SPACE_ID,
+    version: (layer.image && layer.image.version) || '',
+    status: layer.status || 'active',
+    default: !!layer.default,
+    attribution: layer.attribution || '',
+    sourceDocument: layer.sourceDocument || null,
+    calibration: layer.calibration || { required: false, confirmed: true, note: '' },
+    layers: layer.geoJsonLayers || [],
   }))
+
+  const spaces = {}
+  for (const plan of layers) {
+    if (!spaces[plan.spaceId]) {
+      spaces[plan.spaceId] = {
+        id: plan.spaceId,
+        crs: plan.crs,
+        unit: 'px',
+        origin: 'top-left',
+        width: plan.width,
+        height: plan.height,
+      }
+    }
+  }
 
   return {
     format: 'nikolina-map-plans',
-    version: 1,
-    space: { id: SPACE_ID, crs: SPACE_CRS, unit: 'px', origin: 'top-left', width: MAP_WIDTH, height: MAP_HEIGHT },
-    defaultPlanId: (contract && contract.defaultPlanId) || (plans[0] && plans[0].id) || '',
-    plans,
+    version: 2,
+    spaces,
+    defaultPlanId:
+      (contract && contract.defaultLayerId) ||
+      (layers.find((plan) => plan.default) || {}).id ||
+      (layers[0] && layers[0].id) ||
+      '',
+    plans: layers,
     fallback: true,
   }
 }
@@ -165,8 +167,7 @@ export async function loadPlansCatalog(contract) {
   try {
     // Каталог — обычный конфигурационный файл с данными (ES-модуль, чтобы он
     // отдавался и статикой Chatium, и GitHub Pages). Метка времени в адресе
-    // гарантирует, что редактор увидит свежий каталог сразу после публикации,
-    // а не закешированную копию GitHub Pages.
+    // гарантирует, что редактор увидит свежий каталог сразу после публикации.
     const module = await import(PLANS_URL + '?t=' + Date.now())
     const raw = (module && (module.plansCatalog || module.default)) || null
     if (!raw || !Array.isArray(raw.plans) || raw.plans.length === 0) {
@@ -174,7 +175,7 @@ export async function loadPlansCatalog(contract) {
     }
     return Object.assign({ fallback: false }, raw)
   } catch (error) {
-    if (window.console) console.warn('Каталог подложек не загрузился, беру подложки из контракта:', error)
+    if (window.console) console.warn('Каталог подложек не загрузился, беру слои из контракта:', error)
     return catalogFromContract(contract)
   }
 }
