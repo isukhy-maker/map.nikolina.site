@@ -94,16 +94,27 @@ export function renderFamilies(select, families, activeId, onChange) {
   select.onchange = () => onChange(select.value)
 }
 
-export function renderLegend(container) {
-  const items = [
+/**
+ * Легенда. `options.base === false` — на современной схеме нет геометрии
+ * прежней карты, поэтому остаются только обозначения точек.
+ */
+export function renderLegend(container, options) {
+  const settings = options || {}
+  const base = settings.base !== false
+
+  const baseItems = [
     { color: '#3f5144', text: 'Дача с историей' },
     { color: '#8fa08f', text: 'Данные уточняются (пунктир)' },
     { color: '#7a6a2f', text: 'Дом с событием' },
     { color: '#115142', ring: true, text: 'Связанная семья' },
     { line: true, text: 'Разделение участка' },
+  ]
+  const pointItems = [
     { color: '#115142', point: true, text: 'Точка схемы с объектом' },
     { color: '#b9b2a1', point: true, text: 'Свободная точка (заготовка)' },
   ]
+
+  const items = base ? baseItems.concat(pointItems) : pointItems
 
   container.innerHTML = items
     .map((item) => {

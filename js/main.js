@@ -78,6 +78,10 @@ const elements = {
   legend: document.getElementById('legend'),
   sidebar: document.getElementById('sidebar'),
   toggleSidebar: document.getElementById('toggle-sidebar'),
+  panelLayers: document.getElementById('panel-layers'),
+  panelPeriods: document.getElementById('panel-periods'),
+  panelFamily: document.getElementById('panel-family'),
+  panelLegend: document.getElementById('panel-legend'),
 }
 
 const editorElements = {
@@ -406,6 +410,7 @@ async function applyPlan(planId, options) {
 
   const baseVisible = (plan.spaceId || (plan.coordinateSpace && plan.coordinateSpace.id)) === BASE_SPACE_ID
   if (layersApi) layersApi.setBaseVisible(baseVisible)
+  setBasePanels(baseVisible)
 
   if (placementsApi) {
     placementsApi.render(placementsOfPlan(), plan, { editor: state.editor })
@@ -425,6 +430,17 @@ async function applyPlan(planId, options) {
   render()
   renderEditorLists()
   postToParent({ type: 'layer-changed', layerId: plan.id })
+}
+
+/**
+ * Панели фильтров описывают геометрию прежней карты (участки, дома, периоды,
+ * семьи). На современной схеме их нет — там работают точки размещений, поэтому
+ * лишние блоки скрываются, чтобы не предлагать неработающие фильтры.
+ */
+function setBasePanels(baseVisible) {
+  for (const panel of [elements.panelLayers, elements.panelPeriods, elements.panelFamily]) {
+    if (panel) panel.hidden = !baseVisible
+  }
 }
 
 function renderPanels() {
@@ -464,7 +480,7 @@ function renderPanels() {
     render()
   })
 
-  renderLegend(elements.legend)
+  renderLegend(elements.legend, { base: isBasePlan() })
 }
 
 /* ------------------------------------------------------------------ */
@@ -541,15 +557,23 @@ function computeUnplaced() {
     if (placement.targetType === 'plot' && placement.targetId) linkedPlots.add(placement.targetId)
   }
 
+  const plotById = new Map(contract.plots.map((plot) => [plot.id, plot]))
   const items = []
   for (const house of contract.houses) {
     if (linkedHouses.has(house.id)) continue
     const number = String(house.number || '').trim()
     const title = String(house.title || '').trim()
+    const plot = house.plotId ? plotById.get(house.plotId) : null
+    const plotNumber = plot ? String(plot.number || '').trim() : ''
+    const markerLabel = String(house.markerLabel || '').trim()
+    let head = 'Дача без номера'
+    if (number) head = 'Дача №' + number
+    else if (plotNumber) head = 'Дача на участке №' + plotNumber
+    else if (markerLabel) head = 'Дача (метка «' + markerLabel + '»)'
     items.push({
       type: 'house',
       id: house.id,
-      title: (number ? 'Дача №' + number : 'Дача без номера') + (title ? ' — ' + title : ''),
+      title: head + (title ? ' — ' + title : ''),
       hint: house.point ? 'есть метка на прежней карте' : 'метки нет и на прежней карте',
     })
   }

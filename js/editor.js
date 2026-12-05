@@ -71,6 +71,21 @@ export function createEditor(elements, handlers) {
     }
   }
 
+  /** Подпись дачи в списке: номер, иначе участок, иначе метка прежней карты. */
+  function houseOptionText(house) {
+    const number = String(house.number || '').trim()
+    const title = String(house.title || '').trim()
+    if (number) return '№' + number + (title ? ' — ' + title : '')
+
+    const plot = plots.find((item) => item.id === house.plotId)
+    const plotNumber = plot ? String(plot.number || '').trim() : ''
+    const markerLabel = String(house.markerLabel || '').trim()
+    let head = 'Дача без номера'
+    if (plotNumber) head = 'Дача на участке №' + plotNumber
+    else if (markerLabel) head = 'Дача (метка «' + markerLabel + '»)'
+    return head + (title ? ' — ' + title : '')
+  }
+
   function renderTargets(selectedValue) {
     if (!elements.target) return
     const parts = [option('', '— не привязано (заготовка) —', !selectedValue)]
@@ -79,10 +94,7 @@ export function createEditor(elements, handlers) {
       parts.push('<optgroup label="Дачи">')
       for (const house of houses) {
         const value = 'house:' + house.id
-        const number = String(house.number || '').trim()
-        const title = String(house.title || '').trim()
-        const text = (number ? '№' + number : 'Без номера') + (title ? ' — ' + title : '')
-        parts.push(option(value, text, value === selectedValue))
+        parts.push(option(value, houseOptionText(house), value === selectedValue))
       }
       parts.push('</optgroup>')
     }
