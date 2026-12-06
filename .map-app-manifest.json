@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-06T12:39:17.147Z",
+  "publishedAt": "2026-12-06T12:54:19.567Z",
   "files": {
     ".nojekyll": "811c9dc5-0",
-    "app.css": "ebef9319-4b87",
+    "app.css": "38a6afd0-4df5",
     "data/layers/plots.js": "4d14e1a6-113b",
     "data/plans.js": "a75fcbc7-342e",
     "index.html": "1ec2e9aa-12f8",
@@ -15,7 +15,7 @@
     "js/layers.js": "1b09c13-2b62",
     "js/main.js": "313cd223-7714",
     "js/map.js": "6081157a-ea7",
-    "js/panels.js": "9d96fa45-25f8",
+    "js/panels.js": "456dc428-2a87",
     "js/placements.js": "fecaf1a7-13e6",
     "js/plans.js": "bb5f2a66-1abf",
     "plans/scheme-vector.svg": "22e96d82-604",

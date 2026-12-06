@@ -437,6 +437,40 @@ body {
   border-top: 1px dashed var(--line);
 }
 
+/* свёрнутый список дополнительных подложек */
+.ng-basemap-more {
+  margin-top: 0.15rem;
+}
+
+.ng-basemap-more > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.3rem 0.1rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ng-pine);
+  user-select: none;
+}
+
+.ng-basemap-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ng-basemap-more > summary::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 0.35rem;
+  transition: transform 0.15s ease;
+}
+
+.ng-basemap-more[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.ng-basemap-more .ng-basemap {
+  margin-top: 0.3rem;
+}
+
 .ng-basemap-archive h3 {
   margin: 0 0 0.3rem;
   font-family: var(--font-display);

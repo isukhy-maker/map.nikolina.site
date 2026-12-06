@@ -136,10 +136,39 @@ export function renderLegend(container, options) {
 /**
  * Переключатель подложек.
  *
- * Посетитель видит только готовые слои (`active`). Редактор — ещё и проверочный
- * слой (`test`). Архивные оригиналы и слои в подготовке показываются отдельными
- * списками: первые — ссылками для сверки, вторые — только редактору.
+ * На виду — только основная подложка (современная схема). Остальные
+ * масштабируемые подложки (`active`/`test`) убраны под кнопку «Дополнительно».
+ * Архивные оригиналы и слои в подготовке показываются отдельными списками:
+ * первые — ссылками для сверки, вторые — только редактору.
  */
+
+/** Раскрыт ли блок «Дополнительно» — состояние переживает перерисовку панели. */
+let extraOpen = false
+
+/** Кнопка одной подложки в панели «Подложка». */
+function basemapButton(plan, activeId, onSelect) {
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.className = 'ng-basemap' + (plan.id === activeId ? ' is-active' : '')
+
+  const title = document.createElement('strong')
+  title.textContent = plan.title || plan.id
+  button.appendChild(title)
+
+  const meta = document.createElement('span')
+  meta.textContent = [
+    plan.year,
+    plan.format ? String(plan.format).toUpperCase() : '',
+    plan.status === 'test' ? 'проверочный' : '',
+  ]
+    .filter(Boolean)
+    .join(' · ')
+  if (meta.textContent) button.appendChild(meta)
+
+  button.addEventListener('click', () => onSelect(plan.id))
+  return button
+}
+
 export function renderBasemaps(container, plans, activeId, onSelect, options) {
   container.innerHTML = ''
   const settings = options || {}
@@ -150,27 +179,34 @@ export function renderBasemaps(container, plans, activeId, onSelect, options) {
   const archived = (plans || []).filter((plan) => plan.status === 'archive')
   const preparation = (plans || []).filter((plan) => plan.status === 'preparation')
 
-  for (const plan of usable) {
-    const button = document.createElement('button')
-    button.type = 'button'
-    button.className = 'ng-basemap' + (plan.id === activeId ? ' is-active' : '')
+  // На виду — только основная подложка (современная схема). Остальные
+  // масштабируемые подложки убраны под кнопку «Дополнительно».
+  const primary = usable.filter((plan) => plan.default || plan.kind === 'modern')
+  const extra = usable.filter((plan) => primary.indexOf(plan) === -1)
 
-    const title = document.createElement('strong')
-    title.textContent = plan.title || plan.id
-    button.appendChild(title)
+  for (const plan of primary) {
+    container.appendChild(basemapButton(plan, activeId, onSelect))
+  }
 
-    const meta = document.createElement('span')
-    meta.textContent = [
-      plan.year,
-      plan.format ? String(plan.format).toUpperCase() : '',
-      plan.status === 'test' ? 'проверочный' : '',
-    ]
-      .filter(Boolean)
-      .join(' · ')
-    if (meta.textContent) button.appendChild(meta)
+  if (extra.length) {
+    const details = document.createElement('details')
+    details.className = 'ng-basemap-more'
 
-    button.addEventListener('click', () => onSelect(plan.id))
-    container.appendChild(button)
+    const summary = document.createElement('summary')
+    summary.textContent = 'Дополнительно'
+    details.appendChild(summary)
+
+    const hasActiveExtra = extra.some((plan) => plan.id === activeId)
+    details.open = hasActiveExtra || extraOpen
+    details.addEventListener('toggle', () => {
+      extraOpen = details.open
+    })
+
+    for (const plan of extra) {
+      details.appendChild(basemapButton(plan, activeId, onSelect))
+    }
+
+    container.appendChild(details)
   }
 
   // сведения об источнике выбранного слоя: название, масштаб и полноразмерный оригинал
