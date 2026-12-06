@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-06T11:29:18.725Z",
+  "publishedAt": "2026-12-06T12:08:12.121Z",
   "files": {
     ".nojekyll": "811c9dc5-0",
-    "app.css": "3eae7251-49bc",
+    "app.css": "ebef9319-4b87",
     "data/layers/plots.js": "4d14e1a6-113b",
-    "data/plans.js": "22b981ac-318e",
+    "data/plans.js": "dc591b53-3424",
     "index.html": "1ec2e9aa-12f8",
     "js/card.js": "e7f99619-35d7",
     "js/config.js": "9a34fa0d-388",
@@ -14,13 +14,15 @@
     "js/editor.js": "b3c68bd8-2ad1",
     "js/layers.js": "1b09c13-2b62",
     "js/main.js": "313cd223-7714",
-    "js/map.js": "4019087f-b39",
-    "js/panels.js": "f54324ee-2140",
+    "js/map.js": "6081157a-ea7",
+    "js/panels.js": "9d96fa45-25f8",
     "js/placements.js": "fecaf1a7-13e6",
     "js/plans.js": "bb5f2a66-1abf",
     "plans/scheme-vector.svg": "22e96d82-604",
     "plans/test-frame.svg": "173751f3-57c",
     "plans/nikolina-modern.svg": "71319dea-85c7e",
+    "plans/plan-1952.webp": "22c75997-7d950",
+    "plans/plan-2000.webp": "55d9f75c-915a4",
     "vendor/leaflet.js": "5d8449ed-24060",
     "vendor/leaflet.css": "8de6299e-39d6"
   }

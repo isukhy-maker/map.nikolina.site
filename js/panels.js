@@ -173,6 +173,42 @@ export function renderBasemaps(container, plans, activeId, onSelect, options) {
     container.appendChild(button)
   }
 
+  // сведения об источнике выбранного слоя: название, масштаб и полноразмерный оригинал
+  const activePlan = (plans || []).find((plan) => plan.id === activeId)
+  const sourceDocument = activePlan && activePlan.sourceDocument
+  if (sourceDocument && sourceDocument.url) {
+    const block = document.createElement('div')
+    block.className = 'ng-basemap-archive ng-basemap-source'
+
+    const heading = document.createElement('h3')
+    heading.textContent = 'Об источнике'
+    block.appendChild(heading)
+
+    if (sourceDocument.title) {
+      const title = document.createElement('p')
+      title.className = 'ng-source-title'
+      title.textContent = sourceDocument.title
+      block.appendChild(title)
+    }
+
+    if (activePlan.attribution) {
+      const meta = document.createElement('p')
+      meta.className = 'ng-hint'
+      meta.textContent = activePlan.attribution
+      block.appendChild(meta)
+    }
+
+    const link = document.createElement('a')
+    link.className = 'ng-basemap-original'
+    link.href = sourceDocument.url
+    link.target = '_blank'
+    link.rel = 'noopener'
+    link.textContent = 'Полноразмерный оригинал (JPEG)'
+    block.appendChild(link)
+
+    container.appendChild(block)
+  }
+
   if (settings.editor && preparation.length) {
     const block = document.createElement('div')
     block.className = 'ng-basemap-archive'

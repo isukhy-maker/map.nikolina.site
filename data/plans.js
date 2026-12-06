@@ -57,6 +57,22 @@ export const plansCatalog = {
       "origin": "top-left",
       "width": 4000,
       "height": 3000
+    },
+    "nikolina-archive-1952-pixel-v1": {
+      "id": "nikolina-archive-1952-pixel-v1",
+      "crs": "simple",
+      "unit": "px",
+      "origin": "top-left",
+      "width": 2048,
+      "height": 1536
+    },
+    "nikolina-archive-2000-pixel-v1": {
+      "id": "nikolina-archive-2000-pixel-v1",
+      "crs": "simple",
+      "unit": "px",
+      "origin": "top-left",
+      "width": 2048,
+      "height": 1536
     }
   },
   "defaultPlanId": "modern-scheme",
@@ -393,31 +409,41 @@ export const plansCatalog = {
     },
     {
       "id": "archive-1952",
-      "title": "План земельных участков ДСК «Работники науки и искусства» (1952)",
+      "title": "План земельного участка Д.С.К. «Работники науки и искусства» (1952)",
       "kind": "archive",
       "year": "1952",
       "pairId": "",
-      "image": "https://slt.cdn-chatium.io/get/image_msk_GCket6c56m.4000x3000.jpeg",
-      "format": "jpeg",
-      "width": 4000,
-      "height": 3000,
-      "bounds": null,
-      "view": null,
-      "crs": "scan",
-      "spaceId": "scan-4000x3000",
+      "image": "./plans/plan-1952.webp",
+      "format": "webp",
+      "width": 2048,
+      "height": 1536,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2048,
+        "height": 1536
+      },
+      "view": {
+        "x": 9,
+        "y": 168,
+        "width": 1957,
+        "height": 1142
+      },
+      "crs": "simple",
+      "spaceId": "nikolina-archive-1952-pixel-v1",
       "version": "1",
-      "status": "preparation",
+      "status": "active",
       "default": false,
-      "attribution": "Слой заведён в реестре, подложка готовится к калибровке",
+      "attribution": "Масштаб листа 1:2500 · план с экспликацией",
       "sourceDocument": {
-        "title": "План земельных участков ДСК «Работники науки и искусства» (1952)",
+        "title": "План земельного участка Д.С.К. «Работники науки и искусства» (1:2500)",
         "archive": "Архив поселка Николина Гора",
-        "url": ""
+        "url": "https://slt.cdn-chatium.io/get/image_msk_GCket6c56m.4000x3000.jpeg"
       },
       "calibration": {
-        "required": true,
-        "confirmed": false,
-        "note": "фотография планшета под углом, требуется перспективная привязка"
+        "required": false,
+        "confirmed": true,
+        "note": ""
       },
       "layers": []
     },
@@ -427,27 +453,37 @@ export const plansCatalog = {
       "kind": "archive",
       "year": "2000",
       "pairId": "",
-      "image": "https://slt.cdn-chatium.io/get/image_msk_lv452RSGAh.4000x3000.jpeg",
-      "format": "jpeg",
-      "width": 4000,
-      "height": 3000,
-      "bounds": null,
-      "view": null,
-      "crs": "scan",
-      "spaceId": "scan-4000x3000",
+      "image": "./plans/plan-2000.webp",
+      "format": "webp",
+      "width": 2048,
+      "height": 1536,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2048,
+        "height": 1536
+      },
+      "view": {
+        "x": 22,
+        "y": 150,
+        "width": 1942,
+        "height": 1113
+      },
+      "crs": "simple",
+      "spaceId": "nikolina-archive-2000-pixel-v1",
       "version": "1",
-      "status": "preparation",
+      "status": "active",
       "default": false,
-      "attribution": "Слой заведён в реестре, подложка готовится к калибровке",
+      "attribution": "Масштаб листа 1:2000 · план водопроводных трасс",
       "sourceDocument": {
-        "title": "План водопроводных трасс ДСК «РАНИС» (2000)",
+        "title": "План водопроводных трасс ДСК «РАНИС» (1:2000)",
         "archive": "Архив поселка Николина Гора",
-        "url": ""
+        "url": "https://slt.cdn-chatium.io/get/image_msk_lv452RSGAh.4000x3000.jpeg"
       },
       "calibration": {
-        "required": true,
-        "confirmed": false,
-        "note": "на основе листа позднее можно показать инженерную сеть отдельным тематическим слоем"
+        "required": false,
+        "confirmed": true,
+        "note": ""
       },
       "layers": []
     }

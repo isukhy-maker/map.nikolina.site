@@ -46,7 +46,31 @@ export function createMap(container) {
   }
   window.addEventListener('resize', () => map.invalidateSize())
 
-  return { map, basemap: null, basemapPlan: null }
+  const api = { map, basemap: null, basemapPlan: null }
+
+  // Кнопка «Сбросить вид»: возвращает стартовый кадр текущего слоя —
+  // у архивных листов это `view` из каталога, у современной схемы — весь лист.
+  const ResetControl = window.L.Control.extend({
+    options: { position: 'topleft' },
+    onAdd() {
+      const box = window.L.DomUtil.create('div', 'leaflet-bar ng-reset-control')
+      const link = window.L.DomUtil.create('a', '', box)
+      link.href = '#'
+      link.title = 'Сбросить вид к начальному кадру слоя'
+      link.setAttribute('role', 'button')
+      link.setAttribute('aria-label', 'Сбросить вид')
+      link.innerHTML = '&#8634;'
+      window.L.DomEvent.on(link, 'click', (event) => {
+        window.L.DomEvent.preventDefault(event)
+        window.L.DomEvent.stopPropagation(event)
+        fitPlan(api, api.basemapPlan)
+      })
+      return box
+    },
+  })
+  new ResetControl().addTo(map)
+
+  return api
 }
 
 /**

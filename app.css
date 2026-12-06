@@ -459,6 +459,27 @@ body {
   text-decoration: underline;
 }
 
+/* сведения об источнике выбранного слоя: название, масштаб, ссылка на оригинал */
+.ng-basemap-source .ng-source-title {
+  margin: 0 0 0.2rem;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: var(--graphite);
+}
+
+/* кнопка «Сбросить вид» рядом с кнопками зума */
+.ng-reset-control a {
+  font-size: 1rem;
+  line-height: 1.65;
+  text-align: center;
+  color: var(--graphite);
+  text-decoration: none;
+}
+
+.ng-reset-control a:hover {
+  color: var(--ng-pine);
+}
+
 /* подписи участков */
 .ng-plot-label {
   background: transparent;
