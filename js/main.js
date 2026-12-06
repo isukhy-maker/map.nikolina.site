@@ -26,7 +26,7 @@ import {
   renderPeriods,
   renderSearchResults,
   updateLayersHint,
-} from './panels.js'
+} from './panels.js?v=20261206b'
 import { clampToLayer, toPointIn } from './contract.js'
 
 /** Координатное пространство прежней карты (участки и маркеры живут в нём). */

@@ -145,6 +145,15 @@ export function renderLegend(container, options) {
 /** Раскрыт ли блок «Дополнительно» — состояние переживает перерисовку панели. */
 let extraOpen = false
 
+/** Склонение числительного: 1 подложка, 2 подложки, 5 подложек. */
+function plural(count, one, few, many) {
+  const mod10 = count % 10
+  const mod100 = count % 100
+  if (mod10 === 1 && mod100 !== 11) return one
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few
+  return many
+}
+
 /** Кнопка одной подложки в панели «Подложка». */
 function basemapButton(plan, activeId, onSelect) {
   const button = document.createElement('button')
@@ -192,8 +201,19 @@ export function renderBasemaps(container, plans, activeId, onSelect, options) {
     const details = document.createElement('details')
     details.className = 'ng-basemap-more'
 
+    // заголовок оформлен как кнопка подложки — его видно сразу
     const summary = document.createElement('summary')
-    summary.textContent = 'Дополнительно'
+    summary.className = 'ng-basemap ng-basemap-toggle'
+
+    const summaryTitle = document.createElement('strong')
+    summaryTitle.textContent = 'Дополнительно'
+    summary.appendChild(summaryTitle)
+
+    const summaryMeta = document.createElement('span')
+    summaryMeta.textContent =
+      'ещё ' + extra.length + ' ' + plural(extra.length, 'подложка', 'подложки', 'подложек')
+    summary.appendChild(summaryMeta)
+
     details.appendChild(summary)
 
     const hasActiveExtra = extra.some((plan) => plan.id === activeId)

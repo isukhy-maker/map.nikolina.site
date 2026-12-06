@@ -437,34 +437,51 @@ body {
   border-top: 1px dashed var(--line);
 }
 
-/* свёрнутый список дополнительных подложек */
+/* свёрнутый список дополнительных подложек — заголовок выглядит как кнопка подложки */
 .ng-basemap-more {
   margin-top: 0.15rem;
 }
 
 .ng-basemap-more > summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
   cursor: pointer;
   list-style: none;
-  padding: 0.3rem 0.1rem;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--ng-pine);
+  border: 1px dashed var(--line);
+  background: var(--ivory);
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.55rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: var(--graphite);
   user-select: none;
+  transition: border-color 0.15s ease;
+}
+
+.ng-basemap-more > summary:hover {
+  border-color: var(--ng-pine);
 }
 
 .ng-basemap-more > summary::-webkit-details-marker {
   display: none;
 }
 
-.ng-basemap-more > summary::before {
-  content: '▸';
-  display: inline-block;
-  margin-right: 0.35rem;
-  transition: transform 0.15s ease;
+.ng-basemap-more > summary strong {
+  font-weight: 600;
 }
 
-.ng-basemap-more[open] > summary::before {
-  transform: rotate(90deg);
+.ng-basemap-more > summary strong::before {
+  content: '▸ ';
+}
+
+.ng-basemap-more[open] > summary strong::before {
+  content: '▾ ';
+}
+
+.ng-basemap-more > summary span {
+  font-size: 0.7rem;
+  color: var(--graphite-soft);
 }
 
 .ng-basemap-more .ng-basemap {
