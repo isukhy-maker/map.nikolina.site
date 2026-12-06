@@ -57,22 +57,6 @@ export const plansCatalog = {
       "origin": "top-left",
       "width": 4000,
       "height": 3000
-    },
-    "scan-1975x2646": {
-      "id": "scan-1975x2646",
-      "crs": "scan",
-      "unit": "px",
-      "origin": "top-left",
-      "width": 1975,
-      "height": 2646
-    },
-    "scan-1869x2438": {
-      "id": "scan-1869x2438",
-      "crs": "scan",
-      "unit": "px",
-      "origin": "top-left",
-      "width": 1869,
-      "height": 2438
     }
   },
   "defaultPlanId": "modern-scheme",
@@ -344,66 +328,6 @@ export const plansCatalog = {
         "required": true,
         "confirmed": false,
         "note": "фотография планшета под углом, требуется перспективная привязка"
-      },
-      "layers": []
-    },
-    {
-      "id": "archive-guide-1",
-      "title": "Схема-указатель «Николина Гора», лист 1",
-      "kind": "archive",
-      "year": "",
-      "pairId": "guide",
-      "image": "https://slt.cdn-chatium.io/get/image_msk_wBjOG4juFM.1975x2646.jpeg",
-      "format": "jpeg",
-      "width": 1975,
-      "height": 2646,
-      "bounds": null,
-      "view": null,
-      "crs": "scan",
-      "spaceId": "scan-1975x2646",
-      "version": "1",
-      "status": "archive",
-      "default": false,
-      "attribution": "Современная схема-указатель (проспект Шмидта, аллеи, просеки)",
-      "sourceDocument": {
-        "title": "Схема-указатель «Николина Гора», лист 1",
-        "archive": "Архив поселка Николина Гора",
-        "url": ""
-      },
-      "calibration": {
-        "required": true,
-        "confirmed": false,
-        "note": "схема без координатной сетки, привязка не выполнена"
-      },
-      "layers": []
-    },
-    {
-      "id": "archive-guide-2",
-      "title": "Схема-указатель «Николина Гора», лист 2",
-      "kind": "archive",
-      "year": "",
-      "pairId": "guide",
-      "image": "https://slt.cdn-chatium.io/get/image_msk_u3Gtwpksw8.1869x2438.jpeg",
-      "format": "jpeg",
-      "width": 1869,
-      "height": 2438,
-      "bounds": null,
-      "view": null,
-      "crs": "scan",
-      "spaceId": "scan-1869x2438",
-      "version": "1",
-      "status": "archive",
-      "default": false,
-      "attribution": "Современная схема-указатель (Москва-река, комплекс «Сосны»)",
-      "sourceDocument": {
-        "title": "Схема-указатель «Николина Гора», лист 2",
-        "archive": "Архив поселка Николина Гора",
-        "url": ""
-      },
-      "calibration": {
-        "required": true,
-        "confirmed": false,
-        "note": "схема без координатной сетки, привязка не выполнена"
       },
       "layers": []
     },

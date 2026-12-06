@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-05T19:16:37.213Z",
+  "publishedAt": "2026-12-06T11:29:18.725Z",
   "files": {
     ".nojekyll": "811c9dc5-0",
     "app.css": "3eae7251-49bc",
     "data/layers/plots.js": "4d14e1a6-113b",
-    "data/plans.js": "e741bbac-3a0e",
+    "data/plans.js": "22b981ac-318e",
     "index.html": "1ec2e9aa-12f8",
     "js/card.js": "e7f99619-35d7",
     "js/config.js": "9a34fa0d-388",
