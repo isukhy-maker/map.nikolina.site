@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-06T12:08:12.121Z",
+  "publishedAt": "2026-12-06T12:09:52.887Z",
   "files": {
     ".nojekyll": "811c9dc5-0",
     "app.css": "ebef9319-4b87",
@@ -21,8 +21,8 @@
     "plans/scheme-vector.svg": "22e96d82-604",
     "plans/test-frame.svg": "173751f3-57c",
     "plans/nikolina-modern.svg": "71319dea-85c7e",
-    "plans/plan-1952.webp": "22c75997-7d950",
-    "plans/plan-2000.webp": "55d9f75c-915a4",
+    "plans/plan-1952.webp": "c41d8d66-7d957",
+    "plans/plan-2000.webp": "1ab05cbd-915ab",
     "vendor/leaflet.js": "5d8449ed-24060",
     "vendor/leaflet.css": "8de6299e-39d6"
   }
