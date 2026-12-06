@@ -34,21 +34,21 @@ export const plansCatalog = {
       "width": 800,
       "height": 400
     },
-    "scan-1914x2685": {
-      "id": "scan-1914x2685",
+    "scan-2685x1914": {
+      "id": "scan-2685x1914",
       "crs": "scan",
       "unit": "px",
       "origin": "top-left",
-      "width": 1914,
-      "height": 2685
+      "width": 2685,
+      "height": 1914
     },
-    "scan-1918x2854": {
-      "id": "scan-1918x2854",
+    "scan-2854x1918": {
+      "id": "scan-2854x1918",
       "crs": "scan",
       "unit": "px",
       "origin": "top-left",
-      "width": 1918,
-      "height": 2854
+      "width": 2854,
+      "height": 1918
     },
     "scan-4000x3000": {
       "id": "scan-4000x3000",
@@ -233,14 +233,14 @@ export const plansCatalog = {
       "kind": "archive",
       "year": "1925—1928",
       "pairId": "1925",
-      "image": "https://slt.cdn-chatium.io/get/image_msk_CiRpWXXzAo.1914x2685.jpeg",
+      "image": "https://slt.cdn-chatium.io/get/image_msk_DjCmPH2AmN.2685x1914.jpeg",
       "format": "jpeg",
-      "width": 1914,
-      "height": 2685,
+      "width": 2685,
+      "height": 1914,
       "bounds": null,
       "view": null,
       "crs": "scan",
-      "spaceId": "scan-1914x2685",
+      "spaceId": "scan-2685x1914",
       "version": "1",
       "status": "archive",
       "default": false,
@@ -253,7 +253,7 @@ export const plansCatalog = {
       "calibration": {
         "required": true,
         "confirmed": false,
-        "note": "скан развёрнут на 90°, требуется привязка по опорным точкам"
+        "note": "скан ориентирован по листу, требуется привязка по опорным точкам"
       },
       "layers": []
     },
@@ -263,14 +263,14 @@ export const plansCatalog = {
       "kind": "archive",
       "year": "1920-е",
       "pairId": "ranis",
-      "image": "https://slt.cdn-chatium.io/get/image_msk_iggSNAjnDd.1918x2854.jpeg",
+      "image": "https://slt.cdn-chatium.io/get/image_msk_qwDJlvmKXB.2854x1918.jpeg",
       "format": "jpeg",
-      "width": 1918,
-      "height": 2854,
+      "width": 2854,
+      "height": 1918,
       "bounds": null,
       "view": null,
       "crs": "scan",
-      "spaceId": "scan-1918x2854",
+      "spaceId": "scan-2854x1918",
       "version": "1",
       "status": "archive",
       "default": false,
@@ -283,7 +283,7 @@ export const plansCatalog = {
       "calibration": {
         "required": true,
         "confirmed": false,
-        "note": "скан развёрнут на 90°, требуется привязка по опорным точкам"
+        "note": "скан ориентирован по листу, требуется привязка по опорным точкам"
       },
       "layers": []
     },
@@ -353,14 +353,14 @@ export const plansCatalog = {
       "kind": "archive",
       "year": "1926",
       "pairId": "",
-      "image": "https://slt.cdn-chatium.io/get/image_msk_CiRpWXXzAo.1914x2685.jpeg",
+      "image": "https://slt.cdn-chatium.io/get/image_msk_DjCmPH2AmN.2685x1914.jpeg",
       "format": "jpeg",
-      "width": 1914,
-      "height": 2685,
+      "width": 2685,
+      "height": 1914,
       "bounds": null,
       "view": null,
       "crs": "scan",
-      "spaceId": "scan-1914x2685",
+      "spaceId": "scan-2685x1914",
       "version": "1",
       "status": "preparation",
       "default": false,
@@ -383,14 +383,14 @@ export const plansCatalog = {
       "kind": "archive",
       "year": "1939",
       "pairId": "",
-      "image": "https://slt.cdn-chatium.io/get/image_msk_iggSNAjnDd.1918x2854.jpeg",
+      "image": "https://slt.cdn-chatium.io/get/image_msk_qwDJlvmKXB.2854x1918.jpeg",
       "format": "jpeg",
-      "width": 1918,
-      "height": 2854,
+      "width": 2854,
+      "height": 1918,
       "bounds": null,
       "view": null,
       "crs": "scan",
-      "spaceId": "scan-1918x2854",
+      "spaceId": "scan-2854x1918",
       "version": "1",
       "status": "preparation",
       "default": false,
