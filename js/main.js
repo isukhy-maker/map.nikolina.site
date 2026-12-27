@@ -16,7 +16,7 @@ import { createMap, setBasemap, fitPlan } from './map.js'
 import { createLayers } from './layers.js'
 import { createPlacements, placementLabel, placementTitle } from './placements.js'
 import { createEditor } from './editor.js'
-import { checkPlan, findPlan, loadPlansCatalog } from './plans.js'
+import { checkPlan, findPlan, loadPlansCatalog } from './plans.js?v=20261227a'
 import { renderHouseCard, renderPlotCard, renderPointCard, renderUnplacedCard } from './card.js'
 import {
   renderBasemaps,
@@ -26,7 +26,7 @@ import {
   renderPeriods,
   renderSearchResults,
   updateLayersHint,
-} from './panels.js?v=20261206b'
+} from './panels.js?v=20261227a'
 import { clampToLayer, toPointIn } from './contract.js'
 
 /** Координатное пространство прежней карты (участки и маркеры живут в нём). */

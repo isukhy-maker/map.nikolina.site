@@ -22,13 +22,18 @@ export const PLANS_URL = new URL('./data/plans.js', APP_BASE).href
 export const SPACE_CRS = 'simple'
 export const SPACE_ID = 'simple-1123x793'
 
-/** Адрес изображения с версией — чтобы браузер не показал старый кэш. */
+/**
+ * Адрес изображения с версией — чтобы браузер не показал старый кэш.
+ * Для файлов через `api/s3/file` параметр `v` занят версией изображения
+ * (hero/large/card/thumb), поэтому для них метка кэша — `ver`.
+ */
 export function planImageUrl(plan) {
   const url = String((plan && plan.image) || '')
   if (!url) return ''
   const version = plan && plan.version != null ? String(plan.version) : ''
   if (!version) return url
-  return url + (url.indexOf('?') === -1 ? '?' : '&') + 'v=' + encodeURIComponent(version)
+  const param = url.indexOf('/api/s3/file') >= 0 ? 'ver' : 'v'
+  return url + (url.indexOf('?') === -1 ? '?' : '&') + param + '=' + encodeURIComponent(version)
 }
 
 /** Границы подложки в формате Leaflet `[[lat, lng], [lat, lng]]`. */
@@ -109,7 +114,12 @@ export function catalogSpace(catalog, plan) {
   }
 }
 
-/** Каталог из контракта — запасной вариант, если `data/plans.js` недоступен. */
+/**
+ * Каталог из контракта — ОСНОВНОЙ источник (этап 5В): слои приходят из
+ * редакционной конфигурации музея (`site_content` → `mapApp.layers`), поэтому
+ * новый слой или замена подложки видны без пересборки модуля.
+ * `data/plans.js` остаётся запасным вариантом, если контракт без слоёв.
+ */
 function catalogFromContract(contract) {
   const layers = (contract && Array.isArray(contract.layers) ? contract.layers : []).map((layer) => ({
     id: layer.id,
@@ -158,12 +168,18 @@ function catalogFromContract(contract) {
       (layers[0] && layers[0].id) ||
       '',
     plans: layers,
-    fallback: true,
+    fallback: false,
+    source: 'contract',
   }
 }
 
-/** Загрузить каталог подложек; при ошибке — собрать его из контракта. */
+/** Загрузить каталог подложек: слои контракта → `data/plans.js` → пустой каталог. */
 export async function loadPlansCatalog(contract) {
+  // Динамическая конфигурация слоёв из контракта важнее статического файла:
+  // добавленный в админке слой и заменённая подложка видны сразу, без публикации модуля.
+  if (contract && Array.isArray(contract.layers) && contract.layers.length > 0) {
+    return catalogFromContract(contract)
+  }
   try {
     // Каталог — обычный конфигурационный файл с данными (ES-модуль, чтобы он
     // отдавался и статикой Chatium, и GitHub Pages). Метка времени в адресе
