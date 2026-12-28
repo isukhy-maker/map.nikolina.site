@@ -1,0 +1,648 @@
+{
+  "format": "nikolina-map-manifest",
+  "version": 1,
+  "publishedAt": "2026-12-28T00:08:41.744Z",
+  "contract": {
+    "format": "nikolina-map",
+    "version": 1,
+    "generatedAt": "2026-12-25T21:12:39.673Z",
+    "counts": {
+      "plots": 28,
+      "plotsWithGeometry": 24,
+      "houses": 14,
+      "housesOnMap": 10,
+      "markers": 10,
+      "families": 17,
+      "plotLinks": 5,
+      "events": 6,
+      "placements": 1,
+      "placementsLinked": 1,
+      "placementsFree": 0
+    },
+    "defaultLayerId": "modern-scheme"
+  },
+  "layers": [
+    {
+      "id": "modern-scheme",
+      "title": "Современная схема",
+      "status": "active",
+      "publicationStatus": "published",
+      "activeVersionId": "v1",
+      "image": {
+        "version": "v1",
+        "format": "svg",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/nikolina-modern.svg"
+      },
+      "moduleImage": "./plans/nikolina-modern.svg",
+      "coordinateSpace": {
+        "id": "nikolina-modern-scheme-v1",
+        "width": 1452.00726,
+        "height": 559,
+        "crs": "simple",
+        "origin": "top-left"
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1452.00726,
+        "height": 559
+      },
+      "view": null,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "module",
+          "modulePath": "./plans/nikolina-modern.svg",
+          "format": "svg",
+          "width": 1452.00726,
+          "height": 559,
+          "sizeBytes": 0,
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "title": "Прежняя карта",
+      "status": "active",
+      "publicationStatus": "published",
+      "activeVersionId": "v1",
+      "image": {
+        "version": "v1",
+        "format": "png",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/base-v1.png"
+      },
+      "moduleImage": "plans/base-v1.png",
+      "coordinateSpace": {
+        "id": "simple-1123x793",
+        "width": 1123,
+        "height": 793,
+        "crs": "simple",
+        "origin": "top-left"
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1123,
+        "height": 793
+      },
+      "view": {
+        "x": 0,
+        "y": 200,
+        "width": 1123,
+        "height": 440
+      },
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "chatium",
+          "modulePath": "plans/base-v1.png",
+          "format": "png",
+          "width": 1123,
+          "height": 793,
+          "sizeBytes": 0,
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "scheme-vector",
+      "title": "Векторная схема участков (SVG)",
+      "status": "active",
+      "publicationStatus": "published",
+      "activeVersionId": "v1",
+      "image": {
+        "version": "v1",
+        "format": "svg",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/scheme-vector.svg"
+      },
+      "moduleImage": "./plans/scheme-vector.svg",
+      "coordinateSpace": {
+        "id": "simple-1123x793",
+        "width": 1123,
+        "height": 793,
+        "crs": "simple",
+        "origin": "top-left"
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1123,
+        "height": 793
+      },
+      "view": {
+        "x": 0,
+        "y": 200,
+        "width": 1123,
+        "height": 440
+      },
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "module",
+          "modulePath": "./plans/scheme-vector.svg",
+          "format": "svg",
+          "width": 1123,
+          "height": 793,
+          "sizeBytes": 0,
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "test-frame",
+      "title": "Тестовый слой (рамка 800 × 400)",
+      "status": "test",
+      "publicationStatus": "published",
+      "activeVersionId": "v1",
+      "image": {
+        "version": "v1",
+        "format": "svg",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/test-frame.svg"
+      },
+      "moduleImage": "./plans/test-frame.svg",
+      "coordinateSpace": {
+        "id": "test-frame-800x400",
+        "width": 800,
+        "height": 400,
+        "crs": "simple",
+        "origin": "top-left"
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 800,
+        "height": 400
+      },
+      "view": null,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "module",
+          "modulePath": "./plans/test-frame.svg",
+          "format": "svg",
+          "width": 800,
+          "height": 400,
+          "sizeBytes": 0,
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "archive-1925",
+      "title": "Первый план разделения общинной земли на участки (1925—1928)",
+      "status": "archive",
+      "publicationStatus": "published",
+      "activeVersionId": "v1",
+      "image": {
+        "version": "v1",
+        "format": "jpeg",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-1925-v1.jpg"
+      },
+      "moduleImage": "plans/archive-1925-v1.jpg",
+      "coordinateSpace": {
+        "id": "scan-2685x1914",
+        "width": 2685,
+        "height": 1914,
+        "crs": "scan",
+        "origin": "top-left"
+      },
+      "bounds": null,
+      "view": null,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "chatium",
+          "modulePath": "plans/archive-1925-v1.jpg",
+          "format": "jpeg",
+          "width": 2685,
+          "height": 1914,
+          "sizeBytes": 0,
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "archive-ranis",
+      "title": "Дачно-строительный кооператив «РАНИС» — Николина гора",
+      "status": "archive",
+      "publicationStatus": "published",
+      "activeVersionId": "v1",
+      "image": {
+        "version": "v1",
+        "format": "jpeg",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-ranis-v1.jpg"
+      },
+      "moduleImage": "plans/archive-ranis-v1.jpg",
+      "coordinateSpace": {
+        "id": "scan-2854x1918",
+        "width": 2854,
+        "height": 1918,
+        "crs": "scan",
+        "origin": "top-left"
+      },
+      "bounds": null,
+      "view": null,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "chatium",
+          "modulePath": "plans/archive-ranis-v1.jpg",
+          "format": "jpeg",
+          "width": 2854,
+          "height": 1918,
+          "sizeBytes": 0,
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "archive-dsk-2500",
+      "title": "План земельного участка Д.С.К. «Работники науки и искусства» (1:2500)",
+      "status": "archive",
+      "publicationStatus": "published",
+      "activeVersionId": "v1",
+      "image": {
+        "version": "v1",
+        "format": "jpeg",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-dsk-2500-v1.jpg"
+      },
+      "moduleImage": "plans/archive-dsk-2500-v1.jpg",
+      "coordinateSpace": {
+        "id": "scan-4000x3000",
+        "width": 4000,
+        "height": 3000,
+        "crs": "scan",
+        "origin": "top-left"
+      },
+      "bounds": null,
+      "view": null,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "chatium",
+          "modulePath": "plans/archive-dsk-2500-v1.jpg",
+          "format": "jpeg",
+          "width": 4000,
+          "height": 3000,
+          "sizeBytes": 0,
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "archive-water-2000",
+      "title": "План водопроводных трасс ДСК «РАНИС» (1:2000)",
+      "status": "archive",
+      "publicationStatus": "published",
+      "activeVersionId": "v1",
+      "image": {
+        "version": "v1",
+        "format": "jpeg",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-water-2000-v1.jpg"
+      },
+      "moduleImage": "plans/archive-water-2000-v1.jpg",
+      "coordinateSpace": {
+        "id": "scan-4000x3000",
+        "width": 4000,
+        "height": 3000,
+        "crs": "scan",
+        "origin": "top-left"
+      },
+      "bounds": null,
+      "view": null,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "chatium",
+          "modulePath": "plans/archive-water-2000-v1.jpg",
+          "format": "jpeg",
+          "width": 4000,
+          "height": 3000,
+          "sizeBytes": 0,
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "archive-1926",
+      "title": "Первоначальный план поселка (1926)",
+      "status": "preparation",
+      "publicationStatus": "published",
+      "activeVersionId": "v1",
+      "image": {
+        "version": "v1",
+        "format": "jpeg",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-1926-v1.jpg"
+      },
+      "moduleImage": "plans/archive-1926-v1.jpg",
+      "coordinateSpace": {
+        "id": "scan-2685x1914",
+        "width": 2685,
+        "height": 1914,
+        "crs": "scan",
+        "origin": "top-left"
+      },
+      "bounds": null,
+      "view": null,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "chatium",
+          "modulePath": "plans/archive-1926-v1.jpg",
+          "format": "jpeg",
+          "width": 2685,
+          "height": 1914,
+          "sizeBytes": 0,
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "archive-1939",
+      "title": "Исторический план РАНИС (1939)",
+      "status": "preparation",
+      "publicationStatus": "published",
+      "activeVersionId": "v1",
+      "image": {
+        "version": "v1",
+        "format": "jpeg",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-1939-v1.jpg"
+      },
+      "moduleImage": "plans/archive-1939-v1.jpg",
+      "coordinateSpace": {
+        "id": "scan-2854x1918",
+        "width": 2854,
+        "height": 1918,
+        "crs": "scan",
+        "origin": "top-left"
+      },
+      "bounds": null,
+      "view": null,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "chatium",
+          "modulePath": "plans/archive-1939-v1.jpg",
+          "format": "jpeg",
+          "width": 2854,
+          "height": 1918,
+          "sizeBytes": 0,
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "archive-1952",
+      "title": "План земельного участка Д.С.К. «Работники науки и искусства» (1952)",
+      "status": "active",
+      "publicationStatus": "published",
+      "activeVersionId": "v1",
+      "image": {
+        "version": "v1",
+        "format": "webp",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/plan-1952.webp"
+      },
+      "moduleImage": "./plans/plan-1952.webp",
+      "coordinateSpace": {
+        "id": "nikolina-archive-1952-pixel-v1",
+        "width": 2048,
+        "height": 1536,
+        "crs": "simple",
+        "origin": "top-left"
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2048,
+        "height": 1536
+      },
+      "view": {
+        "x": 9,
+        "y": 168,
+        "width": 1957,
+        "height": 1142
+      },
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "module",
+          "modulePath": "./plans/plan-1952.webp",
+          "format": "webp",
+          "width": 2048,
+          "height": 1536,
+          "sizeBytes": 0,
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "archive-2000",
+      "title": "План водопроводных трасс ДСК «РАНИС» (2000)",
+      "status": "active",
+      "publicationStatus": "published",
+      "activeVersionId": "v1",
+      "image": {
+        "version": "v1",
+        "format": "webp",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/plan-2000.webp"
+      },
+      "moduleImage": "./plans/plan-2000.webp",
+      "coordinateSpace": {
+        "id": "nikolina-archive-2000-pixel-v1",
+        "width": 2048,
+        "height": 1536,
+        "crs": "simple",
+        "origin": "top-left"
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2048,
+        "height": 1536
+      },
+      "view": {
+        "x": 22,
+        "y": 150,
+        "width": 1942,
+        "height": 1113
+      },
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "module",
+          "modulePath": "./plans/plan-2000.webp",
+          "format": "webp",
+          "width": 2048,
+          "height": 1536,
+          "sizeBytes": 0,
+          "sha256": ""
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": ".nojekyll",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "README.md",
+      "sizeBytes": 7255,
+      "sha256": "90fc9c9cf06e993dc899eba54a5a164c738fa5cd23b3f755ae38da1cb564f4a7"
+    },
+    {
+      "path": "app.css",
+      "sizeBytes": 21052,
+      "sha256": "4516bdccbd89242bb6b1227d56a3ecb3b98b410a70727fd95d430554d97578dd"
+    },
+    {
+      "path": "data/layers/plots.js",
+      "sizeBytes": 4784,
+      "sha256": "5a0aa165f2e071788922f3c57f7256b2aab9c370117cfafc14911c4f674883b4"
+    },
+    {
+      "path": "data/plans.js",
+      "sizeBytes": 14933,
+      "sha256": "cff8570e1f6299161b525a81e6bbf5a456681479b7cb3c7bb459abe5853953b6"
+    },
+    {
+      "path": "index.html",
+      "sizeBytes": 5419,
+      "sha256": "470d14caceaa6dac65a4d22ead7fa444bdec0a242bd7abe29252fcc3e6f1616f"
+    },
+    {
+      "path": "js/card.js",
+      "sizeBytes": 15101,
+      "sha256": "58eaca1d0dc56233a91c5ed7ddd1f12b9d3a7a4f504ee5c0aa1f8a3d153827d9"
+    },
+    {
+      "path": "js/config.js",
+      "sizeBytes": 1295,
+      "sha256": "0a3a127786ed34b3bb74a1ef6a195ac8c1c8206441f05028a79decc2a44fa0a3"
+    },
+    {
+      "path": "js/contract.js",
+      "sizeBytes": 7702,
+      "sha256": "248c7af58f00347c573990917721d5e6f491f5a4d340bcf27ea63106a74b6c3b"
+    },
+    {
+      "path": "js/data.js",
+      "sizeBytes": 4769,
+      "sha256": "dcf51deed761a229bee8917fc44c6f11668ffb6d555515e4827065b55e9a51bc"
+    },
+    {
+      "path": "js/editor.js",
+      "sizeBytes": 11932,
+      "sha256": "5c1696923e993ef61740294817597c96a0c148482337308f18efa7e67aa47950"
+    },
+    {
+      "path": "js/layers.js",
+      "sizeBytes": 12404,
+      "sha256": "c0068fd1225eac2965da84d69ae4168b1512c92a30f1e8dac44adbbf1dc16b7e"
+    },
+    {
+      "path": "js/main.js",
+      "sizeBytes": 36575,
+      "sha256": "8615dbe36174ecb1c9a2c07b88a4ce27e08d9ca2133e0409c493305cdb2bd701"
+    },
+    {
+      "path": "js/map.js",
+      "sizeBytes": 4557,
+      "sha256": "c114b7b14df627f809e0b2673503fd760ce88752049b3d1861732689653c6a34"
+    },
+    {
+      "path": "js/panels.js",
+      "sizeBytes": 13266,
+      "sha256": "493e1b54c4bf75f501a6eb563c59b7322f1b0d04c10ac25aa13e39bdfa57c899"
+    },
+    {
+      "path": "js/placements.js",
+      "sizeBytes": 5726,
+      "sha256": "cfeb4f8984e9d69d30ac9c807a971a0fbc85b62c115a8546d74ea9a9d9ed9f48"
+    },
+    {
+      "path": "js/plans.js",
+      "sizeBytes": 10342,
+      "sha256": "faf2e504b2053bbac5fa36d7f82ea12ce569332d509f8fff8dfd08c8e2c70dd8"
+    },
+    {
+      "path": "plans/scheme-vector.svg",
+      "sizeBytes": 1575,
+      "sha256": "6d441f9b1883668ebb7f036832483e3c87e35cecce89cf6da3f1957f2172bbc2"
+    },
+    {
+      "path": "plans/test-frame.svg",
+      "sizeBytes": 1536,
+      "sha256": "842fc1b3d00b263c334edc98306cacadfe2e91c595e2b64e4c9ce83bef2bb587"
+    },
+    {
+      "path": "plans/nikolina-modern.svg",
+      "sizeBytes": 548448,
+      "sha256": "3693de826b19e1fc973dfa289d48182fef4866d1c319ada4c5fae1527212a9ab"
+    },
+    {
+      "path": "plans/plan-1952.webp",
+      "sizeBytes": 385786,
+      "sha256": "be631781e3009d4a7f1cc977b1492aa83bea01141f151565ad94738e35250dcb"
+    },
+    {
+      "path": "plans/plan-2000.webp",
+      "sizeBytes": 446522,
+      "sha256": "a20d87181efffab4ba8b31a95f1c6bc70869f7295ab377e4d6a17ec169efb4fc"
+    },
+    {
+      "path": "plans/base-v1.png",
+      "sizeBytes": 274962,
+      "sha256": "12c24d53b3362575dab9632dbe3dc511a7f464fd4376e558b985afe3352a2851"
+    },
+    {
+      "path": "plans/archive-1925-v1.jpg",
+      "sizeBytes": 1746494,
+      "sha256": "a34248d541a38897e936098b47dbb796161687e2d9f66657287d93e719e03cb7"
+    },
+    {
+      "path": "plans/archive-ranis-v1.jpg",
+      "sizeBytes": 1585804,
+      "sha256": "0a2bf5d83bee9f82d7a72e560e4d97318f01a75963eb0f1780d3e1f885632faf"
+    },
+    {
+      "path": "plans/archive-dsk-2500-v1.jpg",
+      "sizeBytes": 2990995,
+      "sha256": "39faf89fff9a8ad7f862956cdcc0a82fedd13d44c7a2bb15f3e2fe0fc8561e29"
+    },
+    {
+      "path": "plans/archive-water-2000-v1.jpg",
+      "sizeBytes": 3390471,
+      "sha256": "c51d4c6bbc374305c1e3d354208d8159df6d6cf65d0313f9a904789f401e54e0"
+    },
+    {
+      "path": "plans/archive-1926-v1.jpg",
+      "sizeBytes": 1746494,
+      "sha256": "a34248d541a38897e936098b47dbb796161687e2d9f66657287d93e719e03cb7"
+    },
+    {
+      "path": "plans/archive-1939-v1.jpg",
+      "sizeBytes": 1585804,
+      "sha256": "0a2bf5d83bee9f82d7a72e560e4d97318f01a75963eb0f1780d3e1f885632faf"
+    }
+  ],
+  "externalResources": [
+    "https://nikolina.site/nikolina-houses-2/api/s3/file?key=public%2Fphotographs%2F2026%2F12%2F4c858792b1d3bc39d909751f0243aaf0.jpg&v=card",
+    "https://nikolina.site/nikolina-houses-2/api/s3/file?key=public%2Fphotographs%2F2026%2F12%2Fa83e1c64e2e7723a306b32f8b34568e9.jpg&v=card",
+    "https://slt.cdn-chatium.io/get/image_msk_DUxpfkG14b.1123x793.png"
+  ]
+}

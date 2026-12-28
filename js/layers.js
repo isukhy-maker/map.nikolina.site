@@ -324,12 +324,24 @@ export function createLayers(map, contract, handlers) {
     map.fitBounds(layerViewBounds(plan))
   }
 
+  /** Снять все слои с карты (перед пересозданием по новому контракту). */
+  function destroy() {
+    for (const group of [groups.land, groups.labels, groups.links, groups.events, groups.houses]) {
+      if (map.hasLayer(group)) map.removeLayer(group)
+    }
+    for (const layer of geoLayers.values()) {
+      if (layer && map.hasLayer(layer)) map.removeLayer(layer)
+    }
+    geoLayers.clear()
+  }
+
   return {
     apply,
     setBaseVisible,
     focusHouse,
     focusPlot,
     resetView,
+    destroy,
     plotById,
     houseById,
     familyTypeLabels: FAMILY_TYPE_LABELS,

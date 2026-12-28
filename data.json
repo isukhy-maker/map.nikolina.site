@@ -1,0 +1,2595 @@
+{
+  "format": "nikolina-map",
+  "version": 1,
+  "generatedAt": "2026-12-25T21:12:39.673Z",
+  "source": {
+    "app": "nikolina-houses-2",
+    "title": "История дач Николиной Горы"
+  },
+  "projection": {
+    "width": 1123,
+    "height": 793,
+    "unit": "px",
+    "origin": "top-left"
+  },
+  "defaultPlanId": "base",
+  "plans": [
+    {
+      "id": "base",
+      "title": "Условная схема поселка",
+      "kind": "base",
+      "imageUrl": "https://slt.cdn-chatium.io/get/image_msk_DUxpfkG14b.1123x793.png",
+      "width": 1123,
+      "height": 793,
+      "yearFrom": null,
+      "yearTo": null,
+      "attribution": "Условная схема поселка — не географическая карта",
+      "reliability": "unknown"
+    }
+  ],
+  "defaultLayerId": "modern-scheme",
+  "layers": [
+    {
+      "id": "modern-scheme",
+      "title": "Современная схема",
+      "kind": "modern",
+      "status": "active",
+      "default": true,
+      "coordinateSpace": {
+        "id": "nikolina-modern-scheme-v1",
+        "width": 1452.00726,
+        "height": 559,
+        "crs": "simple",
+        "origin": "top-left"
+      },
+      "image": {
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/nikolina-modern.svg",
+        "format": "svg",
+        "version": "v1"
+      },
+      "moduleImage": "./plans/nikolina-modern.svg",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1452.00726,
+        "height": 559
+      },
+      "view": null,
+      "attribution": "Условная схема · без геопривязки",
+      "year": "2025",
+      "sourceDocument": {
+        "title": "Схема 1. Современная схема поселка (собрана из scheme-1.pdf)",
+        "archive": "Архив поселка Николина Гора",
+        "url": ""
+      },
+      "opacity": 1,
+      "calibration": {
+        "required": false,
+        "confirmed": true,
+        "note": ""
+      },
+      "pairId": "",
+      "subtitle": "",
+      "description": "",
+      "publicationStatus": "published",
+      "order": 1,
+      "activeVersionId": "v1",
+      "pendingVersionId": "",
+      "isCustom": false,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "module",
+          "fileId": "",
+          "modulePath": "./plans/nikolina-modern.svg",
+          "format": "svg",
+          "width": 1452.00726,
+          "height": 559,
+          "sizeBytes": 0,
+          "createdAt": "",
+          "note": "Исходная версия",
+          "transform": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "title": "Прежняя карта",
+      "kind": "base",
+      "status": "active",
+      "default": false,
+      "coordinateSpace": {
+        "id": "simple-1123x793",
+        "width": 1123,
+        "height": 793,
+        "crs": "simple",
+        "origin": "top-left"
+      },
+      "image": {
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/base-v1.png",
+        "format": "png",
+        "version": "v1"
+      },
+      "moduleImage": "plans/base-v1.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1123,
+        "height": 793
+      },
+      "view": {
+        "x": 0,
+        "y": 200,
+        "width": 1123,
+        "height": 440
+      },
+      "attribution": "Условная схема поселка — не географическая карта",
+      "year": "1925—2025",
+      "sourceDocument": null,
+      "opacity": 1,
+      "calibration": {
+        "required": false,
+        "confirmed": true,
+        "note": ""
+      },
+      "pairId": "",
+      "subtitle": "",
+      "description": "",
+      "publicationStatus": "published",
+      "order": 2,
+      "activeVersionId": "v1",
+      "pendingVersionId": "",
+      "isCustom": false,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "chatium",
+          "fileId": "image_msk_DUxpfkG14b.1123x793.png",
+          "modulePath": "plans/base-v1.png",
+          "format": "png",
+          "width": 1123,
+          "height": 793,
+          "sizeBytes": 0,
+          "createdAt": "",
+          "note": "Исходная версия",
+          "transform": null,
+          "verified": true
+        }
+      ],
+      "geoJsonLayers": [
+        {
+          "id": "plots-vector",
+          "title": "Участки (GeoJSON)",
+          "type": "geojson",
+          "module": "./data/layers/plots.js",
+          "url": "",
+          "color": "#508b79",
+          "weight": 1,
+          "fillOpacity": 0.12,
+          "default": false
+        }
+      ]
+    },
+    {
+      "id": "scheme-vector",
+      "title": "Векторная схема участков (SVG)",
+      "kind": "reconstructed",
+      "status": "active",
+      "default": false,
+      "coordinateSpace": {
+        "id": "simple-1123x793",
+        "width": 1123,
+        "height": 793,
+        "crs": "simple",
+        "origin": "top-left"
+      },
+      "image": {
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/scheme-vector.svg",
+        "format": "svg",
+        "version": "v1"
+      },
+      "moduleImage": "./plans/scheme-vector.svg",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1123,
+        "height": 793
+      },
+      "view": {
+        "x": 0,
+        "y": 200,
+        "width": 1123,
+        "height": 440
+      },
+      "attribution": "Векторная подложка, построенная из контуров участков",
+      "year": "2025",
+      "sourceDocument": null,
+      "opacity": 1,
+      "calibration": {
+        "required": false,
+        "confirmed": true,
+        "note": ""
+      },
+      "pairId": "",
+      "subtitle": "",
+      "description": "",
+      "publicationStatus": "published",
+      "order": 3,
+      "activeVersionId": "v1",
+      "pendingVersionId": "",
+      "isCustom": false,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "module",
+          "fileId": "",
+          "modulePath": "./plans/scheme-vector.svg",
+          "format": "svg",
+          "width": 1123,
+          "height": 793,
+          "sizeBytes": 0,
+          "createdAt": "",
+          "note": "Исходная версия",
+          "transform": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "test-frame",
+      "title": "Тестовый слой (рамка 800 × 400)",
+      "kind": "test",
+      "status": "test",
+      "default": false,
+      "coordinateSpace": {
+        "id": "test-frame-800x400",
+        "width": 800,
+        "height": 400,
+        "crs": "simple",
+        "origin": "top-left"
+      },
+      "image": {
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/test-frame.svg",
+        "format": "svg",
+        "version": "v1"
+      },
+      "moduleImage": "./plans/test-frame.svg",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 800,
+        "height": 400
+      },
+      "view": null,
+      "attribution": "Проверочный слой: независимая координатная рамка",
+      "year": "",
+      "sourceDocument": null,
+      "opacity": 1,
+      "calibration": {
+        "required": false,
+        "confirmed": true,
+        "note": ""
+      },
+      "pairId": "",
+      "subtitle": "",
+      "description": "",
+      "publicationStatus": "published",
+      "order": 4,
+      "activeVersionId": "v1",
+      "pendingVersionId": "",
+      "isCustom": false,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "module",
+          "fileId": "",
+          "modulePath": "./plans/test-frame.svg",
+          "format": "svg",
+          "width": 800,
+          "height": 400,
+          "sizeBytes": 0,
+          "createdAt": "",
+          "note": "Исходная версия",
+          "transform": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "archive-1925",
+      "title": "Первый план разделения общинной земли на участки (1925—1928)",
+      "kind": "archive",
+      "status": "archive",
+      "default": false,
+      "coordinateSpace": {
+        "id": "scan-2685x1914",
+        "width": 2685,
+        "height": 1914,
+        "crs": "scan",
+        "origin": "top-left"
+      },
+      "image": {
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-1925-v1.jpg",
+        "format": "jpeg",
+        "version": "v1"
+      },
+      "moduleImage": "plans/archive-1925-v1.jpg",
+      "bounds": null,
+      "view": null,
+      "attribution": "Схема 1. Масштаб 1:2400",
+      "year": "1925—1928",
+      "sourceDocument": {
+        "title": "Первый план разделения общинной земли на участки (1925—1928)",
+        "archive": "Архив поселка Николина Гора",
+        "url": ""
+      },
+      "opacity": 1,
+      "calibration": {
+        "required": true,
+        "confirmed": false,
+        "note": "скан ориентирован по листу, требуется привязка по опорным точкам"
+      },
+      "pairId": "1925",
+      "subtitle": "",
+      "description": "",
+      "publicationStatus": "published",
+      "order": 5,
+      "activeVersionId": "v1",
+      "pendingVersionId": "",
+      "isCustom": false,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "chatium",
+          "fileId": "image_msk_DjCmPH2AmN.2685x1914.jpeg",
+          "modulePath": "plans/archive-1925-v1.jpg",
+          "format": "jpeg",
+          "width": 2685,
+          "height": 1914,
+          "sizeBytes": 0,
+          "createdAt": "",
+          "note": "Исходная версия",
+          "transform": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "archive-ranis",
+      "title": "Дачно-строительный кооператив «РАНИС» — Николина гора",
+      "kind": "archive",
+      "status": "archive",
+      "default": false,
+      "coordinateSpace": {
+        "id": "scan-2854x1918",
+        "width": 2854,
+        "height": 1918,
+        "crs": "scan",
+        "origin": "top-left"
+      },
+      "image": {
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-ranis-v1.jpg",
+        "format": "jpeg",
+        "version": "v1"
+      },
+      "moduleImage": "plans/archive-ranis-v1.jpg",
+      "bounds": null,
+      "view": null,
+      "attribution": "Схема 2. Экспликация участков, масштаб 1:4000",
+      "year": "1920-е",
+      "sourceDocument": {
+        "title": "Дачно-строительный кооператив «РАНИС» — Николина гора",
+        "archive": "Архив поселка Николина Гора",
+        "url": ""
+      },
+      "opacity": 1,
+      "calibration": {
+        "required": true,
+        "confirmed": false,
+        "note": "скан ориентирован по листу, требуется привязка по опорным точкам"
+      },
+      "pairId": "ranis",
+      "subtitle": "",
+      "description": "",
+      "publicationStatus": "published",
+      "order": 6,
+      "activeVersionId": "v1",
+      "pendingVersionId": "",
+      "isCustom": false,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "chatium",
+          "fileId": "image_msk_qwDJlvmKXB.2854x1918.jpeg",
+          "modulePath": "plans/archive-ranis-v1.jpg",
+          "format": "jpeg",
+          "width": 2854,
+          "height": 1918,
+          "sizeBytes": 0,
+          "createdAt": "",
+          "note": "Исходная версия",
+          "transform": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "archive-dsk-2500",
+      "title": "План земельного участка Д.С.К. «Работники науки и искусства» (1:2500)",
+      "kind": "archive",
+      "status": "archive",
+      "default": false,
+      "coordinateSpace": {
+        "id": "scan-4000x3000",
+        "width": 4000,
+        "height": 3000,
+        "crs": "scan",
+        "origin": "top-left"
+      },
+      "image": {
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-dsk-2500-v1.jpg",
+        "format": "jpeg",
+        "version": "v1"
+      },
+      "moduleImage": "plans/archive-dsk-2500-v1.jpg",
+      "bounds": null,
+      "view": null,
+      "attribution": "Фотография планшета с планом и экспликацией",
+      "year": "",
+      "sourceDocument": {
+        "title": "План земельного участка Д.С.К. «Работники науки и искусства» (1:2500)",
+        "archive": "Архив поселка Николина Гора",
+        "url": ""
+      },
+      "opacity": 1,
+      "calibration": {
+        "required": true,
+        "confirmed": false,
+        "note": "фотография планшета под углом, требуется перспективная привязка"
+      },
+      "pairId": "dsk",
+      "subtitle": "",
+      "description": "",
+      "publicationStatus": "published",
+      "order": 7,
+      "activeVersionId": "v1",
+      "pendingVersionId": "",
+      "isCustom": false,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "chatium",
+          "fileId": "image_msk_GCket6c56m.4000x3000.jpeg",
+          "modulePath": "plans/archive-dsk-2500-v1.jpg",
+          "format": "jpeg",
+          "width": 4000,
+          "height": 3000,
+          "sizeBytes": 0,
+          "createdAt": "",
+          "note": "Исходная версия",
+          "transform": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "archive-water-2000",
+      "title": "План водопроводных трасс ДСК «РАНИС» (1:2000)",
+      "kind": "archive",
+      "status": "archive",
+      "default": false,
+      "coordinateSpace": {
+        "id": "scan-4000x3000",
+        "width": 4000,
+        "height": 3000,
+        "crs": "scan",
+        "origin": "top-left"
+      },
+      "image": {
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-water-2000-v1.jpg",
+        "format": "jpeg",
+        "version": "v1"
+      },
+      "moduleImage": "plans/archive-water-2000-v1.jpg",
+      "bounds": null,
+      "view": null,
+      "attribution": "Фотография планшета, М-1:2000",
+      "year": "",
+      "sourceDocument": {
+        "title": "План водопроводных трасс ДСК «РАНИС» (1:2000)",
+        "archive": "Архив поселка Николина Гора",
+        "url": ""
+      },
+      "opacity": 1,
+      "calibration": {
+        "required": true,
+        "confirmed": false,
+        "note": "фотография планшета под углом, требуется перспективная привязка"
+      },
+      "pairId": "water",
+      "subtitle": "",
+      "description": "",
+      "publicationStatus": "published",
+      "order": 8,
+      "activeVersionId": "v1",
+      "pendingVersionId": "",
+      "isCustom": false,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "chatium",
+          "fileId": "image_msk_lv452RSGAh.4000x3000.jpeg",
+          "modulePath": "plans/archive-water-2000-v1.jpg",
+          "format": "jpeg",
+          "width": 4000,
+          "height": 3000,
+          "sizeBytes": 0,
+          "createdAt": "",
+          "note": "Исходная версия",
+          "transform": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "archive-1926",
+      "title": "Первоначальный план поселка (1926)",
+      "kind": "archive",
+      "status": "preparation",
+      "default": false,
+      "coordinateSpace": {
+        "id": "scan-2685x1914",
+        "width": 2685,
+        "height": 1914,
+        "crs": "scan",
+        "origin": "top-left"
+      },
+      "image": {
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-1926-v1.jpg",
+        "format": "jpeg",
+        "version": "v1"
+      },
+      "moduleImage": "plans/archive-1926-v1.jpg",
+      "bounds": null,
+      "view": null,
+      "attribution": "Слой заведён в реестре, подложка готовится к калибровке",
+      "year": "1926",
+      "sourceDocument": {
+        "title": "Первоначальный план поселка (1926)",
+        "archive": "Архив поселка Николина Гора",
+        "url": ""
+      },
+      "opacity": 1,
+      "calibration": {
+        "required": true,
+        "confirmed": false,
+        "note": "нужна привязка по опорным точкам и перевод в общую географическую систему"
+      },
+      "pairId": "",
+      "subtitle": "",
+      "description": "",
+      "publicationStatus": "published",
+      "order": 9,
+      "activeVersionId": "v1",
+      "pendingVersionId": "",
+      "isCustom": false,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "chatium",
+          "fileId": "image_msk_DjCmPH2AmN.2685x1914.jpeg",
+          "modulePath": "plans/archive-1926-v1.jpg",
+          "format": "jpeg",
+          "width": 2685,
+          "height": 1914,
+          "sizeBytes": 0,
+          "createdAt": "",
+          "note": "Исходная версия",
+          "transform": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "archive-1939",
+      "title": "Исторический план РАНИС (1939)",
+      "kind": "archive",
+      "status": "preparation",
+      "default": false,
+      "coordinateSpace": {
+        "id": "scan-2854x1918",
+        "width": 2854,
+        "height": 1918,
+        "crs": "scan",
+        "origin": "top-left"
+      },
+      "image": {
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-1939-v1.jpg",
+        "format": "jpeg",
+        "version": "v1"
+      },
+      "moduleImage": "plans/archive-1939-v1.jpg",
+      "bounds": null,
+      "view": null,
+      "attribution": "Слой заведён в реестре, подложка готовится к калибровке",
+      "year": "1939",
+      "sourceDocument": {
+        "title": "Исторический план РАНИС (1939)",
+        "archive": "Архив поселка Николина Гора",
+        "url": ""
+      },
+      "opacity": 1,
+      "calibration": {
+        "required": true,
+        "confirmed": false,
+        "note": "нужна привязка по опорным точкам и перевод в общую географическую систему"
+      },
+      "pairId": "",
+      "subtitle": "",
+      "description": "",
+      "publicationStatus": "published",
+      "order": 10,
+      "activeVersionId": "v1",
+      "pendingVersionId": "",
+      "isCustom": false,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "chatium",
+          "fileId": "image_msk_qwDJlvmKXB.2854x1918.jpeg",
+          "modulePath": "plans/archive-1939-v1.jpg",
+          "format": "jpeg",
+          "width": 2854,
+          "height": 1918,
+          "sizeBytes": 0,
+          "createdAt": "",
+          "note": "Исходная версия",
+          "transform": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "archive-1952",
+      "title": "План земельного участка Д.С.К. «Работники науки и искусства» (1952)",
+      "kind": "archive",
+      "status": "active",
+      "default": false,
+      "coordinateSpace": {
+        "id": "nikolina-archive-1952-pixel-v1",
+        "width": 2048,
+        "height": 1536,
+        "crs": "simple",
+        "origin": "top-left"
+      },
+      "image": {
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/plan-1952.webp",
+        "format": "webp",
+        "version": "v1"
+      },
+      "moduleImage": "./plans/plan-1952.webp",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2048,
+        "height": 1536
+      },
+      "view": {
+        "x": 9,
+        "y": 168,
+        "width": 1957,
+        "height": 1142
+      },
+      "attribution": "Масштаб листа 1:2500 · план с экспликацией",
+      "year": "1952",
+      "sourceDocument": {
+        "title": "План земельного участка Д.С.К. «Работники науки и искусства» (1:2500)",
+        "archive": "Архив поселка Николина Гора",
+        "url": "https://slt.cdn-chatium.io/get/image_msk_GCket6c56m.4000x3000.jpeg"
+      },
+      "opacity": 1,
+      "calibration": {
+        "required": false,
+        "confirmed": true,
+        "note": ""
+      },
+      "pairId": "",
+      "subtitle": "",
+      "description": "",
+      "publicationStatus": "published",
+      "order": 11,
+      "activeVersionId": "v1",
+      "pendingVersionId": "",
+      "isCustom": false,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "module",
+          "fileId": "",
+          "modulePath": "./plans/plan-1952.webp",
+          "format": "webp",
+          "width": 2048,
+          "height": 1536,
+          "sizeBytes": 0,
+          "createdAt": "",
+          "note": "Исходная версия",
+          "transform": null,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "archive-2000",
+      "title": "План водопроводных трасс ДСК «РАНИС» (2000)",
+      "kind": "archive",
+      "status": "active",
+      "default": false,
+      "coordinateSpace": {
+        "id": "nikolina-archive-2000-pixel-v1",
+        "width": 2048,
+        "height": 1536,
+        "crs": "simple",
+        "origin": "top-left"
+      },
+      "image": {
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/plan-2000.webp",
+        "format": "webp",
+        "version": "v1"
+      },
+      "moduleImage": "./plans/plan-2000.webp",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2048,
+        "height": 1536
+      },
+      "view": {
+        "x": 22,
+        "y": 150,
+        "width": 1942,
+        "height": 1113
+      },
+      "attribution": "Масштаб листа 1:2000 · план водопроводных трасс",
+      "year": "2000",
+      "sourceDocument": {
+        "title": "План водопроводных трасс ДСК «РАНИС» (1:2000)",
+        "archive": "Архив поселка Николина Гора",
+        "url": "https://slt.cdn-chatium.io/get/image_msk_lv452RSGAh.4000x3000.jpeg"
+      },
+      "opacity": 1,
+      "calibration": {
+        "required": false,
+        "confirmed": true,
+        "note": ""
+      },
+      "pairId": "",
+      "subtitle": "",
+      "description": "",
+      "publicationStatus": "published",
+      "order": 12,
+      "activeVersionId": "v1",
+      "pendingVersionId": "",
+      "isCustom": false,
+      "versions": [
+        {
+          "id": "v1",
+          "status": "active",
+          "provider": "module",
+          "fileId": "",
+          "modulePath": "./plans/plan-2000.webp",
+          "format": "webp",
+          "width": 2048,
+          "height": 1536,
+          "sizeBytes": 0,
+          "createdAt": "",
+          "note": "Исходная версия",
+          "transform": null,
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "placements": [
+    {
+      "id": "ENFG34nFTHyBOeUhuD30appge",
+      "layerId": "modern-scheme",
+      "coordinateSpaceId": "nikolina-modern-scheme-v1",
+      "point": [
+        825.08,
+        270.85
+      ],
+      "sourcePointId": "scheme-36",
+      "originalLabel": "36",
+      "label": "29",
+      "title": "Дача Калашниковых",
+      "description": "Старый дом построен в 1927 году Алексеем Георгиевичем Калашниковым",
+      "targetType": "house",
+      "targetId": "Xytt6qjskJaymYKepFb0appge",
+      "publicationStatus": "published",
+      "revision": 4,
+      "target": {
+        "type": "house",
+        "id": "Xytt6qjskJaymYKepFb0appge",
+        "title": "Дача №13 — Дача Калашниковых",
+        "pageUrl": "https://nikolina.site/nikolina-houses-2/house?id=Xytt6qjskJaymYKepFb0appge",
+        "number": "13",
+        "builtYear": "1927",
+        "architect": "Данные уточняются",
+        "photoUrl": "https://nikolina.site/nikolina-houses-2/api/s3/file?key=public%2Fphotographs%2F2026%2F12%2F4c858792b1d3bc39d909751f0243aaf0.jpg&v=card"
+      }
+    }
+  ],
+  "theme": {
+    "ivory": "#f5f0e6",
+    "ivory2": "#ece5d6",
+    "beige": "#fdfbf5",
+    "graphite": "#232b27",
+    "graphiteSoft": "#6e6a5e",
+    "line": "#e0d8c8",
+    "mountain": "#A2A551",
+    "pine": "#115142",
+    "architecture": "#508B79",
+    "history": "#D9912A",
+    "river": "#7792A3",
+    "trunks": "#BA3912",
+    "fontDisplay": "'Berlin', 'Avenir Next', 'Futura', 'Century Gothic', 'Trebuchet MS', system-ui, sans-serif",
+    "fontBody": "'Caviar Dreams', 'Segoe UI', 'Trebuchet MS', 'Verdana', system-ui, sans-serif"
+  },
+  "periods": [
+    {
+      "id": "all",
+      "label": "Все",
+      "year": null,
+      "kind": "all"
+    },
+    {
+      "id": "1925",
+      "label": "1925",
+      "year": 1925,
+      "kind": "decade"
+    },
+    {
+      "id": "1930",
+      "label": "1930-е",
+      "year": 1930,
+      "kind": "decade"
+    },
+    {
+      "id": "1940",
+      "label": "1940-е",
+      "year": 1940,
+      "kind": "decade"
+    },
+    {
+      "id": "1950",
+      "label": "1950-е",
+      "year": 1950,
+      "kind": "decade"
+    },
+    {
+      "id": "1970",
+      "label": "1970-е",
+      "year": 1970,
+      "kind": "decade"
+    },
+    {
+      "id": "1990",
+      "label": "1990-е",
+      "year": 1990,
+      "kind": "decade"
+    },
+    {
+      "id": "today",
+      "label": "Сегодня",
+      "year": null,
+      "kind": "today"
+    }
+  ],
+  "plots": [
+    {
+      "id": "2IF0BiGSgB1usQihlRz0appge",
+      "number": "28",
+      "title": "Участок №28",
+      "description": "",
+      "path": "M684,393 L758,373 L758,443 L684,463 Z",
+      "geometry": [
+        [
+          684,
+          393
+        ],
+        [
+          758,
+          373
+        ],
+        [
+          758,
+          443
+        ],
+        [
+          684,
+          463
+        ]
+      ],
+      "labelPoint": [
+        720.97,
+        417.91
+      ],
+      "label": "28",
+      "houseId": null,
+      "houseIds": [],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "pxURiJXnGmLjREUKgej0appge",
+      "number": "26",
+      "title": "Участок №26",
+      "description": "",
+      "path": "M586,323 L640,303 L640,373 L586,393 Z",
+      "geometry": [
+        [
+          586,
+          323
+        ],
+        [
+          640,
+          303
+        ],
+        [
+          640,
+          373
+        ],
+        [
+          586,
+          393
+        ]
+      ],
+      "labelPoint": [
+        613.16,
+        357.64
+      ],
+      "label": "26",
+      "houseId": null,
+      "houseIds": [],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "Y0y3DKbTj5W66O6cyMI0appge",
+      "number": "18",
+      "title": "Участок №18",
+      "description": "",
+      "path": "M297,448 L351,433 L351,503 L297,518 Z",
+      "geometry": [
+        [
+          297,
+          448
+        ],
+        [
+          351,
+          433
+        ],
+        [
+          351,
+          503
+        ],
+        [
+          297,
+          518
+        ]
+      ],
+      "labelPoint": [
+        324.55,
+        482.94
+      ],
+      "label": "18",
+      "houseId": null,
+      "houseIds": [],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "id4lGyKKXqoCFggfsjV0appge",
+      "number": "32",
+      "title": "Участок №32",
+      "description": "",
+      "path": "M836,433 L890,413 L890,483 L836,503 Z",
+      "geometry": [
+        [
+          836,
+          433
+        ],
+        [
+          890,
+          413
+        ],
+        [
+          890,
+          483
+        ],
+        [
+          836,
+          503
+        ]
+      ],
+      "labelPoint": [
+        863.59,
+        458.35
+      ],
+      "label": "32",
+      "houseId": null,
+      "houseIds": [],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "qrMfSH0XMDkBTcwtYsZ0appge",
+      "number": "70",
+      "title": "Участок №70",
+      "description": "",
+      "path": "M819,503 L873,483 L873,553 L819,573 Z",
+      "geometry": [
+        [
+          819,
+          503
+        ],
+        [
+          873,
+          483
+        ],
+        [
+          873,
+          553
+        ],
+        [
+          819,
+          573
+        ]
+      ],
+      "labelPoint": [
+        845.62,
+        537.65
+      ],
+      "label": "70",
+      "houseId": "JJVHU5360ZuQArfpWU10appge",
+      "houseIds": [
+        "JJVHU5360ZuQArfpWU10appge"
+      ],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "eXyDbgFxYkr3X0gF6br0appge",
+      "number": "2",
+      "title": "Участок №2",
+      "description": "",
+      "path": "M94,433 L158,413 L158,483 L94,503 Z",
+      "geometry": [
+        [
+          94,
+          433
+        ],
+        [
+          158,
+          413
+        ],
+        [
+          158,
+          483
+        ],
+        [
+          94,
+          503
+        ]
+      ],
+      "labelPoint": [
+        125.78,
+        458.35
+      ],
+      "label": "2",
+      "houseId": null,
+      "houseIds": [],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "WZijb8nTCs9Ck1ZIY6z0appge",
+      "number": "14",
+      "title": "Участок №14",
+      "description": "",
+      "path": "M128,568 L192,548 L192,618 L128,638 Z",
+      "geometry": [
+        [
+          128,
+          568
+        ],
+        [
+          192,
+          548
+        ],
+        [
+          192,
+          618
+        ],
+        [
+          128,
+          638
+        ]
+      ],
+      "labelPoint": [
+        159.47,
+        593.16
+      ],
+      "label": "14",
+      "houseId": null,
+      "houseIds": [],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "O6SSd5R3ZOCX6KB4bAw0appge",
+      "number": "16",
+      "title": "Участок №16",
+      "description": "",
+      "path": "M873,543 L937,523 L937,593 L873,613 Z",
+      "geometry": [
+        [
+          873,
+          543
+        ],
+        [
+          937,
+          523
+        ],
+        [
+          937,
+          593
+        ],
+        [
+          873,
+          613
+        ]
+      ],
+      "labelPoint": [
+        905.14,
+        578.1
+      ],
+      "label": "16",
+      "houseId": null,
+      "houseIds": [],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "dOWmnMGrvehG9Z5LLn70appge",
+      "number": "",
+      "title": "",
+      "description": "",
+      "path": "M505,488 L579,468 L579,538 L505,558 Z",
+      "geometry": [
+        [
+          505,
+          488
+        ],
+        [
+          579,
+          468
+        ],
+        [
+          579,
+          538
+        ],
+        [
+          505,
+          558
+        ]
+      ],
+      "labelPoint": [
+        542.41,
+        522.59
+      ],
+      "label": "",
+      "houseId": "4smAQrhTlnsCOO74dfW0appge",
+      "houseIds": [
+        "4smAQrhTlnsCOO74dfW0appge"
+      ],
+      "parentPlotId": "M6ePZw3YB8W15Re5xDT0appge",
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "41uBJg9YemstypLKApi0appge",
+      "number": "20",
+      "title": "Участок №20",
+      "description": "",
+      "path": "M365,478 L439,458 L439,528 L365,548 Z",
+      "geometry": [
+        [
+          365,
+          478
+        ],
+        [
+          439,
+          458
+        ],
+        [
+          439,
+          528
+        ],
+        [
+          365,
+          548
+        ]
+      ],
+      "labelPoint": [
+        402.03,
+        502.76
+      ],
+      "label": "20",
+      "houseId": null,
+      "houseIds": [],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "qnVL9ldoTxrFm6FHF2Y0appge",
+      "number": "13",
+      "title": "Участок №13",
+      "description": "",
+      "path": "M677,468 L741,448 L741,518 L677,538 Z",
+      "geometry": [
+        [
+          677,
+          468
+        ],
+        [
+          741,
+          448
+        ],
+        [
+          741,
+          518
+        ],
+        [
+          677,
+          538
+        ]
+      ],
+      "labelPoint": [
+        708.61,
+        502.76
+      ],
+      "label": "19",
+      "houseId": "Xytt6qjskJaymYKepFb0appge",
+      "houseIds": [
+        "Xytt6qjskJaymYKepFb0appge"
+      ],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "vMc5p6T4BHQZBhl1oRf0appge",
+      "number": "22",
+      "title": "Участок №22",
+      "description": "",
+      "path": "M897,588 L955,588 L955,685 L897,685 Z",
+      "geometry": [
+        [
+          897,
+          588
+        ],
+        [
+          955,
+          588
+        ],
+        [
+          955,
+          685
+        ],
+        [
+          897,
+          685
+        ]
+      ],
+      "labelPoint": [
+        926.47,
+        625.68
+      ],
+      "label": "22",
+      "houseId": null,
+      "houseIds": [],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "zhpjsbNBnwFmtbUsscz0appge",
+      "number": "34",
+      "title": "Участок №34",
+      "description": "",
+      "path": "M378,393 L442,373 L442,443 L378,463 Z",
+      "geometry": [
+        [
+          378,
+          393
+        ],
+        [
+          442,
+          373
+        ],
+        [
+          442,
+          443
+        ],
+        [
+          378,
+          463
+        ]
+      ],
+      "labelPoint": [
+        409.9,
+        428.22
+      ],
+      "label": "34",
+      "houseId": null,
+      "houseIds": [],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "6JR4FmsJbVnizy0FfwL0appge",
+      "number": "24",
+      "title": "Участок №24",
+      "description": "",
+      "path": "M647,343 L677,333 L677,403 L647,413 Z",
+      "geometry": [
+        [
+          647,
+          343
+        ],
+        [
+          677,
+          333
+        ],
+        [
+          677,
+          403
+        ],
+        [
+          647,
+          413
+        ]
+      ],
+      "labelPoint": [
+        662.57,
+        378.26
+      ],
+      "label": "24",
+      "houseId": null,
+      "houseIds": [],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "dF6cxPg9yhzK3eTlOnV0appge",
+      "number": "30",
+      "title": "Участок №30",
+      "description": "",
+      "path": "M765,393 L829,373 L829,443 L765,463 Z",
+      "geometry": [
+        [
+          765,
+          393
+        ],
+        [
+          829,
+          373
+        ],
+        [
+          829,
+          443
+        ],
+        [
+          765,
+          463
+        ]
+      ],
+      "labelPoint": [
+        797.33,
+        417.91
+      ],
+      "label": "30",
+      "houseId": null,
+      "houseIds": [],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "M6ePZw3YB8W15Re5xDT0appge",
+      "number": "1",
+      "title": "Первоначальный участок",
+      "description": "Изначальная территория, из которой выделились современные участки.",
+      "path": null,
+      "geometry": [],
+      "labelPoint": null,
+      "label": "",
+      "houseId": null,
+      "houseIds": [],
+      "parentPlotId": null,
+      "childPlotIds": [
+        "dOWmnMGrvehG9Z5LLn70appge",
+        "c5vKHVJa72xqWP4PYtN0appge"
+      ],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "c5vKHVJa72xqWP4PYtN0appge",
+      "number": "12",
+      "title": "Участок №27",
+      "description": "",
+      "path": "M748,468 L812,448 L812,518 L748,538 Z",
+      "geometry": [
+        [
+          748,
+          468
+        ],
+        [
+          812,
+          448
+        ],
+        [
+          812,
+          518
+        ],
+        [
+          748,
+          538
+        ]
+      ],
+      "labelPoint": [
+        780.48,
+        502.76
+      ],
+      "label": "27",
+      "houseId": "9zTRP6efaDLYUvDQ9TC0appge",
+      "houseIds": [
+        "9zTRP6efaDLYUvDQ9TC0appge"
+      ],
+      "parentPlotId": "M6ePZw3YB8W15Re5xDT0appge",
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "gxX7QSXFdwlraTfRPsV0appge",
+      "number": "",
+      "title": "",
+      "description": "",
+      "path": "M458,353 L512,333 L512,403 L458,423 Z",
+      "geometry": [
+        [
+          458,
+          353
+        ],
+        [
+          512,
+          333
+        ],
+        [
+          512,
+          403
+        ],
+        [
+          458,
+          423
+        ]
+      ],
+      "labelPoint": [
+        485.14,
+        387.78
+      ],
+      "label": "",
+      "houseId": "f8JEEJXhKhHNjWLcheY0appge",
+      "houseIds": [
+        "f8JEEJXhKhHNjWLcheY0appge"
+      ],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "9Q1tYLZH5xG5lGMVoRc0appge",
+      "number": "",
+      "title": "Участок №61",
+      "description": "",
+      "path": "M525,333 L579,313 L579,383 L525,403 Z",
+      "geometry": [
+        [
+          525,
+          333
+        ],
+        [
+          579,
+          313
+        ],
+        [
+          579,
+          383
+        ],
+        [
+          525,
+          403
+        ]
+      ],
+      "labelPoint": [
+        552.52,
+        367.95
+      ],
+      "label": "",
+      "houseId": "KuYEpsSJLO2M8C2MMvq0appge",
+      "houseIds": [
+        "KuYEpsSJLO2M8C2MMvq0appge"
+      ],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "i0FFPuh83tE6mndDH7P0appge",
+      "number": "6",
+      "title": "Участок №6",
+      "description": "",
+      "path": "M236,368 L256,368 L256,438 L236,438 Z",
+      "geometry": [
+        [
+          236,
+          368
+        ],
+        [
+          256,
+          368
+        ],
+        [
+          256,
+          438
+        ],
+        [
+          236,
+          438
+        ]
+      ],
+      "labelPoint": [
+        245.94,
+        402.84
+      ],
+      "label": "6",
+      "houseId": null,
+      "houseIds": [],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "4gSq7Ac9nHweypku5HA0appge",
+      "number": "5",
+      "title": "Участок №5",
+      "description": "",
+      "path": "M263,443 L327,428 L327,498 L263,513 Z",
+      "geometry": [
+        [
+          263,
+          443
+        ],
+        [
+          327,
+          428
+        ],
+        [
+          327,
+          498
+        ],
+        [
+          263,
+          513
+        ]
+      ],
+      "labelPoint": [
+        295.35,
+        478.18
+      ],
+      "label": "5",
+      "houseId": "rUA3SeArKitNeCdCfsd0appge",
+      "houseIds": [
+        "rUA3SeArKitNeCdCfsd0appge"
+      ],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "umZ4j2f8OroyRcP0OkX0appge",
+      "number": "12",
+      "title": "Участок №12",
+      "description": "",
+      "path": "M236,448 L290,433 L290,503 L236,518 Z",
+      "geometry": [
+        [
+          236,
+          448
+        ],
+        [
+          290,
+          433
+        ],
+        [
+          290,
+          503
+        ],
+        [
+          236,
+          518
+        ]
+      ],
+      "labelPoint": [
+        262.78,
+        482.94
+      ],
+      "label": "12",
+      "houseId": "yPRhEi1eKQ0JumRMMmF0appge",
+      "houseIds": [
+        "yPRhEi1eKQ0JumRMMmF0appge"
+      ],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "zcxnIG2rYYSM88lKLSS0appge",
+      "number": "33",
+      "title": "Участок №33",
+      "description": "",
+      "path": "M334,443 L398,428 L398,498 L334,513 Z",
+      "geometry": [
+        [
+          334,
+          443
+        ],
+        [
+          398,
+          428
+        ],
+        [
+          398,
+          498
+        ],
+        [
+          334,
+          513
+        ]
+      ],
+      "labelPoint": [
+        366.1,
+        478.18
+      ],
+      "label": "33",
+      "houseId": "FuXZ2kK0a8oeVbwAmbg0appge",
+      "houseIds": [
+        "FuXZ2kK0a8oeVbwAmbg0appge"
+      ],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "mDOXK1Ox9Ny5OIIzNEJ0appge",
+      "number": "8",
+      "title": "Участок №8",
+      "description": "",
+      "path": "M165,368 L229,353 L229,423 L165,438 Z",
+      "geometry": [
+        [
+          165,
+          368
+        ],
+        [
+          229,
+          353
+        ],
+        [
+          229,
+          423
+        ],
+        [
+          165,
+          438
+        ]
+      ],
+      "labelPoint": [
+        196.52,
+        402.84
+      ],
+      "label": "8",
+      "houseId": "8zBDXLwO1GuPXSdoKoe0appge",
+      "houseIds": [
+        "8zBDXLwO1GuPXSdoKoe0appge"
+      ],
+      "parentPlotId": null,
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "Ahl9uZsZwT50H7SiSFZ0appge",
+      "number": "10",
+      "title": "Участок №10",
+      "description": "Демонстрационные данные (проверка интерфейса). Не исторический факт. Первоначальный участок, разделённый в 1963 году на участки 10/1, 10/2 и 10/3.",
+      "path": "M165,448 L229,433 L229,503 L165,518 Z",
+      "geometry": [
+        [
+          165,
+          448
+        ],
+        [
+          229,
+          433
+        ],
+        [
+          229,
+          503
+        ],
+        [
+          165,
+          518
+        ]
+      ],
+      "labelPoint": [
+        196.52,
+        472.63
+      ],
+      "label": "10",
+      "houseId": "9der4GQLwgOR9olSEnR0appge",
+      "houseIds": [],
+      "parentPlotId": null,
+      "childPlotIds": [
+        "mVzQYjxJpnyO8E1Tfvb0appge",
+        "tBB5JYP7S9Go1y61nfk0appge",
+        "s4kDKJgYzPGw3OajV9I0appge"
+      ],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "mVzQYjxJpnyO8E1Tfvb0appge",
+      "number": "10/2",
+      "title": "Участок №10/2",
+      "description": "Демонстрационные данные (проверка интерфейса). Не исторический факт. Самостоятельный участок, образованный при разделении участка № 10 в 1963 году.",
+      "path": null,
+      "geometry": [],
+      "labelPoint": null,
+      "label": "10/2",
+      "houseId": "R337F3bQQKE2iYhPrW40appge",
+      "houseIds": [],
+      "parentPlotId": "Ahl9uZsZwT50H7SiSFZ0appge",
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "tBB5JYP7S9Go1y61nfk0appge",
+      "number": "10/3",
+      "title": "Участок №10/3",
+      "description": "Демонстрационные данные (проверка интерфейса). Не исторический факт. Самостоятельный участок, образованный при разделении участка № 10 в 1963 году.",
+      "path": null,
+      "geometry": [],
+      "labelPoint": null,
+      "label": "10/3",
+      "houseId": "ClP2x4GkxDp9AymszjO0appge",
+      "houseIds": [],
+      "parentPlotId": "Ahl9uZsZwT50H7SiSFZ0appge",
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    },
+    {
+      "id": "s4kDKJgYzPGw3OajV9I0appge",
+      "number": "10/1",
+      "title": "Участок №10/1",
+      "description": "Демонстрационные данные (проверка интерфейса). Не исторический факт. Самостоятельный участок, образованный при разделении участка № 10 в 1963 году.",
+      "path": null,
+      "geometry": [],
+      "labelPoint": null,
+      "label": "10/1",
+      "houseId": "qnij3DSkk05Zs1nyLWf0appge",
+      "houseIds": [],
+      "parentPlotId": "Ahl9uZsZwT50H7SiSFZ0appge",
+      "childPlotIds": [],
+      "validFrom": null,
+      "validTo": null,
+      "periodStatus": "unknown"
+    }
+  ],
+  "houses": [
+    {
+      "id": "JJVHU5360ZuQArfpWU10appge",
+      "number": "",
+      "title": "",
+      "currentAddress": "",
+      "builtYear": "",
+      "builtYearNum": null,
+      "architect": "",
+      "historicalNumbers": "",
+      "houseKind": null,
+      "photoUrl": null,
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/house?id=JJVHU5360ZuQArfpWU10appge",
+      "plotId": "qrMfSH0XMDkBTcwtYsZ0appge",
+      "point": [
+        910.75,
+        478.97
+      ],
+      "percent": {
+        "x": 81.1,
+        "y": 60.4
+      },
+      "markerLabel": "",
+      "markerOrder": 70,
+      "relatedHouseIds": [],
+      "familyLinks": [],
+      "events": []
+    },
+    {
+      "id": "KuYEpsSJLO2M8C2MMvq0appge",
+      "number": "",
+      "title": "",
+      "currentAddress": "",
+      "builtYear": "",
+      "builtYearNum": null,
+      "architect": "",
+      "historicalNumbers": "",
+      "houseKind": null,
+      "photoUrl": null,
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/house?id=KuYEpsSJLO2M8C2MMvq0appge",
+      "plotId": "9Q1tYLZH5xG5lGMVoRc0appge",
+      "point": [
+        535.67,
+        345.75
+      ],
+      "percent": {
+        "x": 47.7,
+        "y": 43.6
+      },
+      "markerLabel": "",
+      "markerOrder": 61,
+      "relatedHouseIds": [],
+      "familyLinks": [],
+      "events": []
+    },
+    {
+      "id": "yPRhEi1eKQ0JumRMMmF0appge",
+      "number": "",
+      "title": "",
+      "currentAddress": "",
+      "builtYear": "",
+      "builtYearNum": null,
+      "architect": "",
+      "historicalNumbers": "",
+      "houseKind": null,
+      "photoUrl": null,
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/house?id=yPRhEi1eKQ0JumRMMmF0appge",
+      "plotId": "umZ4j2f8OroyRcP0OkX0appge",
+      "point": [
+        302.09,
+        388.57
+      ],
+      "percent": {
+        "x": 26.9,
+        "y": 49
+      },
+      "markerLabel": "",
+      "markerOrder": 12,
+      "relatedHouseIds": [],
+      "familyLinks": [],
+      "events": []
+    },
+    {
+      "id": "8zBDXLwO1GuPXSdoKoe0appge",
+      "number": "",
+      "title": "",
+      "currentAddress": "",
+      "builtYear": "",
+      "builtYearNum": null,
+      "architect": "",
+      "historicalNumbers": "",
+      "houseKind": null,
+      "photoUrl": null,
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/house?id=8zBDXLwO1GuPXSdoKoe0appge",
+      "plotId": "mDOXK1Ox9Ny5OIIzNEJ0appge",
+      "point": [
+        202.14,
+        412.36
+      ],
+      "percent": {
+        "x": 18,
+        "y": 52
+      },
+      "markerLabel": "",
+      "markerOrder": 8,
+      "relatedHouseIds": [],
+      "familyLinks": [],
+      "events": []
+    },
+    {
+      "id": "f8JEEJXhKhHNjWLcheY0appge",
+      "number": "",
+      "title": "",
+      "currentAddress": "",
+      "builtYear": "",
+      "builtYearNum": null,
+      "architect": "",
+      "historicalNumbers": "",
+      "houseKind": null,
+      "photoUrl": null,
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/house?id=f8JEEJXhKhHNjWLcheY0appge",
+      "plotId": "gxX7QSXFdwlraTfRPsV0appge",
+      "point": [
+        481.77,
+        406.81
+      ],
+      "percent": {
+        "x": 42.9,
+        "y": 51.3
+      },
+      "markerLabel": "",
+      "markerOrder": 51,
+      "relatedHouseIds": [],
+      "familyLinks": [
+        {
+          "familyId": "2hy7CfbgZU8ZBYL9Dxf0appge",
+          "familyName": "Семья Петровых",
+          "familyUrl": "https://nikolina.site/nikolina-houses-2/family?id=2hy7CfbgZU8ZBYL9Dxf0appge",
+          "type": "owned",
+          "startYear": "1935",
+          "endYear": "1960",
+          "isComputed": true,
+          "direct": false,
+          "sourceId": null,
+          "sourceTitle": null
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": "rUA3SeArKitNeCdCfsd0appge",
+      "number": "",
+      "title": "",
+      "currentAddress": "",
+      "builtYear": "",
+      "builtYearNum": null,
+      "architect": "",
+      "historicalNumbers": "",
+      "houseKind": null,
+      "photoUrl": null,
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/house?id=rUA3SeArKitNeCdCfsd0appge",
+      "plotId": "4gSq7Ac9nHweypku5HA0appge",
+      "point": [
+        349.25,
+        417.91
+      ],
+      "percent": {
+        "x": 31.1,
+        "y": 52.7
+      },
+      "markerLabel": "",
+      "markerOrder": 5,
+      "relatedHouseIds": [],
+      "familyLinks": [],
+      "events": []
+    },
+    {
+      "id": "4smAQrhTlnsCOO74dfW0appge",
+      "number": "",
+      "title": "",
+      "currentAddress": "",
+      "builtYear": "",
+      "builtYearNum": null,
+      "architect": "",
+      "historicalNumbers": "",
+      "houseKind": null,
+      "photoUrl": null,
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/house?id=4smAQrhTlnsCOO74dfW0appge",
+      "plotId": "dOWmnMGrvehG9Z5LLn70appge",
+      "point": [
+        551.39,
+        429.81
+      ],
+      "percent": {
+        "x": 49.1,
+        "y": 54.2
+      },
+      "markerLabel": "",
+      "markerOrder": 43,
+      "relatedHouseIds": [],
+      "familyLinks": [
+        {
+          "familyId": "2hy7CfbgZU8ZBYL9Dxf0appge",
+          "familyName": "Семья Петровых",
+          "familyUrl": "https://nikolina.site/nikolina-houses-2/family?id=2hy7CfbgZU8ZBYL9Dxf0appge",
+          "type": "resided",
+          "startYear": "1926",
+          "endYear": "1935",
+          "isComputed": true,
+          "direct": false,
+          "sourceId": null,
+          "sourceTitle": null
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": "9der4GQLwgOR9olSEnR0appge",
+      "number": "10",
+      "title": "Демонстрационная историческая дача",
+      "currentAddress": "",
+      "builtYear": "1926",
+      "builtYearNum": 1926,
+      "architect": "",
+      "historicalNumbers": "",
+      "houseKind": "auto",
+      "photoUrl": null,
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/house?id=9der4GQLwgOR9olSEnR0appge",
+      "plotId": "Ahl9uZsZwT50H7SiSFZ0appge",
+      "point": null,
+      "percent": null,
+      "markerLabel": "",
+      "markerOrder": null,
+      "relatedHouseIds": [
+        "qnij3DSkk05Zs1nyLWf0appge",
+        "ClP2x4GkxDp9AymszjO0appge",
+        "R337F3bQQKE2iYhPrW40appge"
+      ],
+      "familyLinks": [],
+      "events": [
+        {
+          "id": "GSS06Bya499QwGdFYCl0appge",
+          "year": "1963",
+          "title": "Разделение участка на 10/1, 10/2 и 10/3",
+          "type": "plot_split"
+        },
+        {
+          "id": "WosXqc8kWlFJ1ACwij50appge",
+          "year": "1926",
+          "title": "Строительство дома",
+          "type": "construction"
+        }
+      ]
+    },
+    {
+      "id": "R337F3bQQKE2iYhPrW40appge",
+      "number": "10/2",
+      "title": "Демонстрационная дача 10/2",
+      "currentAddress": "",
+      "builtYear": "1963",
+      "builtYearNum": 1963,
+      "architect": "",
+      "historicalNumbers": "",
+      "houseKind": "auto",
+      "photoUrl": null,
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/house?id=R337F3bQQKE2iYhPrW40appge",
+      "plotId": "mVzQYjxJpnyO8E1Tfvb0appge",
+      "point": null,
+      "percent": null,
+      "markerLabel": "",
+      "markerOrder": null,
+      "relatedHouseIds": [
+        "9der4GQLwgOR9olSEnR0appge"
+      ],
+      "familyLinks": [],
+      "events": [
+        {
+          "id": "aSP8o8Jc3Oi9SDjud6A0appge",
+          "year": "1970",
+          "title": "Перестройка сохранившегося дома",
+          "type": "construction"
+        }
+      ]
+    },
+    {
+      "id": "ClP2x4GkxDp9AymszjO0appge",
+      "number": "10/3",
+      "title": "Демонстрационная дача 10/3",
+      "currentAddress": "",
+      "builtYear": "1963",
+      "builtYearNum": 1963,
+      "architect": "",
+      "historicalNumbers": "",
+      "houseKind": "auto",
+      "photoUrl": null,
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/house?id=ClP2x4GkxDp9AymszjO0appge",
+      "plotId": "tBB5JYP7S9Go1y61nfk0appge",
+      "point": null,
+      "percent": null,
+      "markerLabel": "",
+      "markerOrder": null,
+      "relatedHouseIds": [
+        "9der4GQLwgOR9olSEnR0appge"
+      ],
+      "familyLinks": [],
+      "events": []
+    },
+    {
+      "id": "qnij3DSkk05Zs1nyLWf0appge",
+      "number": "10/1",
+      "title": "Демонстрационная дача 10/1",
+      "currentAddress": "",
+      "builtYear": "1964",
+      "builtYearNum": 1964,
+      "architect": "",
+      "historicalNumbers": "",
+      "houseKind": "auto",
+      "photoUrl": null,
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/house?id=qnij3DSkk05Zs1nyLWf0appge",
+      "plotId": "s4kDKJgYzPGw3OajV9I0appge",
+      "point": null,
+      "percent": null,
+      "markerLabel": "",
+      "markerOrder": null,
+      "relatedHouseIds": [
+        "9der4GQLwgOR9olSEnR0appge"
+      ],
+      "familyLinks": [],
+      "events": []
+    },
+    {
+      "id": "FuXZ2kK0a8oeVbwAmbg0appge",
+      "number": "",
+      "title": "",
+      "currentAddress": "",
+      "builtYear": "",
+      "builtYearNum": null,
+      "architect": "",
+      "historicalNumbers": "",
+      "houseKind": null,
+      "photoUrl": null,
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/house?id=FuXZ2kK0a8oeVbwAmbg0appge",
+      "plotId": "zcxnIG2rYYSM88lKLSS0appge",
+      "point": [
+        420,
+        357.64
+      ],
+      "percent": {
+        "x": 37.4,
+        "y": 45.1
+      },
+      "markerLabel": "",
+      "markerOrder": 33,
+      "relatedHouseIds": [],
+      "familyLinks": [],
+      "events": []
+    },
+    {
+      "id": "Xytt6qjskJaymYKepFb0appge",
+      "number": "13",
+      "title": "Дача Калашниковых",
+      "currentAddress": "Проспект Шмидта, 29 ",
+      "builtYear": "1927",
+      "builtYearNum": 1927,
+      "architect": "Данные уточняются",
+      "historicalNumbers": "13",
+      "houseKind": null,
+      "photoUrl": "https://nikolina.site/nikolina-houses-2/api/s3/file?key=public%2Fphotographs%2F2026%2F12%2F4c858792b1d3bc39d909751f0243aaf0.jpg&v=card",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/house?id=Xytt6qjskJaymYKepFb0appge",
+      "plotId": "qnVL9ldoTxrFm6FHF2Y0appge",
+      "point": [
+        590.7,
+        417.12
+      ],
+      "percent": {
+        "x": 52.6,
+        "y": 52.6
+      },
+      "markerLabel": "19",
+      "markerOrder": 1,
+      "relatedHouseIds": [],
+      "familyLinks": [
+        {
+          "familyId": "vNuthDK7RO3JYdv6WRS0appge",
+          "familyName": "Семья Калашниковых",
+          "familyUrl": "https://nikolina.site/nikolina-houses-2/family?id=vNuthDK7RO3JYdv6WRS0appge",
+          "type": "owned",
+          "startYear": "1927",
+          "endYear": "настоящее время",
+          "isComputed": false,
+          "direct": true,
+          "sourceId": "bSnzd16wLYByleX3FUt0appge",
+          "sourceTitle": "Архивная запись о разделе участка"
+        }
+      ],
+      "events": [
+        {
+          "id": "8gh73gXEY1JfqpEFx3v0appge",
+          "year": "1927",
+          "title": "Строительство дома",
+          "type": "construction"
+        }
+      ]
+    },
+    {
+      "id": "9zTRP6efaDLYUvDQ9TC0appge",
+      "number": "12",
+      "title": "Дача Неждановой",
+      "currentAddress": "Проспект Шмидта, 27",
+      "builtYear": "1927",
+      "builtYearNum": 1927,
+      "architect": "",
+      "historicalNumbers": "",
+      "houseKind": null,
+      "photoUrl": "https://nikolina.site/nikolina-houses-2/api/s3/file?key=public%2Fphotographs%2F2026%2F12%2Fa83e1c64e2e7723a306b32f8b34568e9.jpg&v=card",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/house?id=9zTRP6efaDLYUvDQ9TC0appge",
+      "plotId": "c5vKHVJa72xqWP4PYtN0appge",
+      "point": [
+        623.27,
+        419.5
+      ],
+      "percent": {
+        "x": 55.5,
+        "y": 52.9
+      },
+      "markerLabel": "27",
+      "markerOrder": 27,
+      "relatedHouseIds": [],
+      "familyLinks": [
+        {
+          "familyId": "KVAeliylWuVfvYyKTjI0appge",
+          "familyName": "Тестовая семья (промпт 6)",
+          "familyUrl": "https://nikolina.site/nikolina-houses-2/family?id=KVAeliylWuVfvYyKTjI0appge",
+          "type": "resided",
+          "startYear": "1930",
+          "endYear": "1950",
+          "isComputed": false,
+          "direct": true,
+          "sourceId": "c5qFd7TLIV5VWjcXffI0appge",
+          "sourceTitle": "Двухтомник \"Наша Николина Гора\""
+        },
+        {
+          "familyId": "cekuvFbA40YYyWVMMUn0appge",
+          "familyName": "Семья Панченковых",
+          "familyUrl": "https://nikolina.site/nikolina-houses-2/family?id=cekuvFbA40YYyWVMMUn0appge",
+          "type": "owned",
+          "startYear": "1927",
+          "endYear": "1929",
+          "isComputed": true,
+          "direct": false,
+          "sourceId": "c5qFd7TLIV5VWjcXffI0appge",
+          "sourceTitle": "Двухтомник \"Наша Николина Гора\""
+        },
+        {
+          "familyId": "hsq7tCCcam1aOmQ7B8q0appge",
+          "familyName": "Семья Неждановой",
+          "familyUrl": "https://nikolina.site/nikolina-houses-2/family?id=hsq7tCCcam1aOmQ7B8q0appge",
+          "type": "owned",
+          "startYear": "1929",
+          "endYear": "1950",
+          "isComputed": true,
+          "direct": false,
+          "sourceId": "c5qFd7TLIV5VWjcXffI0appge",
+          "sourceTitle": "Двухтомник \"Наша Николина Гора\""
+        },
+        {
+          "familyId": "IiYbWslo49CYNeFvm690appge",
+          "familyName": "Семья Головановых",
+          "familyUrl": "https://nikolina.site/nikolina-houses-2/family?id=IiYbWslo49CYNeFvm690appge",
+          "type": "resided",
+          "startYear": "1950",
+          "endYear": "1953",
+          "isComputed": true,
+          "direct": false,
+          "sourceId": "c5qFd7TLIV5VWjcXffI0appge",
+          "sourceTitle": "Двухтомник \"Наша Николина Гора\""
+        },
+        {
+          "familyId": "IiYbWslo49CYNeFvm690appge",
+          "familyName": "Семья Головановых",
+          "familyUrl": "https://nikolina.site/nikolina-houses-2/family?id=IiYbWslo49CYNeFvm690appge",
+          "type": "owned",
+          "startYear": "1953",
+          "endYear": "1960",
+          "isComputed": true,
+          "direct": false,
+          "sourceId": "c5qFd7TLIV5VWjcXffI0appge",
+          "sourceTitle": "Двухтомник \"Наша Николина Гора\""
+        }
+      ],
+      "events": [
+        {
+          "id": "03HoCkcjzmfjejc3PWk0appge",
+          "year": "1927",
+          "title": "Строительство дома",
+          "type": "construction"
+        },
+        {
+          "id": "RPHniWxyyTRZFntsNvq0appge",
+          "year": "1982",
+          "title": "Строительство нового дома А.Микулиным",
+          "type": "construction"
+        }
+      ]
+    }
+  ],
+  "families": [
+    {
+      "id": "ejt0LO0dRviIklJZmNG0appge",
+      "name": "Семья Молодых",
+      "altNames": "",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/family?id=ejt0LO0dRviIklJZmNG0appge",
+      "houseIds": []
+    },
+    {
+      "id": "cekuvFbA40YYyWVMMUn0appge",
+      "name": "Семья Панченковых",
+      "altNames": "",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/family?id=cekuvFbA40YYyWVMMUn0appge",
+      "houseIds": [
+        "9zTRP6efaDLYUvDQ9TC0appge"
+      ]
+    },
+    {
+      "id": "jmbAI4jAJWk1yPubPTn0appge",
+      "name": "Семья Сидоровых",
+      "altNames": "",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/family?id=jmbAI4jAJWk1yPubPTn0appge",
+      "houseIds": []
+    },
+    {
+      "id": "hsq7tCCcam1aOmQ7B8q0appge",
+      "name": "Семья Неждановой",
+      "altNames": "",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/family?id=hsq7tCCcam1aOmQ7B8q0appge",
+      "houseIds": [
+        "9zTRP6efaDLYUvDQ9TC0appge"
+      ]
+    },
+    {
+      "id": "IiYbWslo49CYNeFvm690appge",
+      "name": "Семья Головановых",
+      "altNames": "",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/family?id=IiYbWslo49CYNeFvm690appge",
+      "houseIds": [
+        "9zTRP6efaDLYUvDQ9TC0appge"
+      ]
+    },
+    {
+      "id": "bEMw8IFRa5NJti8VQSg0appge",
+      "name": "Семья Степановых",
+      "altNames": "",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/family?id=bEMw8IFRa5NJti8VQSg0appge",
+      "houseIds": []
+    },
+    {
+      "id": "2XkwWTwQbA96CYBHI2d0appge",
+      "name": "Капицы",
+      "altNames": "",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/family?id=2XkwWTwQbA96CYBHI2d0appge",
+      "houseIds": []
+    },
+    {
+      "id": "ka93cLfoFYNC7qEXOZS0appge",
+      "name": "Семья Бубновых",
+      "altNames": "",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/family?id=ka93cLfoFYNC7qEXOZS0appge",
+      "houseIds": []
+    },
+    {
+      "id": "aiDoe7h9RfIsu2CoWrw0appge",
+      "name": "Семья Ивановых",
+      "altNames": "",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/family?id=aiDoe7h9RfIsu2CoWrw0appge",
+      "houseIds": []
+    },
+    {
+      "id": "2hy7CfbgZU8ZBYL9Dxf0appge",
+      "name": "Семья Петровых",
+      "altNames": "",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/family?id=2hy7CfbgZU8ZBYL9Dxf0appge",
+      "houseIds": [
+        "4smAQrhTlnsCOO74dfW0appge",
+        "f8JEEJXhKhHNjWLcheY0appge"
+      ]
+    },
+    {
+      "id": "KVAeliylWuVfvYyKTjI0appge",
+      "name": "Тестовая семья (промпт 6)",
+      "altNames": "",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/family?id=KVAeliylWuVfvYyKTjI0appge",
+      "houseIds": [
+        "9zTRP6efaDLYUvDQ9TC0appge"
+      ]
+    },
+    {
+      "id": "YscjkRYT30lOLg0288U0appge",
+      "name": "Семья Яницких",
+      "altNames": "",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/family?id=YscjkRYT30lOLg0288U0appge",
+      "houseIds": []
+    },
+    {
+      "id": "lwX45AkUyc4wGcKbUPv0appge",
+      "name": "Семья Рудиков",
+      "altNames": "",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/family?id=lwX45AkUyc4wGcKbUPv0appge",
+      "houseIds": []
+    },
+    {
+      "id": "AefXeu7RJgTFF4iyzPf0appge",
+      "name": "Семья Вообьевых",
+      "altNames": "",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/family?id=AefXeu7RJgTFF4iyzPf0appge",
+      "houseIds": []
+    },
+    {
+      "id": "Z8GSDO7cayRbWjiwtdy0appge",
+      "name": "Семья Чаяновых",
+      "altNames": "",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/family?id=Z8GSDO7cayRbWjiwtdy0appge",
+      "houseIds": []
+    },
+    {
+      "id": "5rwz7CmhznMkfmR7MBJ0appge",
+      "name": "Семья Шмидтов",
+      "altNames": "",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/family?id=5rwz7CmhznMkfmR7MBJ0appge",
+      "houseIds": []
+    },
+    {
+      "id": "vNuthDK7RO3JYdv6WRS0appge",
+      "name": "Семья Калашниковых",
+      "altNames": "",
+      "pageUrl": "https://nikolina.site/nikolina-houses-2/family?id=vNuthDK7RO3JYdv6WRS0appge",
+      "houseIds": [
+        "Xytt6qjskJaymYKepFb0appge"
+      ]
+    }
+  ],
+  "plotLinks": [
+    {
+      "id": "8IKz1WO64Pu57lvG1nz0appge",
+      "type": "split",
+      "year": "1994",
+      "description": "",
+      "sourcePlotId": "qnVL9ldoTxrFm6FHF2Y0appge",
+      "targetPlotId": null,
+      "ownerId": "r0gI3vWDKSV3rAxtf2A0appge",
+      "newOwnerPersonId": "4iygTVSlghzikzuJApe0appge",
+      "newOwnerName": "Вадим Евгеньевич Степанов"
+    },
+    {
+      "id": "LjKVngWKrbWthuM4yHA0appge",
+      "type": "split",
+      "year": "1930-е",
+      "description": "Первоначальный участок разделён на два самостоятельных участка.",
+      "sourcePlotId": "M6ePZw3YB8W15Re5xDT0appge",
+      "targetPlotId": "dOWmnMGrvehG9Z5LLn70appge",
+      "ownerId": null,
+      "newOwnerPersonId": null,
+      "newOwnerName": ""
+    },
+    {
+      "id": "45kKtfF3AzwHhlb1Z130appge",
+      "type": "split",
+      "year": "1963",
+      "description": "Демонстрационные данные (проверка интерфейса). Не исторический факт. В 1963 году первоначальный участок № 10 был разделён; образовался самостоятельный участок № 10/1.",
+      "sourcePlotId": "Ahl9uZsZwT50H7SiSFZ0appge",
+      "targetPlotId": "s4kDKJgYzPGw3OajV9I0appge",
+      "ownerId": null,
+      "newOwnerPersonId": null,
+      "newOwnerName": ""
+    },
+    {
+      "id": "gtEG89lZEDQZPHDQaIz0appge",
+      "type": "split",
+      "year": "1963",
+      "description": "Демонстрационные данные (проверка интерфейса). Не исторический факт. В 1963 году первоначальный участок № 10 был разделён; образовался самостоятельный участок № 10/3.",
+      "sourcePlotId": "Ahl9uZsZwT50H7SiSFZ0appge",
+      "targetPlotId": "tBB5JYP7S9Go1y61nfk0appge",
+      "ownerId": null,
+      "newOwnerPersonId": null,
+      "newOwnerName": ""
+    },
+    {
+      "id": "cPj3X4C6nqXu3bz5xjs0appge",
+      "type": "split",
+      "year": "1963",
+      "description": "Демонстрационные данные (проверка интерфейса). Не исторический факт. В 1963 году первоначальный участок № 10 был разделён; образовался самостоятельный участок № 10/2.",
+      "sourcePlotId": "Ahl9uZsZwT50H7SiSFZ0appge",
+      "targetPlotId": "mVzQYjxJpnyO8E1Tfvb0appge",
+      "ownerId": null,
+      "newOwnerPersonId": null,
+      "newOwnerName": ""
+    }
+  ],
+  "counts": {
+    "plots": 28,
+    "plotsWithGeometry": 24,
+    "houses": 14,
+    "housesOnMap": 10,
+    "markers": 10,
+    "families": 17,
+    "plotLinks": 5,
+    "events": 6,
+    "placements": 1,
+    "placementsLinked": 1,
+    "placementsFree": 0
+  }
+}

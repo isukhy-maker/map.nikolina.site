@@ -47,6 +47,19 @@ export function planViewBounds(plan) {
 }
 
 /**
+ * Допуск сравнения размеров (как `sizesMatch` в `shared/mapLayersConfig.ts`):
+ * доли пикселя и округление до целого (1452.00726 ↔ 1452) — совпадение,
+ * реально разные размеры — нет.
+ */
+export function sizesMatch(a, b) {
+  const x = Number(a)
+  const y = Number(b)
+  if (!Number.isFinite(x) || !Number.isFinite(y)) return false
+  if (!(x > 0) || !(y > 0)) return false
+  return Math.abs(x - y) <= Math.max(0.5, 0.001 * Math.max(Math.abs(x), Math.abs(y)))
+}
+
+/**
  * Проверка согласованности слоя. Возвращает список проблем: если он не пуст,
  * подложку ставить нельзя.
  */
@@ -65,10 +78,10 @@ export function checkPlan(plan) {
     if (!(Number(box.width) > 0) || !(Number(box.height) > 0)) {
       problems.push('у границ подложки нулевой размер')
     }
-    if (plan.width != null && Number(plan.width) !== Number(box.width)) {
+    if (plan.width != null && !sizesMatch(plan.width, box.width)) {
       problems.push('ширина ' + plan.width + ' не совпадает с границами ' + box.width)
     }
-    if (plan.height != null && Number(plan.height) !== Number(box.height)) {
+    if (plan.height != null && !sizesMatch(plan.height, box.height)) {
       problems.push('высота ' + plan.height + ' не совпадает с границами ' + box.height)
     }
   }
@@ -177,8 +190,20 @@ function catalogFromContract(contract) {
 export async function loadPlansCatalog(contract) {
   // Динамическая конфигурация слоёв из контракта важнее статического файла:
   // добавленный в админке слой и заменённая подложка видны сразу, без публикации модуля.
-  if (contract && Array.isArray(contract.layers) && contract.layers.length > 0) {
-    return catalogFromContract(contract)
+  if (contract && Array.isArray(contract.layers)) {
+    if (contract.layers.length > 0) return catalogFromContract(contract)
+    // Явно пустой каталог (`layers: []`): статический `data/plans.js` НЕ подставляем,
+    // иначе вернулись бы снятые с публикации слои. Показываем пустое состояние.
+    return {
+      format: 'nikolina-map-plans',
+      version: 2,
+      spaces: {},
+      defaultPlanId: '',
+      plans: [],
+      fallback: false,
+      source: 'contract',
+      empty: true,
+    }
   }
   try {
     // Каталог — обычный конфигурационный файл с данными (ES-модуль, чтобы он

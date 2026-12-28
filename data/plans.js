@@ -90,7 +90,7 @@ export const plansCatalog = {
       "bounds": {
         "x": 0,
         "y": 0,
-        "width": 1452,
+        "width": 1452.00726,
         "height": 559
       },
       "view": null,

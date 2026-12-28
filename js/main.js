@@ -844,12 +844,30 @@ function setupParentMessages() {
 }
 
 function applyContract(nextContract) {
+  return applyContractAsync(nextContract)
+}
+
+/**
+ * Применить новый контракт (postMessage `refresh`/`data`):
+ *   - перечитать каталог слоёв (новый слой, снятие с публикации, новая версия);
+ *   - пересоздать слой геометрии (участки/дома могли измениться);
+ *   - сохранить выбранный слой, камеру, выбранную дачу/точку и открытые панели;
+ *   - если слой снят с публикации — переключиться на разрешённый с понятным сообщением;
+ *   - явно пустой каталог (`layers: []`) — пустое состояние без подмены статическим каталогом.
+ */
+async function applyContractAsync(nextContract) {
   try {
     contract = validateContract(nextContract)
   } catch (error) {
     if (window.console) console.warn('Новый контракт не принят:', error)
     return
   }
+
+  const previousPlanId = state.planId
+  const previousHouseId = state.selectedHouseId
+  const previousPlacementId = state.selectedPlacementId
+  const previousPlotId = state.selectedPlotId
+  const previousView = mapApi && mapApi.map ? { center: mapApi.map.getCenter(), zoom: mapApi.map.getZoom() } : null
 
   if (state.selectedPlacementId && !(contract.placements || []).some((item) => item.id === state.selectedPlacementId)) {
     state.selectedPlacementId = null
@@ -860,7 +878,82 @@ function applyContract(nextContract) {
     editorApi.clear()
   }
 
-  applyPlan(state.planId, { keepView: true })
+  // геометрия участков/домов могла измениться — пересоздаём слой
+  if (layersApi && typeof layersApi.destroy === 'function') layersApi.destroy()
+  layersApi = createLayers(mapApi.map, contract, {
+    onPlotClick: selectPlot,
+    onHouseClick: (house) => selectHouse(house.id),
+  })
+
+  catalog = await loadPlansCatalog(contract)
+  const plans = (catalog && catalog.plans) || []
+
+  if (!plans.length) {
+    // Явно пустой каталог: очищаем подложку и точки, показываем понятное состояние.
+    state.planId = ''
+    state.selectedPlacementId = null
+    state.selectedHouseId = null
+    state.selectedPlotId = null
+    if (mapApi) setBasemap(mapApi, null)
+    if (placementsApi) {
+      placementsApi.render([], null, { editor: state.editor })
+      placementsApi.setVisible(false)
+    }
+    if (layersApi) layersApi.setBaseVisible(false)
+    elements.status.hidden = false
+    elements.status.className = 'ng-status'
+    elements.status.textContent = 'Нет опубликованных слоёв карты.'
+    renderPanels()
+    render()
+    renderEditorLists()
+    return
+  }
+
+  let nextPlanId = previousPlanId
+  let notice = ''
+  const previousPlan = plans.find((plan) => plan.id === previousPlanId) || null
+  if (!previousPlan) {
+    nextPlanId = (catalog && catalog.defaultPlanId) || plans[0].id
+    const fallback = plans.find((plan) => plan.id === nextPlanId) || plans[0]
+    if (previousPlanId) {
+      notice = 'Слой «' + previousPlanId + '» больше не опубликован — открыт слой «' + (fallback.title || fallback.id) + '».'
+    }
+  } else if (!state.editor && previousPlan.status !== 'active') {
+    nextPlanId = (catalog && catalog.defaultPlanId) || plans[0].id
+    const fallback = plans.find((plan) => plan.id === nextPlanId) || plans[0]
+    notice = 'Слой «' + (previousPlan.title || previousPlan.id) + '» недоступен посетителям — открыт слой «' + (fallback.title || fallback.id) + '».'
+  }
+
+  const keepView = !!previousView && nextPlanId === previousPlanId
+  await applyPlan(nextPlanId, { keepView })
+  if (keepView && mapApi && mapApi.map) {
+    mapApi.map.setView(previousView.center, previousView.zoom, { animate: false })
+  }
+
+  if (notice) {
+    elements.status.hidden = false
+    elements.status.className = 'ng-status'
+    elements.status.textContent = notice
+  } else if (elements.status && elements.status.className === 'ng-status' && elements.status.textContent.indexOf('больше не опубликован') >= 0) {
+    elements.status.hidden = true
+  }
+
+  // восстановить выбор конкретной точки/дачи/участка
+  if (previousPlacementId) {
+    const placement = (contract.placements || []).find((item) => item.id === previousPlacementId)
+    if (placement && placement.layerId === state.planId) {
+      selectPlacement(placement, false)
+      return
+    }
+  }
+  if (previousHouseId) {
+    selectHouse(previousHouseId, false)
+    return
+  }
+  if (previousPlotId) {
+    const plot = (contract.plots || []).find((item) => item.id === previousPlotId)
+    if (plot) selectPlot(plot)
+  }
 }
 
 async function boot() {
@@ -926,7 +1019,11 @@ async function boot() {
       }
     }
 
-    elements.status.hidden = true
+    elements.status.hidden = !(catalog && catalog.empty)
+    if (catalog && catalog.empty) {
+      elements.status.className = 'ng-status'
+      elements.status.textContent = 'Нет опубликованных слоёв карты.'
+    }
     render()
 
     if (pointId) {
