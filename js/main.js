@@ -8,6 +8,9 @@
  * Запись выполняет родительская страница Chatium: модуль отправляет сообщения
  * `placement-save` / `placement-delete` / `import-points`, а получает
  * `placement-saved` и `refresh` (новый контракт).
+ *
+ * Этап 5В.2.2: защита несохранённых изменений, безопасное удаление с ревизией
+ * и контекстом слоя, обработка конфликтов без автоматической повторной записи.
  */
 
 import { resolveData, postToParent, isEmbedded, originAllowed, validateContract } from './data.js'
@@ -15,8 +18,8 @@ import { MESSAGE_NAMESPACE } from './config.js'
 import { createMap, setBasemap, fitPlan } from './map.js'
 import { createLayers } from './layers.js'
 import { createPlacements, placementLabel, placementTitle } from './placements.js'
-import { createEditor } from './editor.js?v=20261228b'
-import { checkPlan, findPlan, loadPlansCatalog } from './plans.js?v=20261228b'
+import { createEditor } from './editor.js?v=20261228c'
+import { checkPlan, findPlan, loadPlansCatalog } from './plans.js?v=20261228c'
 import { renderHouseCard, renderPlotCard, renderPointCard, renderUnplacedCard } from './card.js'
 import {
   renderBasemaps,
@@ -26,8 +29,9 @@ import {
   renderPeriods,
   renderSearchResults,
   updateLayersHint,
-} from './panels.js?v=20261228b'
+} from './panels.js?v=20261228c'
 import { clampToLayer, toPointIn } from './contract.js'
+import { findMatchingPlacement } from './placementState.js?v=20261228c'
 
 /** Координатное пространство прежней карты (участки и маркеры живут в нём). */
 const BASE_SPACE_ID = 'simple-1123x793'
@@ -64,7 +68,11 @@ let placementsApi = null
 let editorApi = null
 let catalog = null
 
+/** requestId → { type, at, payload, options } */
 const pendingRequests = new Map()
+let activeRequestId = null
+let pendingAfterSave = null
+let lastSentDraft = null
 
 const elements = {
   status: document.getElementById('status'),
@@ -93,6 +101,8 @@ const editorElements = {
   addBtn: document.getElementById('editor-add'),
   refreshBtn: document.getElementById('editor-refresh'),
   status: document.getElementById('editor-status'),
+  notice: document.getElementById('editor-notice'),
+  modal: document.getElementById('editor-modal'),
   freeCount: document.getElementById('editor-free-count'),
   freeList: document.getElementById('editor-free'),
   unplacedCount: document.getElementById('editor-unplaced-count'),
@@ -220,6 +230,14 @@ function render() {
   renderCard()
 }
 
+function closePointCard() {
+  withUnsavedGuard(() => {
+    state.selectedPlacementId = null
+    if (editorApi) editorApi.clear()
+    render()
+  })
+}
+
 function renderCard() {
   if (!contract) return
 
@@ -231,12 +249,15 @@ function renderCard() {
         layerTitle: (plan && plan.title) || 'Точка на схеме',
         editor: state.editor,
         onClose() {
-          state.selectedPlacementId = null
-          if (editorApi) editorApi.clear()
-          render()
+          closePointCard()
         },
         onEdit(nextPlacement) {
-          if (editorApi) editorApi.select(nextPlacement)
+          if (!editorApi) return
+          if (editorApi.isEditingPlacement(nextPlacement.id)) {
+            editorApi.select(nextPlacement)
+            return
+          }
+          withUnsavedGuard(() => editorApi.select(nextPlacement))
         },
       })
       elements.card.hidden = false
@@ -304,7 +325,15 @@ const cardContext = {
 /* Выбор объектов                                                      */
 /* ------------------------------------------------------------------ */
 
-function selectPlacement(placement, focus) {
+function withUnsavedGuard(proceed) {
+  if (editorApi && state.editor && editorApi.hasUnsavedChanges()) {
+    editorApi.confirmUnsaved(proceed)
+    return
+  }
+  proceed()
+}
+
+function doSelectPlacement(placement, focus) {
   if (!placement) return
   state.selectedPlacementId = placement.id
   state.selectedHouseId = null
@@ -317,14 +346,27 @@ function selectPlacement(placement, focus) {
   postToParent({ type: 'point-selected', pointId: placement.id, layerId: placement.layerId })
 }
 
-function selectHouse(houseId, focus) {
+function selectPlacement(placement, focus) {
+  if (!placement) return
+  if (editorApi && state.editor && editorApi.isEditingPlacement(placement.id)) {
+    doSelectPlacement(placement, focus)
+    return
+  }
+  withUnsavedGuard(() => doSelectPlacement(placement, focus))
+}
+
+function selectPlacementInternal(placement, focus) {
+  doSelectPlacement(placement, focus)
+}
+
+function doSelectHouse(houseId, focus) {
   const house = contract.houses.find((item) => item.id === houseId)
   if (!house) return
 
   if (state.planId === MODERN_LAYER_ID) {
     const placement = findPlacementForTarget('house', houseId)
     if (placement) {
-      selectPlacement(placement, focus)
+      doSelectPlacement(placement, focus)
       return
     }
   }
@@ -339,13 +381,28 @@ function selectHouse(houseId, focus) {
   postToParent({ type: 'house-selected', houseId })
 }
 
-function selectPlot(plot) {
+function selectHouse(houseId, focus) {
+  if (state.planId === MODERN_LAYER_ID) {
+    const placement = findPlacementForTarget('house', houseId)
+    if (placement && editorApi && state.editor && editorApi.isEditingPlacement(placement.id)) {
+      doSelectHouse(houseId, focus)
+      return
+    }
+  }
+  withUnsavedGuard(() => doSelectHouse(houseId, focus))
+}
+
+function selectHouseInternal(houseId, focus) {
+  doSelectHouse(houseId, focus)
+}
+
+function doSelectPlot(plot) {
   if (!plot) return
 
   if (state.planId === MODERN_LAYER_ID) {
     const placement = findPlacementForTarget('plot', plot.id)
     if (placement) {
-      selectPlacement(placement)
+      doSelectPlacement(placement)
       return
     }
   }
@@ -356,10 +413,29 @@ function selectPlot(plot) {
   render()
 }
 
+function selectPlot(plot) {
+  if (plot && state.planId === MODERN_LAYER_ID) {
+    const placement = findPlacementForTarget('plot', plot.id)
+    if (placement && editorApi && state.editor && editorApi.isEditingPlacement(placement.id)) {
+      doSelectPlot(plot)
+      return
+    }
+  }
+  withUnsavedGuard(() => doSelectPlot(plot))
+}
+
+function selectPlotInternal(plot) {
+  doSelectPlot(plot)
+}
+
 /** Переключиться на прежнюю карту и показать объект. */
 async function showOnBase(house) {
-  await applyPlan('base')
-  if (house) selectHouse(house.id)
+  withUnsavedGuard(() => {
+    applyPlan('base').then(() => {
+      if (house) selectHouseInternal(house.id)
+      renderPanels()
+    })
+  })
 }
 
 /* ------------------------------------------------------------------ */
@@ -377,6 +453,12 @@ function geoChecks() {
       render()
     },
   }))
+}
+
+function requestPlan(planId) {
+  withUnsavedGuard(() => {
+    applyPlan(planId).then(() => renderPanels())
+  })
 }
 
 async function applyPlan(planId, options) {
@@ -403,6 +485,18 @@ async function applyPlan(planId, options) {
   }
 
   state.planId = plan.id
+
+  // точка относилась к прежнему слою — форму закрываем (после guard)
+  if (
+    editorApi &&
+    editorApi.current &&
+    editorApi.current.layerId &&
+    editorApi.current.layerId !== plan.id &&
+    !editorApi.hasUnsavedChanges()
+  ) {
+    editorApi.clear()
+  }
+
   setBasemap(mapApi, plan)
   if (!settings.keepView) fitPlan(mapApi, plan)
 
@@ -462,7 +556,7 @@ function renderPanels() {
     (catalog && catalog.plans) || [],
     state.planId,
     (planId) => {
-      applyPlan(planId).then(() => renderPanels())
+      requestPlan(planId)
     },
     { editor: state.editor },
   )
@@ -512,45 +606,135 @@ function payloadFromPlacement(placement) {
   }
 }
 
-function request(type, payload) {
-  const requestId = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
-  pendingRequests.set(requestId, { type, at: Date.now() })
-  postToParent(Object.assign({ type, requestId }, payload))
-  window.setTimeout(() => {
-    if (!pendingRequests.has(requestId)) return
-    pendingRequests.delete(requestId)
+function handleRequestTimeout(requestId, pending) {
+  pendingAfterSave = null
+  const type = pending && pending.type
+  if (type === 'placement-save') {
+    const savePayload = pending.payload && pending.payload.payload ? pending.payload.payload : {}
+    const isNew = !savePayload.id
     if (editorApi) {
       editorApi.setBusy(false)
-      editorApi.setStatus('Родительская страница не ответила. Проверьте, что вы вошли как редактор.', 'error')
+      editorApi.handleResultUnknown(isNew)
     }
-  }, SAVE_TIMEOUT_MS)
+    // не повторяем автоматически: просим родителя перечитать контракт
+    postToParent({ type: 'refresh-request' })
+    return
+  }
+  if (type === 'placement-delete') {
+    if (editorApi) {
+      editorApi.setBusy(false)
+      editorApi.setStatus(
+        'Не удалось получить подтверждение удаления. Обновите данные карты и проверьте, удалена ли точка.',
+        'error',
+      )
+    }
+    postToParent({ type: 'refresh-request' })
+    return
+  }
+  if (type === 'import-points') {
+    if (editorApi) {
+      editorApi.setBusy(false)
+      editorApi.setStatus('Не удалось получить подтверждение импорта. Обновите данные карты.', 'error')
+    }
+    postToParent({ type: 'refresh-request' })
+    return
+  }
+  if (editorApi) {
+    editorApi.setBusy(false)
+    editorApi.setStatus('Родительская страница не ответила. Проверьте, что вы вошли как редактор.', 'error')
+  }
+}
+
+function request(type, payload, options) {
+  if (activeRequestId) {
+    if (editorApi) editorApi.setStatus('Дождитесь завершения предыдущей операции.', 'info')
+    return null
+  }
+  const requestId = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
+  pendingRequests.set(requestId, { type, at: Date.now(), payload: payload || {}, options: options || {} })
+  activeRequestId = requestId
+  postToParent(Object.assign({ type, requestId }, payload))
+  if (typeof window !== 'undefined' && window.setTimeout) {
+    window.setTimeout(() => {
+      const pending = pendingRequests.get(requestId)
+      if (!pending) return
+      pendingRequests.delete(requestId)
+      if (activeRequestId === requestId) activeRequestId = null
+      handleRequestTimeout(requestId, pending)
+    }, SAVE_TIMEOUT_MS)
+  }
   return requestId
 }
 
-function savePlacement(payload) {
-  if (!state.editor) return
+function savePlacement(payload, options) {
+  if (!state.editor) return false
+  if (activeRequestId) {
+    if (editorApi) editorApi.setStatus('Дождитесь завершения предыдущей операции.', 'info')
+    return false
+  }
+  const opts = options || {}
+  pendingAfterSave = typeof opts.afterSave === 'function' ? opts.afterSave : null
+  lastSentDraft = editorApi && editorApi.getDraftSnapshot ? editorApi.getDraftSnapshot() : null
   if (editorApi) {
     editorApi.setBusy(true)
     editorApi.setStatus('Сохраняем точку…', 'info')
   }
-  request('placement-save', { payload })
+  const requestId = request('placement-save', { payload }, { sentDraft: lastSentDraft })
+  if (!requestId) {
+    pendingAfterSave = null
+    if (editorApi) editorApi.setBusy(false)
+    return false
+  }
+  return true
 }
 
-function deletePlacement(id) {
-  if (!state.editor) return
+function deletePlacement(target) {
+  if (!state.editor) return false
+  if (activeRequestId) {
+    if (editorApi) editorApi.setStatus('Дождитесь завершения предыдущей операции.', 'info')
+    return false
+  }
+  const id = typeof target === 'string' ? target : target && target.id
+  if (!id) return false
+  const placement = (contract.placements || []).find((item) => item.id === id)
+  const plan = currentPlan()
+  const layerPlan =
+    (catalog && catalog.plans ? catalog.plans.find((item) => item.id === (placement ? placement.layerId : state.planId)) : null) ||
+    plan
+  const payload = {
+    id,
+    revision:
+      target && target.revision != null
+        ? Number(target.revision)
+        : placement
+          ? Number(placement.revision) || 0
+          : 0,
+    layerId: placement ? placement.layerId : (layerPlan && layerPlan.id) || state.planId || '',
+    activeVersionId: (layerPlan && layerPlan.activeVersionId) || '',
+    coordinateSpaceId:
+      (placement && placement.coordinateSpaceId) ||
+      (layerPlan && (layerPlan.spaceId || (layerPlan.coordinateSpace && layerPlan.coordinateSpace.id))) ||
+      '',
+    layerRevision: layerPlan && layerPlan.configRevision != null ? Number(layerPlan.configRevision) : null,
+  }
   if (editorApi) {
     editorApi.setBusy(true)
     editorApi.setStatus('Удаляем точку…', 'info')
   }
-  // 5В.2.1Б: передаём ревизию — сервер отклонит удаление устаревшей версии точки.
-  const placement = (contract.placements || []).find((item) => item.id === id)
-  const payload = { id }
-  if (placement) payload.revision = Number(placement.revision) || 0
-  request('placement-delete', payload)
+  const requestId = request('placement-delete', payload)
+  if (!requestId) {
+    if (editorApi) editorApi.setBusy(false)
+    return false
+  }
+  return true
 }
 
 function importPoints() {
   if (!state.editor) return
+  if (activeRequestId) {
+    if (editorApi) editorApi.setStatus('Дождитесь завершения предыдущей операции.', 'info')
+    return
+  }
   if (editorApi) {
     editorApi.setBusy(true)
     editorApi.setStatus('Импортируем исходные точки схемы…', 'info')
@@ -607,8 +791,15 @@ function renderEditorLists() {
   editorApi.renderLists(computeUnplaced(), free)
 }
 
-function setEditor(enabled, canPublish) {
-  state.editor = !!enabled
+function setEditor(enabled, canPublish, options) {
+  const opts = options || {}
+  const next = !!enabled
+  if (!next && state.editor && editorApi && editorApi.hasUnsavedChanges() && !opts.skipGuard) {
+    editorApi.confirmUnsaved(() => setEditor(false, canPublish, { skipGuard: true }))
+    return
+  }
+
+  state.editor = next
   state.canPublish = !!canPublish
   document.documentElement.classList.toggle('is-editor', state.editor)
 
@@ -631,6 +822,23 @@ function setEditor(enabled, canPublish) {
   render()
 }
 
+function doPickPlacement(id) {
+  const placement = (contract.placements || []).find((item) => item.id === id)
+  if (!placement) return
+  if (placement.layerId !== state.planId) {
+    applyPlan(placement.layerId).then(() => selectPlacementInternal(placement))
+    return
+  }
+  selectPlacementInternal(placement)
+}
+
+function doPickUnplaced(key) {
+  const parts = String(key || '').split(':')
+  if (parts.length !== 2) return
+  if (parts[0] === 'house') selectHouseInternal(parts[1])
+  if (parts[0] === 'plot') selectPlotInternal(contract.plots.find((plot) => plot.id === parts[1]))
+}
+
 function setupEditor() {
   editorApi = createEditor(editorElements, {
     onImport() {
@@ -645,29 +853,30 @@ function setupEditor() {
     onMoveStart(placement) {
       state.pending = { mode: 'move', placement }
     },
+    onRepositionNew() {
+      state.pending = { mode: 'reposition-new' }
+    },
     onCancel() {
       state.pending = null
     },
-    onSave(payload) {
-      savePlacement(payload)
+    onSave(payload, options) {
+      savePlacement(payload, options)
     },
-    onDelete(id) {
-      deletePlacement(id)
+    onDelete(target) {
+      deletePlacement(target)
+    },
+    onDirtyChange(dirty) {
+      postToParent({ type: 'editor-dirty', dirty: !!dirty })
     },
     onPickPlacement(id) {
-      const placement = (contract.placements || []).find((item) => item.id === id)
-      if (!placement) return
-      if (placement.layerId !== state.planId) {
-        applyPlan(placement.layerId).then(() => selectPlacement(placement))
+      if (editorApi && editorApi.isEditingPlacement(id)) {
+        doPickPlacement(id)
         return
       }
-      selectPlacement(placement)
+      withUnsavedGuard(() => doPickPlacement(id))
     },
     onPickUnplaced(key) {
-      const parts = String(key || '').split(':')
-      if (parts.length !== 2) return
-      if (parts[0] === 'house') selectHouse(parts[1])
-      if (parts[0] === 'plot') selectPlot(contract.plots.find((plot) => plot.id === parts[1]))
+      withUnsavedGuard(() => doPickUnplaced(key))
     },
   })
 }
@@ -807,22 +1016,169 @@ function setupMapClick() {
     if (state.pending && state.pending.mode === 'move' && state.pending.placement) {
       const placement = state.pending.placement
       state.pending = null
-      const payload = payloadFromPlacement(placement)
-      payload.x = point[0]
-      payload.y = point[1]
-      savePlacement(payload)
+      const payload =
+        editorApi && editorApi.payloadForMove
+          ? editorApi.payloadForMove(placement, point)
+          : Object.assign(payloadFromPlacement(placement), { x: point[0], y: point[1] })
+      if (payload) {
+        const sent = savePlacement(payload)
+        if (!sent) postToParent({ type: 'refresh-request' })
+      }
       return
     }
 
     if (state.pending && state.pending.mode === 'add') {
       state.pending = null
       if (editorApi) editorApi.startAdd(point)
+      return
+    }
+
+    if (state.pending && state.pending.mode === 'reposition-new') {
+      state.pending = null
+      if (editorApi) editorApi.setPendingPoint(point)
     }
   })
 }
 
+function handlePlacementSaved(data, pending) {
+  const type = pending.type
+  const requestPayload = pending.payload || {}
+  const sentDraft = pending.options && pending.options.sentDraft ? pending.options.sentDraft : null
+
+  if (data.ok) {
+    if (type === 'placement-save') {
+      const sent = requestPayload.payload || {}
+      const savedId = data.placementId ? String(data.placementId) : String(sent.id || '')
+      const fresh =
+        data.placement || (contract.placements || []).find((item) => item.id === savedId) || null
+      const responseRevision = data.revision != null ? Number(data.revision) : null
+      const useFresh = fresh && (responseRevision === null || Number(fresh.revision) >= responseRevision)
+      const saved = useFresh
+        ? fresh
+        : {
+            id: savedId,
+            layerId: sent.layerId,
+            coordinateSpaceId: sent.coordinateSpaceId,
+            revision: responseRevision !== null ? responseRevision : Number(sent.revision) + 1,
+            point:
+              data.displayPoint && Array.isArray(data.displayPoint)
+                ? data.displayPoint
+                : [data.x != null ? Number(data.x) : sent.x, data.y != null ? Number(data.y) : sent.y],
+            sourcePointId: sent.sourcePointId || '',
+            originalLabel: sent.originalLabel || '',
+            label: sent.label || '',
+            title: sent.title || '',
+            description: sent.description || '',
+            targetType: sent.targetType || '',
+            targetId: sent.targetId || '',
+            publicationStatus: sent.publicationStatus || 'draft',
+          }
+      if (editorApi) {
+        editorApi.setBusy(false)
+        editorApi.markSaved(saved, sentDraft)
+        editorApi.setStatus(data.message || 'Точка сохранена.', 'ok')
+      }
+      if (saved && saved.layerId === state.planId) {
+        selectPlacementInternal(saved, false)
+      }
+      const proceed = pendingAfterSave
+      pendingAfterSave = null
+      if (typeof proceed === 'function') proceed()
+      return
+    }
+
+    if (type === 'placement-delete') {
+      if (editorApi) {
+        editorApi.setBusy(false)
+        editorApi.clear()
+        editorApi.setStatus(data.message || 'Точка удалена.', 'ok')
+      }
+      state.selectedPlacementId = null
+      render()
+      pendingAfterSave = null
+      return
+    }
+
+    if (type === 'import-points') {
+      if (editorApi) {
+        editorApi.setBusy(false)
+        editorApi.setStatus(data.message || 'Импорт завершён.', 'ok')
+      }
+      pendingAfterSave = null
+      return
+    }
+  }
+
+  // ok === false
+  pendingAfterSave = null
+  if (editorApi) editorApi.setBusy(false)
+  const code = data.code || ''
+  const message = data.message || data.error || 'Не удалось выполнить операцию.'
+  const details = data.details || ''
+
+  if (type === 'placement-save') {
+    const sent = requestPayload.payload || {}
+    if (code === 'placement_conflict' || data.conflict) {
+      const fresh =
+        data.placement ||
+        (sent.id ? (contract.placements || []).find((item) => item.id === sent.id) || null : null)
+      if (editorApi) {
+        if (fresh) editorApi.beginConflictResolution(fresh)
+        else editorApi.handleDeleted()
+      }
+      return
+    }
+    if (code === 'placement_not_found') {
+      if (editorApi) editorApi.handleDeleted()
+      return
+    }
+    if (code === 'version_changed' || code === 'space_changed' || code === 'config_changed' || code === 'context_required') {
+      if (editorApi) editorApi.handleContextStale(code)
+      return
+    }
+    if (code === 'result_unknown') {
+      if (editorApi) editorApi.handleResultUnknown(!sent.id)
+      return
+    }
+    if (code === 'revision_required') {
+      if (editorApi) {
+        editorApi.setStatus(message || 'Не удалось сохранить точку. Обновите данные карты.', 'error', details)
+      }
+      postToParent({ type: 'refresh-request' })
+      return
+    }
+    if (editorApi) editorApi.setStatus(message, 'error', details)
+    return
+  }
+
+  if (type === 'placement-delete') {
+    if (code === 'placement_not_found') {
+      if (editorApi) {
+        editorApi.clear()
+        editorApi.setStatus(data.message || 'Точка уже удалена.', 'ok')
+      }
+      state.selectedPlacementId = null
+      render()
+      return
+    }
+    if (code === 'placement_conflict' || data.conflict) {
+      if (editorApi) editorApi.setStatus(message, 'error', details)
+      return
+    }
+    if (code === 'version_changed' || code === 'space_changed' || code === 'config_changed' || code === 'context_required') {
+      if (editorApi) editorApi.setStatus(message, 'error', details)
+      return
+    }
+    if (editorApi) editorApi.setStatus(message, 'error', details)
+    return
+  }
+
+  if (editorApi) editorApi.setStatus(message, 'error', details)
+}
+
 function setupParentMessages() {
   window.addEventListener('message', (event) => {
+    if (window.parent && window.parent !== window && event.source && event.source !== window.parent) return
     if (!originAllowed(event.origin)) return
     const data = event.data
     if (!data || data.namespace !== MESSAGE_NAMESPACE) return
@@ -838,25 +1194,12 @@ function setupParentMessages() {
     }
 
     if (data.type === 'placement-saved') {
-      if (data.requestId) pendingRequests.delete(data.requestId)
-      if (editorApi) {
-        editorApi.setBusy(false)
-        if (data.ok) {
-          editorApi.setStatus(data.message || 'Сохранено.', 'ok')
-        } else if (data.conflict) {
-          // 5В.2Д: форма устарела (версия слоя/точки изменилась) — показываем сообщение сервера
-          editorApi.setStatus(data.message || data.error || 'Данные устарели — обновите карту и повторите.', 'error')
-        } else {
-          editorApi.setStatus('Не сохранено: ' + (data.error || 'неизвестная ошибка'), 'error')
-        }
-      }
-      if (data.ok && data.placementId) {
-        // 5В.2.1Д: после успешного сохранения форма больше не «грязная» —
-        // перечитываем значения из свежего контракта.
-        if (editorApi && editorApi.markSaved) editorApi.markSaved()
-        const placement = (contract.placements || []).find((item) => item.id === data.placementId)
-        if (placement) selectPlacement(placement, false)
-      }
+      if (!data.requestId) return
+      const pending = pendingRequests.get(data.requestId)
+      if (!pending) return
+      pendingRequests.delete(data.requestId)
+      if (activeRequestId === data.requestId) activeRequestId = null
+      handlePlacementSaved(data, pending)
     }
   })
 }
@@ -874,6 +1217,12 @@ function applyContract(nextContract) {
  *   - явно пустой каталог (`layers: []`) — пустое состояние без подмены статическим каталогом.
  */
 async function applyContractAsync(nextContract) {
+  const previousEditingId = editorApi ? editorApi.getEditingId() : ''
+  const previousWasNew = !!(editorApi && editorApi.hasOpenForm() && !previousEditingId)
+  const previousDirty = !!(editorApi && editorApi.hasUnsavedChanges())
+  const previousResultUnknown = !!(editorApi && editorApi.isResultUnknown && editorApi.isResultUnknown())
+  const previousResultUnknownNew = !!(editorApi && editorApi.isResultUnknownNew && editorApi.isResultUnknownNew())
+
   try {
     contract = validateContract(nextContract)
   } catch (error) {
@@ -891,9 +1240,39 @@ async function applyContractAsync(nextContract) {
     state.selectedPlacementId = null
   }
 
-  // точку удалили другим действием — форма не должна остаться с несуществующей записью
-  if (editorApi && editorApi.current && !(contract.placements || []).some((item) => item.id === editorApi.current.id)) {
-    editorApi.clear()
+  // результат сохранения/удаления после потери ответа
+  if (editorApi && previousResultUnknown) {
+    if (previousResultUnknownNew) {
+      const fresh = findMatchingPlacement(contract.placements || [], lastSentDraft, { coordTolerance: 1 })
+      if (fresh) {
+        editorApi.resolveResultUnknown(fresh, lastSentDraft)
+        if (fresh.layerId === state.planId) selectPlacementInternal(fresh, false)
+      } else {
+        editorApi.clearResultUnknown()
+        editorApi.setStatus('Сохранённая точка не найдена. Проверьте данные и повторите сохранение.', 'error')
+      }
+    } else {
+      const fresh = previousEditingId
+        ? (contract.placements || []).find((item) => item.id === previousEditingId) || null
+        : null
+      if (fresh) {
+        editorApi.resolveResultUnknown(fresh, lastSentDraft)
+      } else if (previousDirty) {
+        editorApi.handleDeleted()
+      } else {
+        editorApi.clear()
+      }
+    }
+  } else if (editorApi && previousEditingId) {
+    const fresh = (contract.placements || []).find((item) => item.id === previousEditingId) || null
+    if (fresh) {
+      // обновляем серверный снимок; введённые значения формы не затираем
+      editorApi.select(fresh)
+    } else if (previousDirty) {
+      editorApi.handleDeleted()
+    } else {
+      editorApi.clear()
+    }
   }
 
   // геометрия участков/домов могла измениться — пересоздаём слой
@@ -960,17 +1339,17 @@ async function applyContractAsync(nextContract) {
   if (previousPlacementId) {
     const placement = (contract.placements || []).find((item) => item.id === previousPlacementId)
     if (placement && placement.layerId === state.planId) {
-      selectPlacement(placement, false)
+      selectPlacementInternal(placement, false)
       return
     }
   }
   if (previousHouseId) {
-    selectHouse(previousHouseId, false)
+    selectHouseInternal(previousHouseId, false)
     return
   }
   if (previousPlotId) {
     const plot = (contract.plots || []).find((item) => item.id === previousPlotId)
-    if (plot) selectPlot(plot)
+    if (plot) selectPlotInternal(plot)
   }
 }
 
@@ -1001,20 +1380,32 @@ async function boot() {
       onPointClick: (placement) => selectPlacement(placement),
       onPointMoved: (placement, point) => {
         if (!state.editor) return
-        const payload = payloadFromPlacement(placement)
-        payload.x = point[0]
-        payload.y = point[1]
-        savePlacement(payload)
+        const payload =
+          editorApi && editorApi.payloadForMove
+            ? editorApi.payloadForMove(placement, point)
+            : Object.assign(payloadFromPlacement(placement), { x: point[0], y: point[1] })
+        if (payload) {
+          const sent = savePlacement(payload)
+          if (!sent) postToParent({ type: 'refresh-request' })
+        }
       },
     })
 
     setupEditor()
     setupParentMessages()
 
+    window.addEventListener('beforeunload', (event) => {
+      if (editorApi && state.editor && editorApi.hasUnsavedChanges()) {
+        event.preventDefault()
+        event.returnValue = ''
+        return ''
+      }
+    })
+
     // подложка берётся из каталога `data/plans.js`, а не из кода модуля
     catalog = await loadPlansCatalog(contract, { mode: resolved.source || 'fetch' })
 
-    setEditor(editorEnabled, canPublish)
+    setEditor(editorEnabled, canPublish, { skipGuard: true })
     await applyPlan(options.layerId || urlOptions.planId || catalog.defaultPlanId)
 
     setupSearch()
@@ -1049,10 +1440,10 @@ async function boot() {
       const placement = (contract.placements || []).find((item) => item.id === pointId)
       if (placement) {
         if (placement.layerId !== state.planId) await applyPlan(placement.layerId)
-        selectPlacement(placement)
+        selectPlacementInternal(placement)
       }
     } else if (houseId) {
-      selectHouse(houseId)
+      selectHouseInternal(houseId)
     }
 
     postToParent({

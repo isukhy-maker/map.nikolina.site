@@ -7,6 +7,7 @@
     <title>Карта Николиной Горы</title>
     <link rel="stylesheet" href="./vendor/leaflet.css" />
     <link rel="stylesheet" href="./app.css" />
+    <link rel="stylesheet" href="./editor-dialogs.css" />
   </head>
   <body>
     <div class="ng-app">
@@ -38,6 +39,7 @@
               <button type="button" class="ng-btn" id="editor-refresh">Обновить данные</button>
             </div>
             <div class="ng-editor-status" id="editor-status" hidden></div>
+            <div class="ng-editor-notice" id="editor-notice" hidden></div>
 
             <div class="ng-editor-list-block">
               <h3>Свободные точки (<span id="editor-free-count">0</span>)</h3>
@@ -107,8 +109,10 @@
       </div>
     </div>
 
+    <div class="ng-modal" id="editor-modal" hidden></div>
+
     <script src="./vendor/leaflet.js"></script>
     <!-- версия в адресе сбрасывает кэш GitHub Pages после публикации модуля -->
-    <script type="module" src="./js/main.js?v=20261228b"></script>
+    <script type="module" src="./js/main.js?v=20261228c"></script>
   </body>
 </html>

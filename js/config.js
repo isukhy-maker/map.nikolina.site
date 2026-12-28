@@ -7,7 +7,7 @@
  */
 
 /** Версия модуля (видна в манифесте комплекта и в адресе скриптов). */
-export const MODULE_VERSION = '20261228b'
+export const MODULE_VERSION = '20261228c'
 
 /** Пространство имён сообщений между страницей `/map` и этим модулем. */
 export const MESSAGE_NAMESPACE = 'nikolina-map'

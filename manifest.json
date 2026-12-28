@@ -1,8 +1,8 @@
 {
   "format": "nikolina-map-manifest",
   "version": 2,
-  "publishedAt": "2026-12-28T09:30:54.573Z",
-  "moduleVersion": "20261228b",
+  "publishedAt": "2026-12-28T11:04:14.115Z",
+  "moduleVersion": "20261228c",
   "contract": {
     "format": "nikolina-map",
     "version": 1,
@@ -502,9 +502,14 @@
       "sha256": "38fe4c9378f13dd51626d4fa0e8cef46f209c8c863b3a8cf57c04ca2e19a8852"
     },
     {
+      "path": "editor-dialogs.css",
+      "sizeBytes": 5774,
+      "sha256": "60fe923d6454f2812d82922d364c76053f505724392a5e2f739591859a6d3aad"
+    },
+    {
       "path": "index.html",
-      "sizeBytes": 5419,
-      "sha256": "ce11f786a63e3ac3f69b16cc22f406fef916630b7b9e4dd6c49da91ea7475199"
+      "sizeBytes": 5611,
+      "sha256": "3849745d816941a5fc0f4924f909b7213ee9c60e43282a166656918ec0c42291"
     },
     {
       "path": "js/card.js",
@@ -514,7 +519,7 @@
     {
       "path": "js/config.js",
       "sizeBytes": 1733,
-      "sha256": "59a81b9652d7d098b25780dfaaa4247c77376d236dc624a29b6a85011a8fb104"
+      "sha256": "d00324a8e895b7c74bf108bc2d68c5ececc06f6d9c8c0bae4b56f29b615c2572"
     },
     {
       "path": "js/contract.js",
@@ -528,8 +533,13 @@
     },
     {
       "path": "js/editor.js",
-      "sizeBytes": 13403,
-      "sha256": "05d83f4671792d9693d874ffba76193fb68b6ad92ace48b40cf398780f10b44a"
+      "sizeBytes": 38823,
+      "sha256": "38b6a622209d5cff798d5c6c464a892b0c3eddc7485f876efa14c735a36e707c"
+    },
+    {
+      "path": "js/editorDialogs.js",
+      "sizeBytes": 22348,
+      "sha256": "1461e26c790ce4419c1bd62c6246f8b080630f6574eac424cd843b3718aae3d9"
     },
     {
       "path": "js/layers.js",
@@ -538,8 +548,8 @@
     },
     {
       "path": "js/main.js",
-      "sizeBytes": 38311,
-      "sha256": "d7f6025aa3fed63b8c90ffb4f5e8cb53bd62490eabd7bfa8fb6d0f9411a7c101"
+      "sizeBytes": 51815,
+      "sha256": "f480e62cb0adef0bc4c23af21e8f0b20ffb14c3b0b3fc956900a4e0abdf85cc7"
     },
     {
       "path": "js/map.js",
@@ -550,6 +560,11 @@
       "path": "js/panels.js",
       "sizeBytes": 13266,
       "sha256": "493e1b54c4bf75f501a6eb563c59b7322f1b0d04c10ac25aa13e39bdfa57c899"
+    },
+    {
+      "path": "js/placementState.js",
+      "sizeBytes": 12967,
+      "sha256": "8b0d61db68f13443438653ab0cd7425e3dda92c17b3056257d68c55ab565d7e1"
     },
     {
       "path": "js/placements.js",
@@ -624,8 +639,8 @@
   ],
   "integrity": {
     "algorithm": "sha256",
-    "filesCount": 30,
-    "totalBytes": 14955406,
+    "filesCount": 33,
+    "totalBytes": 15035611,
     "dataJson": {
       "path": "data.json",
       "sizeBytes": 66354,
@@ -652,12 +667,12 @@
     {
       "path": "index.html",
       "present": true,
-      "sizeBytes": 5419
+      "sizeBytes": 5611
     },
     {
       "path": "js/main.js",
       "present": true,
-      "sizeBytes": 38311
+      "sizeBytes": 51815
     },
     {
       "path": "js/config.js",
