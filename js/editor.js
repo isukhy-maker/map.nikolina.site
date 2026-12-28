@@ -28,6 +28,8 @@ export function createEditor(elements, handlers) {
   let current = null
   let pendingPoint = null
   let busy = false
+  /** 5В.2.1Д: в форме есть несохранённые правки — не затираем их при обновлении контракта. */
+  let dirty = false
 
   function setStatus(text, kind) {
     if (!elements.status) return
@@ -116,6 +118,12 @@ export function createEditor(elements, handlers) {
 
   function fillForm(placement) {
     if (!elements.form) return
+    if (!placement || !current || current.id !== placement.id) dirty = false
+    // 5В.2.1Д: при обновлении данных (например, после конфликта сохранения)
+    // сохраняем введённые редактором тексты, привязку и галочку публикации.
+    const keepValues = !!placement && !!current && current.id === placement.id && dirty
+    const keepTarget = keepValues && elements.target ? elements.target.value : ''
+    const keepPublished = keepValues && elements.published ? elements.published.checked : false
     current = placement || null
     pendingPoint = placement ? [placement.point[0], placement.point[1]] : pendingPoint
 
@@ -126,22 +134,26 @@ export function createEditor(elements, handlers) {
         : 'Новая точка'
     }
 
-    if (elements.label) elements.label.value = placement ? placement.label || '' : ''
-    if (elements.title) elements.title.value = placement ? placement.title || '' : ''
-    if (elements.description) elements.description.value = placement ? placement.description || '' : ''
+    if (!keepValues) {
+      if (elements.label) elements.label.value = placement ? placement.label || '' : ''
+      if (elements.title) elements.title.value = placement ? placement.title || '' : ''
+      if (elements.description) elements.description.value = placement ? placement.description || '' : ''
+    }
     if (elements.original) {
       const original = placement ? String(placement.originalLabel || '').trim() : ''
       elements.original.hidden = !original
       elements.original.textContent = original ? 'Исходный номер на схеме: ' + original : ''
     }
 
-    const targetValue = placement && placement.targetType && placement.targetId
-      ? placement.targetType + ':' + placement.targetId
-      : ''
+    const targetValue = keepValues
+      ? keepTarget
+      : placement && placement.targetType && placement.targetId
+        ? placement.targetType + ':' + placement.targetId
+        : ''
     renderTargets(targetValue)
 
     if (elements.published) {
-      elements.published.checked = !!placement && placement.publicationStatus === 'published'
+      elements.published.checked = keepValues ? keepPublished : !!placement && placement.publicationStatus === 'published'
     }
 
     if (elements.deleteBtn) elements.deleteBtn.hidden = !placement
@@ -152,6 +164,7 @@ export function createEditor(elements, handlers) {
   function clear() {
     current = null
     pendingPoint = null
+    dirty = false
     if (elements.form) elements.form.hidden = true
     setStatus('')
   }
@@ -165,6 +178,7 @@ export function createEditor(elements, handlers) {
   function startAdd(point) {
     if (!enabled) return
     current = null
+    dirty = false
     pendingPoint = [point[0], point[1]]
     fillForm(null)
     setStatus('Новая точка: заполните номер, название и привязку.', 'info')
@@ -266,6 +280,12 @@ export function createEditor(elements, handlers) {
     })
   }
   if (elements.form) {
+    elements.form.addEventListener('input', () => {
+      dirty = true
+    })
+    elements.form.addEventListener('change', () => {
+      dirty = true
+    })
     elements.form.addEventListener('submit', (event) => {
       event.preventDefault()
       if (busy) return
@@ -315,6 +335,9 @@ export function createEditor(elements, handlers) {
     startAdd,
     startMove,
     clear,
+    markSaved() {
+      dirty = false
+    },
     get current() {
       return current
     },

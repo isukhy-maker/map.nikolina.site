@@ -15,8 +15,8 @@ import { MESSAGE_NAMESPACE } from './config.js'
 import { createMap, setBasemap, fitPlan } from './map.js'
 import { createLayers } from './layers.js'
 import { createPlacements, placementLabel, placementTitle } from './placements.js'
-import { createEditor } from './editor.js'
-import { checkPlan, findPlan, loadPlansCatalog } from './plans.js?v=20261228a'
+import { createEditor } from './editor.js?v=20261228b'
+import { checkPlan, findPlan, loadPlansCatalog } from './plans.js?v=20261228b'
 import { renderHouseCard, renderPlotCard, renderPointCard, renderUnplacedCard } from './card.js'
 import {
   renderBasemaps,
@@ -26,7 +26,7 @@ import {
   renderPeriods,
   renderSearchResults,
   updateLayersHint,
-} from './panels.js?v=20261228a'
+} from './panels.js?v=20261228b'
 import { clampToLayer, toPointIn } from './contract.js'
 
 /** Координатное пространство прежней карты (участки и маркеры живут в нём). */
@@ -542,7 +542,11 @@ function deletePlacement(id) {
     editorApi.setBusy(true)
     editorApi.setStatus('Удаляем точку…', 'info')
   }
-  request('placement-delete', { id })
+  // 5В.2.1Б: передаём ревизию — сервер отклонит удаление устаревшей версии точки.
+  const placement = (contract.placements || []).find((item) => item.id === id)
+  const payload = { id }
+  if (placement) payload.revision = Number(placement.revision) || 0
+  request('placement-delete', payload)
 }
 
 function importPoints() {
@@ -847,6 +851,9 @@ function setupParentMessages() {
         }
       }
       if (data.ok && data.placementId) {
+        // 5В.2.1Д: после успешного сохранения форма больше не «грязная» —
+        // перечитываем значения из свежего контракта.
+        if (editorApi && editorApi.markSaved) editorApi.markSaved()
         const placement = (contract.placements || []).find((item) => item.id === data.placementId)
         if (placement) selectPlacement(placement, false)
       }

@@ -1,8 +1,8 @@
 {
   "format": "nikolina-map-manifest",
   "version": 2,
-  "publishedAt": "2026-12-28T00:59:31.688Z",
-  "moduleVersion": "20261228a",
+  "publishedAt": "2026-12-28T09:30:54.573Z",
+  "moduleVersion": "20261228b",
   "contract": {
     "format": "nikolina-map",
     "version": 1,
@@ -504,7 +504,7 @@
     {
       "path": "index.html",
       "sizeBytes": 5419,
-      "sha256": "e7e93b69f6baf564cd83eeafcbddbe0581593a57004661f6904594966e92f609"
+      "sha256": "ce11f786a63e3ac3f69b16cc22f406fef916630b7b9e4dd6c49da91ea7475199"
     },
     {
       "path": "js/card.js",
@@ -514,7 +514,7 @@
     {
       "path": "js/config.js",
       "sizeBytes": 1733,
-      "sha256": "76709ec5ca7c0d44d601392ea705dc7972312780f3a377d6b93e28c2a0b9801d"
+      "sha256": "59a81b9652d7d098b25780dfaaa4247c77376d236dc624a29b6a85011a8fb104"
     },
     {
       "path": "js/contract.js",
@@ -528,8 +528,8 @@
     },
     {
       "path": "js/editor.js",
-      "sizeBytes": 12267,
-      "sha256": "62aa3662284a701fe9388cb8364c6d494f3c5e525dd00303de2c306b08cde050"
+      "sizeBytes": 13403,
+      "sha256": "05d83f4671792d9693d874ffba76193fb68b6ad92ace48b40cf398780f10b44a"
     },
     {
       "path": "js/layers.js",
@@ -538,8 +538,8 @@
     },
     {
       "path": "js/main.js",
-      "sizeBytes": 37695,
-      "sha256": "ee6738551b94d76fb5ec5109b2907df64c3c81b1997f7ede5db574398d164a55"
+      "sizeBytes": 38311,
+      "sha256": "d7f6025aa3fed63b8c90ffb4f5e8cb53bd62490eabd7bfa8fb6d0f9411a7c101"
     },
     {
       "path": "js/map.js",
@@ -625,7 +625,7 @@
   "integrity": {
     "algorithm": "sha256",
     "filesCount": 30,
-    "totalBytes": 14953654,
+    "totalBytes": 14955406,
     "dataJson": {
       "path": "data.json",
       "sizeBytes": 66354,
@@ -657,7 +657,7 @@
     {
       "path": "js/main.js",
       "present": true,
-      "sizeBytes": 37695
+      "sizeBytes": 38311
     },
     {
       "path": "js/config.js",
