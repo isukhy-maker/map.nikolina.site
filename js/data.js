@@ -102,9 +102,16 @@ async function fetchJson(url) {
 /**
  * Возвращает `{ contract, options, source }`.
  * `options` — параметры от родительской страницы: `{ houseId, related }`.
+ *
+ * `options.source === 'snapshot'` (5В.2З) — принудительно читать локальный
+ * снимок `data.json` рядом с модулем (автономный режим, без postMessage и API).
  */
 export async function resolveData(options) {
   const settings = options || {}
+  if (settings.source === 'snapshot') {
+    const snapshot = await fetchJson(SNAPSHOT_URL)
+    return { contract: validateContract(snapshot), options: {}, source: 'snapshot' }
+  }
   const embedded = isEmbedded()
   const parent = embedded ? await waitForParent(PARENT_WAIT_MS) : null
 

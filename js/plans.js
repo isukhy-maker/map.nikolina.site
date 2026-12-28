@@ -128,19 +128,59 @@ export function catalogSpace(catalog, plan) {
 }
 
 /**
+ * Безопасный локальный путь подложки из `moduleImage` (5В.2З).
+ * Принимаются только относительные пути вида `plans/<файл>` (без схемы, `..`,
+ * query/hash и ведущего `/`); результат — абсолютный URL внутри модуля.
+ */
+const MODULE_IMAGE_RE = /^\.?\/?plans\/[A-Za-z0-9._-]+$/
+
+export function resolveModuleImage(moduleImage) {
+  const raw = String(moduleImage || '').trim()
+  if (!raw) return ''
+  if (raw.indexOf('://') !== -1) return ''
+  if (raw.indexOf('..') !== -1 || raw.indexOf('?') !== -1 || raw.indexOf('#') !== -1) return ''
+  if (raw.charAt(0) === '/') return ''
+  if (!MODULE_IMAGE_RE.test(raw)) return ''
+  try {
+    return new URL(raw.replace(/^\.\//, ''), APP_BASE).href
+  } catch (error) {
+    return ''
+  }
+}
+
+/** Домен Chatium CDN: в автономном режиме предпочитаем локальную копию подложки. */
+const CHATIUM_CDN_MARK = 'slt.cdn-chatium.io'
+
+/**
+ * Адрес подложки слоя: локальная копия (`moduleImage`) или URL из контракта.
+ * В режиме снимка (`preferLocal`) локальный файл важнее; в онлайн-режиме URL
+ * важнее, кроме случая Chatium CDN, когда есть локальная копия.
+ */
+export function pickLayerImage(layer, preferLocal) {
+  const url = String((layer && layer.image && layer.image.url) || '')
+  const local = resolveModuleImage(layer && layer.moduleImage)
+  if (preferLocal) return local || url
+  if (url && url.indexOf(CHATIUM_CDN_MARK) !== -1 && local) return local
+  return url || local
+}
+
+/**
  * Каталог из контракта — ОСНОВНОЙ источник (этап 5В): слои приходят из
  * редакционной конфигурации музея (`site_content` → `mapApp.layers`), поэтому
  * новый слой или замена подложки видны без пересборки модуля.
  * `data/plans.js` остаётся запасным вариантом, если контракт без слоёв.
  */
-function catalogFromContract(contract) {
+function catalogFromContract(contract, opts) {
+  const preferLocal = !!(opts && opts.mode === 'snapshot')
   const layers = (contract && Array.isArray(contract.layers) ? contract.layers : []).map((layer) => ({
     id: layer.id,
     title: layer.title || layer.id,
     kind: layer.kind || 'reconstructed',
     year: layer.year || '',
     pairId: layer.pairId || '',
-    image: layer.image && layer.image.url ? layer.image.url : '',
+    image: pickLayerImage(layer, preferLocal),
+    activeVersionId: layer.activeVersionId || (layer.image && layer.image.version) || '',
+    configRevision: layer.configRevision != null ? Number(layer.configRevision) : null,
     format: (layer.image && layer.image.format) || '',
     width: layer.coordinateSpace ? layer.coordinateSpace.width : 0,
     height: layer.coordinateSpace ? layer.coordinateSpace.height : 0,
@@ -187,11 +227,11 @@ function catalogFromContract(contract) {
 }
 
 /** Загрузить каталог подложек: слои контракта → `data/plans.js` → пустой каталог. */
-export async function loadPlansCatalog(contract) {
+export async function loadPlansCatalog(contract, opts) {
   // Динамическая конфигурация слоёв из контракта важнее статического файла:
   // добавленный в админке слой и заменённая подложка видны сразу, без публикации модуля.
   if (contract && Array.isArray(contract.layers)) {
-    if (contract.layers.length > 0) return catalogFromContract(contract)
+    if (contract.layers.length > 0) return catalogFromContract(contract, opts)
     // Явно пустой каталог (`layers: []`): статический `data/plans.js` НЕ подставляем,
     // иначе вернулись бы снятые с публикации слои. Показываем пустое состояние.
     return {
@@ -217,6 +257,6 @@ export async function loadPlansCatalog(contract) {
     return Object.assign({ fallback: false }, raw)
   } catch (error) {
     if (window.console) console.warn('Каталог подложек не загрузился, беру слои из контракта:', error)
-    return catalogFromContract(contract)
+    return catalogFromContract(contract, opts)
   }
 }

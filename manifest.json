@@ -1,7 +1,8 @@
 {
   "format": "nikolina-map-manifest",
-  "version": 1,
-  "publishedAt": "2026-12-28T00:08:41.744Z",
+  "version": 2,
+  "publishedAt": "2026-12-28T00:59:31.688Z",
+  "moduleVersion": "20261228a",
   "contract": {
     "format": "nikolina-map",
     "version": 1,
@@ -29,9 +30,9 @@
       "publicationStatus": "published",
       "activeVersionId": "v1",
       "image": {
-        "version": "v1",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/nikolina-modern.svg",
         "format": "svg",
-        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/nikolina-modern.svg"
+        "version": "v1"
       },
       "moduleImage": "./plans/nikolina-modern.svg",
       "coordinateSpace": {
@@ -48,19 +49,17 @@
         "height": 559
       },
       "view": null,
-      "versions": [
-        {
-          "id": "v1",
-          "status": "active",
-          "provider": "module",
-          "modulePath": "./plans/nikolina-modern.svg",
-          "format": "svg",
-          "width": 1452.00726,
-          "height": 559,
-          "sizeBytes": 0,
-          "sha256": ""
-        }
-      ]
+      "activeVersion": {
+        "id": "v1",
+        "provider": "module",
+        "modulePath": "./plans/nikolina-modern.svg",
+        "localPath": "plans/nikolina-modern.svg",
+        "format": "svg",
+        "width": 1452.00726,
+        "height": 559,
+        "sizeBytes": 548448,
+        "sha256": "3693de826b19e1fc973dfa289d48182fef4866d1c319ada4c5fae1527212a9ab"
+      }
     },
     {
       "id": "base",
@@ -69,9 +68,9 @@
       "publicationStatus": "published",
       "activeVersionId": "v1",
       "image": {
-        "version": "v1",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/base-v1.png",
         "format": "png",
-        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/base-v1.png"
+        "version": "v1"
       },
       "moduleImage": "plans/base-v1.png",
       "coordinateSpace": {
@@ -93,19 +92,17 @@
         "width": 1123,
         "height": 440
       },
-      "versions": [
-        {
-          "id": "v1",
-          "status": "active",
-          "provider": "chatium",
-          "modulePath": "plans/base-v1.png",
-          "format": "png",
-          "width": 1123,
-          "height": 793,
-          "sizeBytes": 0,
-          "sha256": ""
-        }
-      ]
+      "activeVersion": {
+        "id": "v1",
+        "provider": "chatium",
+        "modulePath": "./plans/base-v1.png",
+        "localPath": "plans/base-v1.png",
+        "format": "png",
+        "width": 1123,
+        "height": 793,
+        "sizeBytes": 274962,
+        "sha256": "12c24d53b3362575dab9632dbe3dc511a7f464fd4376e558b985afe3352a2851"
+      }
     },
     {
       "id": "scheme-vector",
@@ -114,9 +111,9 @@
       "publicationStatus": "published",
       "activeVersionId": "v1",
       "image": {
-        "version": "v1",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/scheme-vector.svg",
         "format": "svg",
-        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/scheme-vector.svg"
+        "version": "v1"
       },
       "moduleImage": "./plans/scheme-vector.svg",
       "coordinateSpace": {
@@ -138,19 +135,17 @@
         "width": 1123,
         "height": 440
       },
-      "versions": [
-        {
-          "id": "v1",
-          "status": "active",
-          "provider": "module",
-          "modulePath": "./plans/scheme-vector.svg",
-          "format": "svg",
-          "width": 1123,
-          "height": 793,
-          "sizeBytes": 0,
-          "sha256": ""
-        }
-      ]
+      "activeVersion": {
+        "id": "v1",
+        "provider": "module",
+        "modulePath": "./plans/scheme-vector.svg",
+        "localPath": "plans/scheme-vector.svg",
+        "format": "svg",
+        "width": 1123,
+        "height": 793,
+        "sizeBytes": 1575,
+        "sha256": "6d441f9b1883668ebb7f036832483e3c87e35cecce89cf6da3f1957f2172bbc2"
+      }
     },
     {
       "id": "test-frame",
@@ -159,9 +154,9 @@
       "publicationStatus": "published",
       "activeVersionId": "v1",
       "image": {
-        "version": "v1",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/test-frame.svg",
         "format": "svg",
-        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/test-frame.svg"
+        "version": "v1"
       },
       "moduleImage": "./plans/test-frame.svg",
       "coordinateSpace": {
@@ -178,19 +173,17 @@
         "height": 400
       },
       "view": null,
-      "versions": [
-        {
-          "id": "v1",
-          "status": "active",
-          "provider": "module",
-          "modulePath": "./plans/test-frame.svg",
-          "format": "svg",
-          "width": 800,
-          "height": 400,
-          "sizeBytes": 0,
-          "sha256": ""
-        }
-      ]
+      "activeVersion": {
+        "id": "v1",
+        "provider": "module",
+        "modulePath": "./plans/test-frame.svg",
+        "localPath": "plans/test-frame.svg",
+        "format": "svg",
+        "width": 800,
+        "height": 400,
+        "sizeBytes": 1536,
+        "sha256": "842fc1b3d00b263c334edc98306cacadfe2e91c595e2b64e4c9ce83bef2bb587"
+      }
     },
     {
       "id": "archive-1925",
@@ -199,9 +192,9 @@
       "publicationStatus": "published",
       "activeVersionId": "v1",
       "image": {
-        "version": "v1",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-1925-v1.jpg",
         "format": "jpeg",
-        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-1925-v1.jpg"
+        "version": "v1"
       },
       "moduleImage": "plans/archive-1925-v1.jpg",
       "coordinateSpace": {
@@ -213,19 +206,17 @@
       },
       "bounds": null,
       "view": null,
-      "versions": [
-        {
-          "id": "v1",
-          "status": "active",
-          "provider": "chatium",
-          "modulePath": "plans/archive-1925-v1.jpg",
-          "format": "jpeg",
-          "width": 2685,
-          "height": 1914,
-          "sizeBytes": 0,
-          "sha256": ""
-        }
-      ]
+      "activeVersion": {
+        "id": "v1",
+        "provider": "chatium",
+        "modulePath": "./plans/archive-1925-v1.jpg",
+        "localPath": "plans/archive-1925-v1.jpg",
+        "format": "jpeg",
+        "width": 2685,
+        "height": 1914,
+        "sizeBytes": 1746494,
+        "sha256": "a34248d541a38897e936098b47dbb796161687e2d9f66657287d93e719e03cb7"
+      }
     },
     {
       "id": "archive-ranis",
@@ -234,9 +225,9 @@
       "publicationStatus": "published",
       "activeVersionId": "v1",
       "image": {
-        "version": "v1",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-ranis-v1.jpg",
         "format": "jpeg",
-        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-ranis-v1.jpg"
+        "version": "v1"
       },
       "moduleImage": "plans/archive-ranis-v1.jpg",
       "coordinateSpace": {
@@ -248,19 +239,17 @@
       },
       "bounds": null,
       "view": null,
-      "versions": [
-        {
-          "id": "v1",
-          "status": "active",
-          "provider": "chatium",
-          "modulePath": "plans/archive-ranis-v1.jpg",
-          "format": "jpeg",
-          "width": 2854,
-          "height": 1918,
-          "sizeBytes": 0,
-          "sha256": ""
-        }
-      ]
+      "activeVersion": {
+        "id": "v1",
+        "provider": "chatium",
+        "modulePath": "./plans/archive-ranis-v1.jpg",
+        "localPath": "plans/archive-ranis-v1.jpg",
+        "format": "jpeg",
+        "width": 2854,
+        "height": 1918,
+        "sizeBytes": 1585804,
+        "sha256": "0a2bf5d83bee9f82d7a72e560e4d97318f01a75963eb0f1780d3e1f885632faf"
+      }
     },
     {
       "id": "archive-dsk-2500",
@@ -269,9 +258,9 @@
       "publicationStatus": "published",
       "activeVersionId": "v1",
       "image": {
-        "version": "v1",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-dsk-2500-v1.jpg",
         "format": "jpeg",
-        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-dsk-2500-v1.jpg"
+        "version": "v1"
       },
       "moduleImage": "plans/archive-dsk-2500-v1.jpg",
       "coordinateSpace": {
@@ -283,19 +272,17 @@
       },
       "bounds": null,
       "view": null,
-      "versions": [
-        {
-          "id": "v1",
-          "status": "active",
-          "provider": "chatium",
-          "modulePath": "plans/archive-dsk-2500-v1.jpg",
-          "format": "jpeg",
-          "width": 4000,
-          "height": 3000,
-          "sizeBytes": 0,
-          "sha256": ""
-        }
-      ]
+      "activeVersion": {
+        "id": "v1",
+        "provider": "chatium",
+        "modulePath": "./plans/archive-dsk-2500-v1.jpg",
+        "localPath": "plans/archive-dsk-2500-v1.jpg",
+        "format": "jpeg",
+        "width": 4000,
+        "height": 3000,
+        "sizeBytes": 2990995,
+        "sha256": "39faf89fff9a8ad7f862956cdcc0a82fedd13d44c7a2bb15f3e2fe0fc8561e29"
+      }
     },
     {
       "id": "archive-water-2000",
@@ -304,9 +291,9 @@
       "publicationStatus": "published",
       "activeVersionId": "v1",
       "image": {
-        "version": "v1",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-water-2000-v1.jpg",
         "format": "jpeg",
-        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-water-2000-v1.jpg"
+        "version": "v1"
       },
       "moduleImage": "plans/archive-water-2000-v1.jpg",
       "coordinateSpace": {
@@ -318,19 +305,17 @@
       },
       "bounds": null,
       "view": null,
-      "versions": [
-        {
-          "id": "v1",
-          "status": "active",
-          "provider": "chatium",
-          "modulePath": "plans/archive-water-2000-v1.jpg",
-          "format": "jpeg",
-          "width": 4000,
-          "height": 3000,
-          "sizeBytes": 0,
-          "sha256": ""
-        }
-      ]
+      "activeVersion": {
+        "id": "v1",
+        "provider": "chatium",
+        "modulePath": "./plans/archive-water-2000-v1.jpg",
+        "localPath": "plans/archive-water-2000-v1.jpg",
+        "format": "jpeg",
+        "width": 4000,
+        "height": 3000,
+        "sizeBytes": 3390471,
+        "sha256": "c51d4c6bbc374305c1e3d354208d8159df6d6cf65d0313f9a904789f401e54e0"
+      }
     },
     {
       "id": "archive-1926",
@@ -339,9 +324,9 @@
       "publicationStatus": "published",
       "activeVersionId": "v1",
       "image": {
-        "version": "v1",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-1926-v1.jpg",
         "format": "jpeg",
-        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-1926-v1.jpg"
+        "version": "v1"
       },
       "moduleImage": "plans/archive-1926-v1.jpg",
       "coordinateSpace": {
@@ -353,19 +338,17 @@
       },
       "bounds": null,
       "view": null,
-      "versions": [
-        {
-          "id": "v1",
-          "status": "active",
-          "provider": "chatium",
-          "modulePath": "plans/archive-1926-v1.jpg",
-          "format": "jpeg",
-          "width": 2685,
-          "height": 1914,
-          "sizeBytes": 0,
-          "sha256": ""
-        }
-      ]
+      "activeVersion": {
+        "id": "v1",
+        "provider": "chatium",
+        "modulePath": "./plans/archive-1926-v1.jpg",
+        "localPath": "plans/archive-1926-v1.jpg",
+        "format": "jpeg",
+        "width": 2685,
+        "height": 1914,
+        "sizeBytes": 1746494,
+        "sha256": "a34248d541a38897e936098b47dbb796161687e2d9f66657287d93e719e03cb7"
+      }
     },
     {
       "id": "archive-1939",
@@ -374,9 +357,9 @@
       "publicationStatus": "published",
       "activeVersionId": "v1",
       "image": {
-        "version": "v1",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-1939-v1.jpg",
         "format": "jpeg",
-        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/archive-1939-v1.jpg"
+        "version": "v1"
       },
       "moduleImage": "plans/archive-1939-v1.jpg",
       "coordinateSpace": {
@@ -388,19 +371,17 @@
       },
       "bounds": null,
       "view": null,
-      "versions": [
-        {
-          "id": "v1",
-          "status": "active",
-          "provider": "chatium",
-          "modulePath": "plans/archive-1939-v1.jpg",
-          "format": "jpeg",
-          "width": 2854,
-          "height": 1918,
-          "sizeBytes": 0,
-          "sha256": ""
-        }
-      ]
+      "activeVersion": {
+        "id": "v1",
+        "provider": "chatium",
+        "modulePath": "./plans/archive-1939-v1.jpg",
+        "localPath": "plans/archive-1939-v1.jpg",
+        "format": "jpeg",
+        "width": 2854,
+        "height": 1918,
+        "sizeBytes": 1585804,
+        "sha256": "0a2bf5d83bee9f82d7a72e560e4d97318f01a75963eb0f1780d3e1f885632faf"
+      }
     },
     {
       "id": "archive-1952",
@@ -409,9 +390,9 @@
       "publicationStatus": "published",
       "activeVersionId": "v1",
       "image": {
-        "version": "v1",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/plan-1952.webp",
         "format": "webp",
-        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/plan-1952.webp"
+        "version": "v1"
       },
       "moduleImage": "./plans/plan-1952.webp",
       "coordinateSpace": {
@@ -433,19 +414,17 @@
         "width": 1957,
         "height": 1142
       },
-      "versions": [
-        {
-          "id": "v1",
-          "status": "active",
-          "provider": "module",
-          "modulePath": "./plans/plan-1952.webp",
-          "format": "webp",
-          "width": 2048,
-          "height": 1536,
-          "sizeBytes": 0,
-          "sha256": ""
-        }
-      ]
+      "activeVersion": {
+        "id": "v1",
+        "provider": "module",
+        "modulePath": "./plans/plan-1952.webp",
+        "localPath": "plans/plan-1952.webp",
+        "format": "webp",
+        "width": 2048,
+        "height": 1536,
+        "sizeBytes": 385786,
+        "sha256": "be631781e3009d4a7f1cc977b1492aa83bea01141f151565ad94738e35250dcb"
+      }
     },
     {
       "id": "archive-2000",
@@ -454,9 +433,9 @@
       "publicationStatus": "published",
       "activeVersionId": "v1",
       "image": {
-        "version": "v1",
+        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/plan-2000.webp",
         "format": "webp",
-        "url": "https://isukhy-maker.github.io/map.nikolina.site/plans/plan-2000.webp"
+        "version": "v1"
       },
       "moduleImage": "./plans/plan-2000.webp",
       "coordinateSpace": {
@@ -478,19 +457,17 @@
         "width": 1942,
         "height": 1113
       },
-      "versions": [
-        {
-          "id": "v1",
-          "status": "active",
-          "provider": "module",
-          "modulePath": "./plans/plan-2000.webp",
-          "format": "webp",
-          "width": 2048,
-          "height": 1536,
-          "sizeBytes": 0,
-          "sha256": ""
-        }
-      ]
+      "activeVersion": {
+        "id": "v1",
+        "provider": "module",
+        "modulePath": "./plans/plan-2000.webp",
+        "localPath": "plans/plan-2000.webp",
+        "format": "webp",
+        "width": 2048,
+        "height": 1536,
+        "sizeBytes": 446522,
+        "sha256": "a20d87181efffab4ba8b31a95f1c6bc70869f7295ab377e4d6a17ec169efb4fc"
+      }
     }
   ],
   "files": [
@@ -506,8 +483,13 @@
     },
     {
       "path": "app.css",
-      "sizeBytes": 21052,
-      "sha256": "4516bdccbd89242bb6b1227d56a3ecb3b98b410a70727fd95d430554d97578dd"
+      "sizeBytes": 21514,
+      "sha256": "1299e9da8d0dd657c60f0b0fe9e5b27b74c54b7f2fcaf12b6ba7a5c074c6d093"
+    },
+    {
+      "path": "data.json",
+      "sizeBytes": 66354,
+      "sha256": "d27471d0ddf537c8a395af314609708947d073c17fe67c6bc27bf4d7c646ff89"
     },
     {
       "path": "data/layers/plots.js",
@@ -516,23 +498,23 @@
     },
     {
       "path": "data/plans.js",
-      "sizeBytes": 14933,
-      "sha256": "cff8570e1f6299161b525a81e6bbf5a456681479b7cb3c7bb459abe5853953b6"
+      "sizeBytes": 14952,
+      "sha256": "38fe4c9378f13dd51626d4fa0e8cef46f209c8c863b3a8cf57c04ca2e19a8852"
     },
     {
       "path": "index.html",
       "sizeBytes": 5419,
-      "sha256": "470d14caceaa6dac65a4d22ead7fa444bdec0a242bd7abe29252fcc3e6f1616f"
+      "sha256": "e7e93b69f6baf564cd83eeafcbddbe0581593a57004661f6904594966e92f609"
     },
     {
       "path": "js/card.js",
-      "sizeBytes": 15101,
-      "sha256": "58eaca1d0dc56233a91c5ed7ddd1f12b9d3a7a4f504ee5c0aa1f8a3d153827d9"
+      "sizeBytes": 15643,
+      "sha256": "a2116e0aba84c13f5bf1811abbc80873e8e9858b09531b68c7aabe72982a5754"
     },
     {
       "path": "js/config.js",
-      "sizeBytes": 1295,
-      "sha256": "0a3a127786ed34b3bb74a1ef6a195ac8c1c8206441f05028a79decc2a44fa0a3"
+      "sizeBytes": 1733,
+      "sha256": "76709ec5ca7c0d44d601392ea705dc7972312780f3a377d6b93e28c2a0b9801d"
     },
     {
       "path": "js/contract.js",
@@ -541,13 +523,13 @@
     },
     {
       "path": "js/data.js",
-      "sizeBytes": 4769,
-      "sha256": "dcf51deed761a229bee8917fc44c6f11668ffb6d555515e4827065b55e9a51bc"
+      "sizeBytes": 5179,
+      "sha256": "6dcd3bbdaa9e0e50d6bca2e98b5471f55bb30b1cdab99766242d42759bfe6022"
     },
     {
       "path": "js/editor.js",
-      "sizeBytes": 11932,
-      "sha256": "5c1696923e993ef61740294817597c96a0c148482337308f18efa7e67aa47950"
+      "sizeBytes": 12267,
+      "sha256": "62aa3662284a701fe9388cb8364c6d494f3c5e525dd00303de2c306b08cde050"
     },
     {
       "path": "js/layers.js",
@@ -556,8 +538,8 @@
     },
     {
       "path": "js/main.js",
-      "sizeBytes": 36575,
-      "sha256": "8615dbe36174ecb1c9a2c07b88a4ce27e08d9ca2133e0409c493305cdb2bd701"
+      "sizeBytes": 37695,
+      "sha256": "ee6738551b94d76fb5ec5109b2907df64c3c81b1997f7ede5db574398d164a55"
     },
     {
       "path": "js/map.js",
@@ -576,18 +558,43 @@
     },
     {
       "path": "js/plans.js",
-      "sizeBytes": 10342,
-      "sha256": "faf2e504b2053bbac5fa36d7f82ea12ce569332d509f8fff8dfd08c8e2c70dd8"
+      "sizeBytes": 12313,
+      "sha256": "7bcafa18fa536cfb1b452c308133187c89f4478de01cc33048e92bbc21892396"
     },
     {
-      "path": "plans/scheme-vector.svg",
-      "sizeBytes": 1575,
-      "sha256": "6d441f9b1883668ebb7f036832483e3c87e35cecce89cf6da3f1957f2172bbc2"
+      "path": "plans/archive-1925-v1.jpg",
+      "sizeBytes": 1746494,
+      "sha256": "a34248d541a38897e936098b47dbb796161687e2d9f66657287d93e719e03cb7"
     },
     {
-      "path": "plans/test-frame.svg",
-      "sizeBytes": 1536,
-      "sha256": "842fc1b3d00b263c334edc98306cacadfe2e91c595e2b64e4c9ce83bef2bb587"
+      "path": "plans/archive-1926-v1.jpg",
+      "sizeBytes": 1746494,
+      "sha256": "a34248d541a38897e936098b47dbb796161687e2d9f66657287d93e719e03cb7"
+    },
+    {
+      "path": "plans/archive-1939-v1.jpg",
+      "sizeBytes": 1585804,
+      "sha256": "0a2bf5d83bee9f82d7a72e560e4d97318f01a75963eb0f1780d3e1f885632faf"
+    },
+    {
+      "path": "plans/archive-dsk-2500-v1.jpg",
+      "sizeBytes": 2990995,
+      "sha256": "39faf89fff9a8ad7f862956cdcc0a82fedd13d44c7a2bb15f3e2fe0fc8561e29"
+    },
+    {
+      "path": "plans/archive-ranis-v1.jpg",
+      "sizeBytes": 1585804,
+      "sha256": "0a2bf5d83bee9f82d7a72e560e4d97318f01a75963eb0f1780d3e1f885632faf"
+    },
+    {
+      "path": "plans/archive-water-2000-v1.jpg",
+      "sizeBytes": 3390471,
+      "sha256": "c51d4c6bbc374305c1e3d354208d8159df6d6cf65d0313f9a904789f401e54e0"
+    },
+    {
+      "path": "plans/base-v1.png",
+      "sizeBytes": 274962,
+      "sha256": "12c24d53b3362575dab9632dbe3dc511a7f464fd4376e558b985afe3352a2851"
     },
     {
       "path": "plans/nikolina-modern.svg",
@@ -605,44 +612,142 @@
       "sha256": "a20d87181efffab4ba8b31a95f1c6bc70869f7295ab377e4d6a17ec169efb4fc"
     },
     {
+      "path": "plans/scheme-vector.svg",
+      "sizeBytes": 1575,
+      "sha256": "6d441f9b1883668ebb7f036832483e3c87e35cecce89cf6da3f1957f2172bbc2"
+    },
+    {
+      "path": "plans/test-frame.svg",
+      "sizeBytes": 1536,
+      "sha256": "842fc1b3d00b263c334edc98306cacadfe2e91c595e2b64e4c9ce83bef2bb587"
+    }
+  ],
+  "integrity": {
+    "algorithm": "sha256",
+    "filesCount": 30,
+    "totalBytes": 14953654,
+    "dataJson": {
+      "path": "data.json",
+      "sizeBytes": 66354,
+      "sha256": "d27471d0ddf537c8a395af314609708947d073c17fe67c6bc27bf4d7c646ff89"
+    },
+    "manifestSelfChecksum": false
+  },
+  "externalDependencies": {
+    "housePhotos": [
+      "https://nikolina.site/nikolina-houses-2/api/s3/file?key=public%2Fphotographs%2F2026%2F12%2F4c858792b1d3bc39d909751f0243aaf0.jpg&v=card",
+      "https://nikolina.site/nikolina-houses-2/api/s3/file?key=public%2Fphotographs%2F2026%2F12%2Fa83e1c64e2e7723a306b32f8b34568e9.jpg&v=card"
+    ],
+    "planImages": [],
+    "other": [
+      "https://slt.cdn-chatium.io/get/image_msk_DUxpfkG14b.1123x793.png"
+    ]
+  },
+  "requiredResources": [
+    {
+      "path": "data.json",
+      "present": true,
+      "sizeBytes": 66354
+    },
+    {
+      "path": "index.html",
+      "present": true,
+      "sizeBytes": 5419
+    },
+    {
+      "path": "js/main.js",
+      "present": true,
+      "sizeBytes": 37695
+    },
+    {
+      "path": "js/config.js",
+      "present": true,
+      "sizeBytes": 1733
+    },
+    {
+      "path": "js/plans.js",
+      "present": true,
+      "sizeBytes": 12313
+    },
+    {
+      "path": "data/plans.js",
+      "present": true,
+      "sizeBytes": 14952
+    },
+    {
+      "path": "app.css",
+      "present": true,
+      "sizeBytes": 21514
+    },
+    {
+      "path": "vendor/leaflet.js",
+      "present": true,
+      "sizeBytes": 0
+    },
+    {
+      "path": "vendor/leaflet.css",
+      "present": true,
+      "sizeBytes": 0
+    },
+    {
+      "path": "plans/nikolina-modern.svg",
+      "present": true,
+      "sizeBytes": 548448
+    },
+    {
       "path": "plans/base-v1.png",
-      "sizeBytes": 274962,
-      "sha256": "12c24d53b3362575dab9632dbe3dc511a7f464fd4376e558b985afe3352a2851"
+      "present": true,
+      "sizeBytes": 274962
+    },
+    {
+      "path": "plans/scheme-vector.svg",
+      "present": true,
+      "sizeBytes": 1575
+    },
+    {
+      "path": "plans/test-frame.svg",
+      "present": true,
+      "sizeBytes": 1536
     },
     {
       "path": "plans/archive-1925-v1.jpg",
-      "sizeBytes": 1746494,
-      "sha256": "a34248d541a38897e936098b47dbb796161687e2d9f66657287d93e719e03cb7"
+      "present": true,
+      "sizeBytes": 1746494
     },
     {
       "path": "plans/archive-ranis-v1.jpg",
-      "sizeBytes": 1585804,
-      "sha256": "0a2bf5d83bee9f82d7a72e560e4d97318f01a75963eb0f1780d3e1f885632faf"
+      "present": true,
+      "sizeBytes": 1585804
     },
     {
       "path": "plans/archive-dsk-2500-v1.jpg",
-      "sizeBytes": 2990995,
-      "sha256": "39faf89fff9a8ad7f862956cdcc0a82fedd13d44c7a2bb15f3e2fe0fc8561e29"
+      "present": true,
+      "sizeBytes": 2990995
     },
     {
       "path": "plans/archive-water-2000-v1.jpg",
-      "sizeBytes": 3390471,
-      "sha256": "c51d4c6bbc374305c1e3d354208d8159df6d6cf65d0313f9a904789f401e54e0"
+      "present": true,
+      "sizeBytes": 3390471
     },
     {
       "path": "plans/archive-1926-v1.jpg",
-      "sizeBytes": 1746494,
-      "sha256": "a34248d541a38897e936098b47dbb796161687e2d9f66657287d93e719e03cb7"
+      "present": true,
+      "sizeBytes": 1746494
     },
     {
       "path": "plans/archive-1939-v1.jpg",
-      "sizeBytes": 1585804,
-      "sha256": "0a2bf5d83bee9f82d7a72e560e4d97318f01a75963eb0f1780d3e1f885632faf"
+      "present": true,
+      "sizeBytes": 1585804
+    },
+    {
+      "path": "plans/plan-1952.webp",
+      "present": true,
+      "sizeBytes": 385786
+    },
+    {
+      "path": "plans/plan-2000.webp",
+      "present": true,
+      "sizeBytes": 446522
     }
-  ],
-  "externalResources": [
-    "https://nikolina.site/nikolina-houses-2/api/s3/file?key=public%2Fphotographs%2F2026%2F12%2F4c858792b1d3bc39d909751f0243aaf0.jpg&v=card",
-    "https://nikolina.site/nikolina-houses-2/api/s3/file?key=public%2Fphotographs%2F2026%2F12%2Fa83e1c64e2e7723a306b32f8b34568e9.jpg&v=card",
-    "https://slt.cdn-chatium.io/get/image_msk_DUxpfkG14b.1123x793.png"
   ]
 }

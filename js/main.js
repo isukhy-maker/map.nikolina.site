@@ -16,7 +16,7 @@ import { createMap, setBasemap, fitPlan } from './map.js'
 import { createLayers } from './layers.js'
 import { createPlacements, placementLabel, placementTitle } from './placements.js'
 import { createEditor } from './editor.js'
-import { checkPlan, findPlan, loadPlansCatalog } from './plans.js?v=20261227a'
+import { checkPlan, findPlan, loadPlansCatalog } from './plans.js?v=20261228a'
 import { renderHouseCard, renderPlotCard, renderPointCard, renderUnplacedCard } from './card.js'
 import {
   renderBasemaps,
@@ -26,7 +26,7 @@ import {
   renderPeriods,
   renderSearchResults,
   updateLayersHint,
-} from './panels.js?v=20261227a'
+} from './panels.js?v=20261228a'
 import { clampToLayer, toPointIn } from './contract.js'
 
 /** Координатное пространство прежней карты (участки и маркеры живут в нём). */
@@ -53,6 +53,8 @@ const state = {
   editor: false,
   canPublish: false,
   pending: null,
+  /** Откуда загружен контракт: postMessage / fetch / snapshot (5В.2З). */
+  source: '',
 }
 
 let contract = null
@@ -488,10 +490,14 @@ function renderPanels() {
 /* ------------------------------------------------------------------ */
 
 function payloadFromPlacement(placement) {
+  const plan = currentPlan()
   return {
     id: placement.id,
     layerId: placement.layerId,
     coordinateSpaceId: placement.coordinateSpaceId,
+    // 5В.2Д: контекст версии слоя — сервер отклонит сохранение, если версия изменилась
+    activeVersionId: (plan && plan.activeVersionId) || '',
+    layerRevision: plan && plan.configRevision != null ? Number(plan.configRevision) : null,
     x: placement.point[0],
     y: placement.point[1],
     sourcePointId: placement.sourcePointId || '',
@@ -773,6 +779,8 @@ function readUrlOptions() {
     pointId: params.get('point') || '',
     editor: params.get('editor') === '1',
     apiUrl: params.get('api') || '',
+    // `?source=snapshot` — принудительно читать локальный data.json (автономный режим)
+    source: params.get('source') || '',
   }
 }
 
@@ -831,6 +839,9 @@ function setupParentMessages() {
         editorApi.setBusy(false)
         if (data.ok) {
           editorApi.setStatus(data.message || 'Сохранено.', 'ok')
+        } else if (data.conflict) {
+          // 5В.2Д: форма устарела (версия слоя/точки изменилась) — показываем сообщение сервера
+          editorApi.setStatus(data.message || data.error || 'Данные устарели — обновите карту и повторите.', 'error')
         } else {
           editorApi.setStatus('Не сохранено: ' + (data.error || 'неизвестная ошибка'), 'error')
         }
@@ -885,7 +896,7 @@ async function applyContractAsync(nextContract) {
     onHouseClick: (house) => selectHouse(house.id),
   })
 
-  catalog = await loadPlansCatalog(contract)
+  catalog = await loadPlansCatalog(contract, { mode: state.source || 'fetch' })
   const plans = (catalog && catalog.plans) || []
 
   if (!plans.length) {
@@ -963,8 +974,9 @@ async function boot() {
   const urlOptions = readUrlOptions()
 
   try {
-    const resolved = await resolveData({ apiUrl: urlOptions.apiUrl })
+    const resolved = await resolveData({ apiUrl: urlOptions.apiUrl, source: urlOptions.source })
     contract = resolved.contract
+    state.source = resolved.source || ''
 
     const options = resolved.options || {}
     const houseId = options.houseId || urlOptions.houseId
@@ -993,7 +1005,7 @@ async function boot() {
     setupParentMessages()
 
     // подложка берётся из каталога `data/plans.js`, а не из кода модуля
-    catalog = await loadPlansCatalog(contract)
+    catalog = await loadPlansCatalog(contract, { mode: resolved.source || 'fetch' })
 
     setEditor(editorEnabled, canPublish)
     await applyPlan(options.layerId || urlOptions.planId || catalog.defaultPlanId)

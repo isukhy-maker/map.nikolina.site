@@ -234,6 +234,9 @@ export function createEditor(elements, handlers) {
       id: current ? current.id : '',
       layerId: layer.id,
       coordinateSpaceId: layer.spaceId || (layer.coordinateSpace && layer.coordinateSpace.id) || '',
+      // 5В.2Д: контекст формы — сервер отклонит сохранение, если версия слоя изменилась
+      activeVersionId: layer.activeVersionId || (layer.image && layer.image.version) || '',
+      layerRevision: layer.configRevision != null ? Number(layer.configRevision) : null,
       x: pendingPoint[0],
       y: pendingPoint[1],
       sourcePointId: current ? current.sourcePointId || '' : '',

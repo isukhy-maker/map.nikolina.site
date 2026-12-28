@@ -719,6 +719,25 @@ body {
   background: var(--ivory-2);
 }
 
+/* запасное сообщение вместо недоступной фотографии (5В.2З) */
+.ng-card-photo-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.5rem;
+  border: 1px dashed var(--line);
+  margin-bottom: 0.6rem;
+  background: var(--ivory);
+  color: var(--graphite-soft);
+  font-size: 0.78rem;
+}
+
+.ng-card-photo-fallback[hidden] {
+  display: none;
+}
+
 .ng-card-title {
   font-weight: 600;
   margin-bottom: 0.4rem;

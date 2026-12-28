@@ -23,6 +23,23 @@ function row(label, value) {
   return '<div class="ng-card-row"><span>' + escapeHtml(label) + ':</span><b>' + escapeHtml(value) + '</b></div>'
 }
 
+/**
+ * Фотография карточки с запасным сообщением: если файл недоступен (например,
+ * внешний ресурс не загрузился в автономном режиме), вместо «битой» картинки
+ * показывается нейтральная надпись (5В.2З).
+ */
+function photoHtml(url, alt) {
+  if (!url) return ''
+  return (
+    '<img class="ng-card-photo" src="' +
+    escapeHtml(url) +
+    '" alt="' +
+    escapeHtml(alt || '') +
+    '" loading="lazy" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;" />' +
+    '<div class="ng-card-photo-fallback" hidden>Фотография недоступна</div>'
+  )
+}
+
 function familyLinksHtml(house) {
   const links = house.familyLinks || []
   if (!links.length) return '<p class="ng-empty">Связи с семьями уточняются.</p>'
@@ -67,9 +84,7 @@ function eventsHtml(house) {
 }
 
 export function renderHouseCard(container, house, ctx) {
-  const photo = house.photoUrl
-    ? '<img class="ng-card-photo" src="' + escapeHtml(house.photoUrl) + '" alt="' + escapeHtml(houseTitle(house)) + '" loading="lazy" />'
-    : ''
+  const photo = photoHtml(house.photoUrl, houseTitle(house))
 
   const unknownYear = house.builtYearNum
     ? ''
@@ -142,10 +157,7 @@ export function renderPointCard(container, placement, ctx) {
       ? ''
       : '<div class="ng-card-row"><span class="ng-badge is-draft">черновик — виден только редакторам</span></div>'
 
-  const photo =
-    target && target.photoUrl
-      ? '<img class="ng-card-photo" src="' + escapeHtml(target.photoUrl) + '" alt="' + escapeHtml(target.title || '') + '" loading="lazy" />'
-      : ''
+  const photo = target && target.photoUrl ? photoHtml(target.photoUrl, target.title || '') : ''
 
   const targetBlock = target
     ? '<div class="ng-card-section"><h4>Объект музея</h4>' +

@@ -80,17 +80,10 @@
         {
           "id": "v1",
           "status": "active",
-          "provider": "module",
-          "fileId": "",
-          "modulePath": "./plans/nikolina-modern.svg",
           "format": "svg",
           "width": 1452.00726,
           "height": 559,
-          "sizeBytes": 0,
-          "createdAt": "",
-          "note": "Исходная версия",
-          "transform": null,
-          "verified": true
+          "modulePath": "./plans/nikolina-modern.svg"
         }
       ]
     },
@@ -146,17 +139,10 @@
         {
           "id": "v1",
           "status": "active",
-          "provider": "chatium",
-          "fileId": "image_msk_DUxpfkG14b.1123x793.png",
-          "modulePath": "plans/base-v1.png",
           "format": "png",
           "width": 1123,
           "height": 793,
-          "sizeBytes": 0,
-          "createdAt": "",
-          "note": "Исходная версия",
-          "transform": null,
-          "verified": true
+          "modulePath": "plans/base-v1.png"
         }
       ],
       "geoJsonLayers": [
@@ -225,17 +211,10 @@
         {
           "id": "v1",
           "status": "active",
-          "provider": "module",
-          "fileId": "",
-          "modulePath": "./plans/scheme-vector.svg",
           "format": "svg",
           "width": 1123,
           "height": 793,
-          "sizeBytes": 0,
-          "createdAt": "",
-          "note": "Исходная версия",
-          "transform": null,
-          "verified": true
+          "modulePath": "./plans/scheme-vector.svg"
         }
       ]
     },
@@ -286,17 +265,10 @@
         {
           "id": "v1",
           "status": "active",
-          "provider": "module",
-          "fileId": "",
-          "modulePath": "./plans/test-frame.svg",
           "format": "svg",
           "width": 800,
           "height": 400,
-          "sizeBytes": 0,
-          "createdAt": "",
-          "note": "Исходная версия",
-          "transform": null,
-          "verified": true
+          "modulePath": "./plans/test-frame.svg"
         }
       ]
     },
@@ -346,17 +318,10 @@
         {
           "id": "v1",
           "status": "active",
-          "provider": "chatium",
-          "fileId": "image_msk_DjCmPH2AmN.2685x1914.jpeg",
-          "modulePath": "plans/archive-1925-v1.jpg",
           "format": "jpeg",
           "width": 2685,
           "height": 1914,
-          "sizeBytes": 0,
-          "createdAt": "",
-          "note": "Исходная версия",
-          "transform": null,
-          "verified": true
+          "modulePath": "plans/archive-1925-v1.jpg"
         }
       ]
     },
@@ -406,17 +371,10 @@
         {
           "id": "v1",
           "status": "active",
-          "provider": "chatium",
-          "fileId": "image_msk_qwDJlvmKXB.2854x1918.jpeg",
-          "modulePath": "plans/archive-ranis-v1.jpg",
           "format": "jpeg",
           "width": 2854,
           "height": 1918,
-          "sizeBytes": 0,
-          "createdAt": "",
-          "note": "Исходная версия",
-          "transform": null,
-          "verified": true
+          "modulePath": "plans/archive-ranis-v1.jpg"
         }
       ]
     },
@@ -466,17 +424,10 @@
         {
           "id": "v1",
           "status": "active",
-          "provider": "chatium",
-          "fileId": "image_msk_GCket6c56m.4000x3000.jpeg",
-          "modulePath": "plans/archive-dsk-2500-v1.jpg",
           "format": "jpeg",
           "width": 4000,
           "height": 3000,
-          "sizeBytes": 0,
-          "createdAt": "",
-          "note": "Исходная версия",
-          "transform": null,
-          "verified": true
+          "modulePath": "plans/archive-dsk-2500-v1.jpg"
         }
       ]
     },
@@ -526,17 +477,10 @@
         {
           "id": "v1",
           "status": "active",
-          "provider": "chatium",
-          "fileId": "image_msk_lv452RSGAh.4000x3000.jpeg",
-          "modulePath": "plans/archive-water-2000-v1.jpg",
           "format": "jpeg",
           "width": 4000,
           "height": 3000,
-          "sizeBytes": 0,
-          "createdAt": "",
-          "note": "Исходная версия",
-          "transform": null,
-          "verified": true
+          "modulePath": "plans/archive-water-2000-v1.jpg"
         }
       ]
     },
@@ -586,17 +530,10 @@
         {
           "id": "v1",
           "status": "active",
-          "provider": "chatium",
-          "fileId": "image_msk_DjCmPH2AmN.2685x1914.jpeg",
-          "modulePath": "plans/archive-1926-v1.jpg",
           "format": "jpeg",
           "width": 2685,
           "height": 1914,
-          "sizeBytes": 0,
-          "createdAt": "",
-          "note": "Исходная версия",
-          "transform": null,
-          "verified": true
+          "modulePath": "plans/archive-1926-v1.jpg"
         }
       ]
     },
@@ -646,17 +583,10 @@
         {
           "id": "v1",
           "status": "active",
-          "provider": "chatium",
-          "fileId": "image_msk_qwDJlvmKXB.2854x1918.jpeg",
-          "modulePath": "plans/archive-1939-v1.jpg",
           "format": "jpeg",
           "width": 2854,
           "height": 1918,
-          "sizeBytes": 0,
-          "createdAt": "",
-          "note": "Исходная версия",
-          "transform": null,
-          "verified": true
+          "modulePath": "plans/archive-1939-v1.jpg"
         }
       ]
     },
@@ -716,17 +646,10 @@
         {
           "id": "v1",
           "status": "active",
-          "provider": "module",
-          "fileId": "",
-          "modulePath": "./plans/plan-1952.webp",
           "format": "webp",
           "width": 2048,
           "height": 1536,
-          "sizeBytes": 0,
-          "createdAt": "",
-          "note": "Исходная версия",
-          "transform": null,
-          "verified": true
+          "modulePath": "./plans/plan-1952.webp"
         }
       ]
     },
@@ -786,17 +709,10 @@
         {
           "id": "v1",
           "status": "active",
-          "provider": "module",
-          "fileId": "",
-          "modulePath": "./plans/plan-2000.webp",
           "format": "webp",
           "width": 2048,
           "height": 1536,
-          "sizeBytes": 0,
-          "createdAt": "",
-          "note": "Исходная версия",
-          "transform": null,
-          "verified": true
+          "modulePath": "./plans/plan-2000.webp"
         }
       ]
     }
